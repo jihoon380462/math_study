@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>문자와 식 · 제1권 Ⅲ · 수학의 길</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+<div class="wrap">
+
+  <section class="opener">
+    <div class="numeral"></div>
+    <div>
+      <div class="label"></div>
+      <h1>문자로 쓰는<br>수학의 문장</h1>
+      <p class="epigraph">정사각형 백 개를 이어 만들려면 성냥개비가 몇 개 필요할까? 백 개를 다 그려서 셀 필요는 없다.<br>숫자 자리에 문자를 쓰는 순간, 식 하나가 끝없이 많은 경우를 한꺼번에 말해 준다.</p>
+      <div class="objectives">
+        <div class="t">이 장의 목표</div>
+        <ol>
+          <li>수량 사이의 관계를 문자를 사용한 식으로 나타내고, 곱셈·나눗셈 기호를 생략해 쓸 수 있다.</li>
+          <li>문자에 수를 대입하여 식의 값을 구할 수 있다. 특히 음수를 대입할 때 실수하지 않는다.</li>
+          <li>항, 계수, 차수, 동류항이 무엇인지 말하고, 일차식을 알아볼 수 있다.</li>
+          <li>분배법칙을 써서 일차식의 덧셈·뺄셈과 수와의 곱셈·나눗셈을 하고, 그 이유를 설명할 수 있다.</li>
+        </ol>
+        <div class="t" style="margin-top:16px">먼저 알고 오면 좋은 것</div>
+        제1권 Ⅰ 소인수분해 (거듭제곱) &nbsp;·&nbsp; 제1권 Ⅱ 정수와 유리수 (음수의 계산, 분배법칙)
+      </div>
+    </div>
+  </section>
+
+  <article class="text">
+
+    <!-- ===================== 3.1 ===================== -->
+    <h2 data-sec="3.1"><span class="no">3.1</span>문자의 사용</h2>
+    <p>성냥개비로 정사각형을 한 줄로 이어 붙여 보자. 정사각형이 1개이면 성냥개비 4개, 2개이면 7개, 3개이면 10개가 필요하다. 정사각형이 하나 늘 때마다 성냥개비는 3개씩 는다. 그렇다면 정사각형 100개에는 몇 개가 필요할까?</p>
+    <aside class="sn hint">← 붉은 숫자를 좌우로 끌어 보세요 →<br><span style="color:var(--ink-soft)">본문 속 붉은 점선 숫자는 모두 이렇게 바꿀 수 있다. 클릭한 뒤 ← → 키로도 바뀐다.</span></aside>
+    <p>정사각형을 <span class="scrub" data-var="n" data-min="1" data-max="10" data-step="1"></span>개 이어 붙이면 성냥개비는 <span class="num" id="n1"></span>개이다. 개수를 바꾸어 가며 그림을 보면 세는 방법이 보인다. 맨 왼쪽의 세로 막대 1개를 먼저 세우고, 정사각형 하나마다 위·아래·오른쪽 3개를 덧붙이는 것이다.</p>
+    <figure>
+      <svg id="fig1"></svg>
+      <figcaption><b>그림 3.1</b>먹색 막대 1개에 정사각형마다 붉은 막대 3개씩. <span id="cap1"></span></figcaption>
+    </figure>
+    <p>이 규칙은 정사각형이 몇 개이든 똑같다. 그래서 정사각형의 개수를 특정한 수 대신 문자 \(n\)으로 나타내면, 필요한 성냥개비의 개수는 다음과 같이 쓸 수 있다.</p>
+    \[ 1 + 3 \times n \tag{3.1} \]
+    <p>이 식 하나가 '정사각형 1개일 때, 2개일 때, 3개일 때, …'를 모두 담고 있다. 정사각형 100개라면 \(n\) 자리에 100을 넣어 \(1 + 3 \times 100 = 301\)개라고 바로 답할 수 있다. 그림을 그려서 세었다면 한참 걸렸을 일이다. <b>문자를 쓰는 까닭은 바로 이것이다.</b> 수 하나하나에 대해 말하는 대신, 모든 수에 대해 한꺼번에 말할 수 있다.</p>
+
+    <h3>문자를 사용한 식</h3>
+    <p>문자는 '아직 정하지 않은 수', '무엇이든 될 수 있는 수'를 대신한다. 수량 사이의 관계를 문자를 써서 나타내면 다음과 같다.</p>
+    <ul class="plain">
+      <li>한 권에 \(a\)원인 공책 3권의 값 → \(a \times 3\) (원)</li>
+      <li>시속 \(x\)&nbsp;km로 2시간 동안 간 거리 → \(x \times 2\) (km)</li>
+      <li>가로 \(x\)&nbsp;cm, 세로 \(y\)&nbsp;cm인 직사각형의 둘레 → \(2 \times (x + y)\) (cm)</li>
+      <li>5000원을 내고 한 개에 \(b\)원인 과자 \(n\)개를 샀을 때의 거스름돈 → \(5000 - b \times n\) (원)</li>
+    </ul>
+    <aside class="sn"><b>문자의 역사</b><br>16세기 프랑스의 비에트(F. Viète)가 모르는 수와 주어진 수를 모두 문자로 쓰기 시작했다. 모르는 수를 \(x, y, z\)처럼 알파벳 끝쪽 글자로, 주어진 수를 \(a, b, c\)처럼 앞쪽 글자로 쓰는 습관은 17세기 데카르트에게서 왔다.</aside>
+    <p>문자를 사용한 식을 세울 때는 먼저 말로 된 관계를 찾고(거리 = 속력 × 시간, 거스름돈 = 낸 돈 − 물건값), 그다음 수 자리에 문자를 넣으면 된다. 구체적인 수로 한 번 해 보고 그 수를 문자로 바꾸는 것도 좋은 방법이다. 예를 들어 '과자가 700원이고 3개를 샀다면 \(5000 - 700 \times 3\)'이므로, 700을 \(b\)로, 3을 \(n\)으로 바꾸면 된다.</p>
+
+    <h3>곱셈 기호의 생략</h3>
+    <p>문자를 쓴 식에는 곱셈이 아주 많이 나온다. 그래서 수학에서는 곱셈 기호 \(\times\)를 생략하고 쓰기로 약속한다. 문자 \(x\)와 곱셈 기호 \(\times\)가 헷갈리지 않게 하려는 뜻도 있다.</p>
+    <div class="def">
+      <div class="label">약속 — 곱셈 기호의 생략</div>
+      <ul class="plain">
+        <li>수와 문자의 곱에서는 \(\times\)를 생략하고 <b>수를 문자 앞에</b> 쓴다. &nbsp; \(a \times 3 = 3a\)</li>
+        <li>\(1\)과 문자의 곱에서는 1을 생략한다. &nbsp; \(1 \times a = a,\ \ (-1) \times a = -a\)</li>
+        <li>문자끼리의 곱은 보통 <b>알파벳 순서</b>로 쓴다. &nbsp; \(y \times x \times 2 = 2xy\)</li>
+        <li>같은 문자의 곱은 <b>거듭제곱</b>으로 쓴다. &nbsp; \(a \times a \times b \times a = a^3 b\)</li>
+        <li>수와 괄호가 있는 식의 곱에서도 수를 앞에 쓴다. &nbsp; \((x + y) \times 2 = 2(x + y)\)</li>
+      </ul>
+    </div>
+    <aside class="sn"><span class="tag">자주 하는 실수</span>\(1 \times a\)를 \(1a\)로 쓰지 않는다. 그러나 \(0.1 \times a\)의 1은 생략할 수 없다. \(0.1a\)를 \(0.a\)로 쓰면 아무 뜻도 없는 식이 된다. 생략하는 것은 계수가 정확히 \(1\)이나 \(-1\)일 때뿐이다.</aside>
+    <p>이 약속에 따르면 식 (3.1)의 \(1 + 3 \times n\)은 \(3n + 1\)로 쓴다. 덧셈은 순서를 바꾸어도 되므로 문자가 있는 쪽을 앞에 두는 경우가 많다. 앞의 예들도 \(3a\), \(2x\), \(2(x + y)\), \(5000 - bn\)으로 간단해진다.</p>
+    <p>곱셈 기호를 생략하는 것은 어디까지나 쓰는 방식의 약속이다. 계산의 뜻은 그대로다. \(3a\)는 '\(3\)과 \(a\)를 곱한 것', \(a^3 b\)는 '\(a\)를 세 번, \(b\)를 한 번 곱한 것'이다. 그래서 식을 읽을 때 생략된 \(\times\)를 마음속으로 되살릴 줄 알아야 한다. 이것이 3.2절에서 수를 대입할 때 결정적으로 중요해진다.</p>
+
+    <h3>나눗셈 기호의 생략</h3>
+    <p>나눗셈은 기호 \(\div\)를 생략하고 <b>분수 꼴</b>로 쓴다.</p>
+    \[ a \div 3 = \frac{a}{3}, \qquad x \div y = \frac{x}{y}, \qquad (a + b) \div 2 = \frac{a + b}{2} \]
+    <p>나누는 것은 역수를 곱하는 것과 같으므로 \(\dfrac{a}{3}\)은 \(\dfrac{1}{3}a\)로 써도 된다. 또 \(a \div (-2) = -\dfrac{a}{2}\)처럼 음수로 나눌 때는 부호를 분수 앞에 쓴다.</p>
+    <aside class="sn" style="margin-top:20px"><span class="tag">자주 하는 실수</span>\(a \div b \times c\)는 앞에서부터 차례로 계산하므로 \(\dfrac{a}{b} \times c = \dfrac{ac}{b}\)이다. \(\dfrac{a}{bc}\)가 아니다. \(a = 12,\ b = 2,\ c = 3\)으로 확인해 보라. \(12 \div 2 \times 3 = 18\)인데 \(\dfrac{12}{2 \times 3} = 2\)이다.</aside>
+    <p>곱셈과 나눗셈이 섞여 있으면 <b>나눗셈을 역수의 곱셈으로 바꾼 뒤</b> 곱셈 기호를 생략하면 헷갈리지 않는다.</p>
+    <div class="derive">
+      <span>\(a \div b \times c\)</span><span>\(=\)</span><span>\(a \times \dfrac{1}{b} \times c = \dfrac{ac}{b}\)</span><span class="n">\(\div b\)를 \(\times \frac{1}{b}\)로</span>
+      <span>\(a \div (b \times c)\)</span><span>\(=\)</span><span>\(a \times \dfrac{1}{bc} = \dfrac{a}{bc}\)</span><span class="n">괄호 안을 먼저 곱한다</span>
+      <span>\(x \div 4 \div y\)</span><span>\(=\)</span><span>\(x \times \dfrac{1}{4} \times \dfrac{1}{y} = \dfrac{x}{4y}\)</span><span class="n"></span>
+    </div>
+
+    <aside class="sn"><span class="tag">자주 하는 실수</span>십의 자리 숫자가 \(a\), 일의 자리 숫자가 \(b\)인 두 자리 자연수를 \(ab\)로 쓰면 안 된다. \(ab\)는 \(a \times b\)이기 때문이다. 37이 \(10 \times 3 + 7\)이듯이 이 수는 \(10a + b\)이다.</aside>
+    <p>문자를 사용한 식은 일상의 여러 공식을 짧게 적는 도구이기도 하다. 정가가 \(a\)원인 물건을 \(10\%\) 할인하면 \(a - \dfrac{10}{100}a\)원, 즉 \(\dfrac{9}{10}a\)원이다. 농도가 \(x\%\)인 소금물 \(200\)&nbsp;g에 녹아 있는 소금의 양은 \(200 \times \dfrac{x}{100} = 2x\) (g)이다. 십의 자리 숫자가 \(a\), 일의 자리 숫자가 \(b\)인 두 자리 자연수는 \(10a + b\)로 나타낸다.</p>
+
+    <aside class="sn"><span class="tag">로봇공학으로 가는 길</span>바퀴 로봇에게 '초속 \(v\)&nbsp;m로 \(t\)초 동안 가라'고 명령하면 로봇이 간 거리는 \(vt\)&nbsp;m이다. 로봇 프로그램은 바로 이런 문자식을 써 두고 그때그때 측정한 값을 넣어 계산한다. 제10권 Ⅺ장 「이동 로봇의 기구학」의 오도메트리(바퀴가 돈 양으로 위치를 추정하는 일)가 이 생각을 키운 것이다.</aside>
+    <p>속력 문제에서 거리 \(s\), 속력 \(v\), 시간 \(t\) 사이의 관계 \(s = vt\)도 문자를 사용한 식이다. 이 식은 특정한 자동차나 특정한 하루에 대한 이야기가 아니다. 일정한 속력으로 움직이는 모든 것에 대한 이야기다. 수학이 '일반적인 사실'을 말할 수 있는 것은 문자 덕분이다.</p>
+
+    <!-- ===================== 3.2 ===================== -->
+    <h2 data-sec="3.2"><span class="no">3.2</span>식의 값</h2>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>문자를 사용한 식에서 문자에 어떤 수를 바꾸어 넣는 것을 <b>대입</b>한다고 하고, 대입하여 계산한 결과를 그 <b>식의 값</b>이라고 한다.</p>
+    </div>
+    <p>3.1절에서 \(3n + 1\)에 \(n = 100\)을 넣어 301을 얻은 것이 바로 대입이고, 301이 \(n = 100\)일 때 식 \(3n + 1\)의 값이다. 대입할 때 지켜야 할 요령은 두 가지다.</p>
+    <ul class="plain">
+      <li><b>생략된 곱셈 기호를 되살린다.</b> \(3n\)에 \(n = 100\)을 넣으면 \(3100\)이 아니라 \(3 \times 100 = 300\)이다.</li>
+      <li><b>음수는 괄호로 싸서 대입한다.</b> \(x = -2\)일 때 \(5x\)는 \(5 \times (-2) = -10\)이다. 괄호 없이 \(5 - 2\)로 쓰면 뺄셈이 되어 버린다.</li>
+    </ul>
+    <p>\(x\)에 여러 값을 대입해 보자. 지금은 \(x =\) <span class="scrub" data-var="x" data-min="-4" data-max="4" data-step="0.5"></span>이다. 아래 그림은 위 수직선의 \(x\)가 식 \(2x - 3\)에 의해 아래 수직선의 어느 값으로 옮겨지는지를 화살표로 보여 준다.</p>
+    <figure>
+      <svg id="fig2"></svg>
+      <figcaption><b>그림 3.2</b>위는 \(x\)의 값, 아래는 \(2x - 3\)의 값. 회색 점선은 \(x = -4, -3, \dots, 4\)일 때이다. \(x\)가 1 커질 때마다 \(2x - 3\)은 2씩 커지므로 아래쪽 화살표 끝의 간격이 위쪽의 두 배다.</figcaption>
+    </figure>
+    <div class="derive" id="sub2"></div>
+    <aside class="sn"><span class="tag">자주 하는 실수</span>\(x = -3\)일 때 \(-x^2\)의 값은 \(9\)가 아니라 \(-9\)이다. \(-x^2\)은 \(-(x^2)\), 즉 '\(x^2\)에 \(-1\)을 곱한 것'이다. 제곱을 먼저 계산하고 부호는 나중에 붙인다. 반면 \((-x)^2\)은 \(9\)이다.</aside>
+    <p>\(x\)가 음수일 때 셋째 줄을 특히 눈여겨보라. \(x^2\)과 \(-x^2\)은 부호만 반대인 값이 된다. \(x^2\)은 \(x\)가 양수이든 음수이든 0 이상이고, \(-x^2\)은 언제나 0 이하이다.</p>
+
+    <h3>분수와 문자가 여러 개인 경우</h3>
+    <p>분수를 대입할 때도 생략된 기호를 되살리면 된다. \(x = \dfrac{1}{3}\)일 때</p>
+    \[ 6x = 6 \times \frac{1}{3} = 2, \qquad \frac{2}{x} = 2 \div x = 2 \div \frac{1}{3} = 2 \times 3 = 6 \]
+    <p>이다. 분모에 문자가 있는 식은 나눗셈으로 되돌려 놓고 계산하는 것이 안전하다. 문자가 둘 이상이면 각각의 자리에 해당하는 수를 넣는다. \(x = 2,\ y = -3\)일 때</p>
+    \[ 3x - 2y = 3 \times 2 - 2 \times (-3) = 6 + 6 = 12, \qquad xy^2 = 2 \times (-3)^2 = 2 \times 9 = 18 \]
+
+    <h3>식의 값으로 예측하기</h3>
+    <p>지면의 기온이 \(15\,^\circ\mathrm{C}\)이고, 높이 올라갈수록 1&nbsp;km마다 기온이 약 \(6\,^\circ\mathrm{C}\)씩 낮아진다고 하자. 높이가 \(x\)&nbsp;km인 곳의 기온은</p>
+    \[ 15 - 6x \ \ (^\circ\mathrm{C}) \tag{3.2} \]
+    <p>이다. 이 식에 높이를 대입하면 가 보지 않은 곳의 기온을 예측할 수 있다.</p>
+    <table class="sum">
+      <thead><tr><th>높이 \(x\) (km)</th><th>대입</th><th>기온 (°C)</th></tr></thead>
+      <tbody>
+        <tr><td>0 (지면)</td><td>\(15 - 6 \times 0\)</td><td>\(15\)</td></tr>
+        <tr><td>1.5 (낮은 산)</td><td>\(15 - 6 \times 1.5\)</td><td>\(6\)</td></tr>
+        <tr><td>2.5</td><td>\(15 - 6 \times 2.5\)</td><td>\(0\)</td></tr>
+        <tr><td>10 (여객기)</td><td>\(15 - 6 \times 10\)</td><td>\(-45\)</td></tr>
+      </tbody>
+    </table>
+    <aside class="sn">이 '1&nbsp;km에 약 \(6\,^\circ\mathrm{C}\)' 규칙은 지면에서 높이 11&nbsp;km 정도까지만 대략 맞는다. 식은 현실을 단순하게 나타낸 <b>모형</b>이므로, 식의 값을 믿어도 되는 범위가 있다.</aside>
+    <p>높이 2.5&nbsp;km에서 식의 값이 0이 된다. 즉 이 날에는 높이 2.5&nbsp;km 부근부터 물이 얼 만큼 춥다는 것을 계산만으로 알 수 있다. 거꾸로 '기온이 \(0\,^\circ\mathrm{C}\)인 높이는 얼마인가?'처럼 식의 값을 먼저 주고 문자의 값을 찾는 문제는 다음 장 「일차방정식」에서 다룬다.</p>
+
+    <!-- ===================== 3.3 ===================== -->
+    <h2 data-sec="3.3"><span class="no">3.3</span>일차식과 그 계산</h2>
+    <h3>항, 계수, 차수</h3>
+    <p>식 \(2x^2 - 3x + 5\)는 \(2x^2 + (-3x) + 5\)처럼 몇 개의 부분이 덧셈으로 이어져 있다. 이 하나하나를 식의 <b>항</b>이라 한다.</p>
+    <div class="def">
+      <div class="label">용어</div>
+      <ul class="plain">
+        <li><b>항</b> — 수 또는 문자의 곱으로만 이루어진 식. \(2x^2 - 3x + 5\)의 항은 \(2x^2,\ -3x,\ 5\)이다.</li>
+        <li><b>상수항</b> — 수로만 이루어진 항. 위 식에서는 \(5\).</li>
+        <li><b>계수</b> — 문자를 포함한 항에서 문자에 곱해진 수. \(x^2\)의 계수는 \(2\), \(x\)의 계수는 \(-3\).</li>
+        <li><b>다항식</b> — 한 개 이상의 항의 합으로 이루어진 식. 특히 항이 한 개뿐인 다항식을 <b>단항식</b>이라 한다.</li>
+        <li><b>차수</b> — 항에서 문자가 곱해진 개수. \(2x^2\)의 차수는 2, \(-3x\)의 차수는 1. 다항식의 차수는 그 안의 항 가운데 가장 큰 차수이다.</li>
+        <li><b>일차식</b> — 차수가 1인 다항식.</li>
+      </ul>
+    </div>
+    <aside class="sn"><span class="tag">자주 하는 실수</span>항과 계수에는 <b>부호까지</b> 포함된다. \(2x^2 - 3x + 5\)에서 \(x\)의 계수는 \(3\)이 아니라 \(-3\)이다. 빼기를 '음수를 더하기'로 읽으면 헷갈리지 않는다.</aside>
+    <p>\(3n + 1\), \(15 - 6x\), \(\frac{x}{2} - 7\), \(-a\)는 모두 일차식이다. \(2x^2 - 3x + 5\)는 차수가 2이므로 일차식이 아니다. \(\frac{1}{x} + 2\)처럼 분모에 문자가 있는 식은 다항식이 아니므로 일차식도 아니다. 이 장에서 계산하는 식은 대부분 일차식이다.</p>
+
+    <h3>일차식과 수의 곱셈, 나눗셈</h3>
+    <p>단항식과 수의 곱셈은 곱셈의 교환법칙과 결합법칙으로 수끼리 먼저 곱한다.</p>
+    \[ 4x \times 3 = 4 \times 3 \times x = 12x, \qquad (-6a) \div 3 = (-6a) \times \frac{1}{3} = -2a \]
+    <p>괄호가 있는 일차식에 수를 곱할 때는 제1권 Ⅱ장에서 배운 <b>분배법칙</b>을 쓴다.</p>
+    \[ k(x + u) = kx + ku \tag{3.3} \]
+    <p>왜 이렇게 되는지 그림으로 확인해 보자. 길이가 \(x\)인 막대(이것을 '\(x\) 막대'라 하자)와 넓이가 1인 작은 정사각형을 조각으로 쓴다. \(x\) 막대 1개와 작은 정사각형 <span class="scrub" data-var="u" data-min="1" data-max="3" data-step="1"></span>개를 한 묶음으로 하면 묶음 하나는 <span id="u3"></span>이다. 이런 묶음이 <span class="scrub" data-var="k" data-min="2" data-max="5" data-step="1"></span>개 있으면 전체는 <span id="k3"></span>이다.</p>
+    <figure>
+      <svg id="fig3"></svg>
+      <figcaption><b>그림 3.3</b>같은 조각을 두 가지로 묶었다. 왼쪽은 \((x + u)\) 한 묶음씩 세로로, 오른쪽은 \(x\) 막대끼리와 1끼리 모아 가로로. <span id="cap3"></span></figcaption>
+    </figure>
+    <aside class="sn"><b>\(x\) 막대의 길이</b><br>막대의 길이를 일부러 1의 정수배가 아니게 그렸다. \(x\)는 아직 정하지 않은 수이므로, \(x\) 막대를 1짜리 몇 개로 바꿀 수는 없다. 이것이 이 절 뒤쪽에 나오는 '동류항'의 핵심이다.</aside>
+    <p>조각은 하나도 늘거나 줄지 않았다. 묶는 방법만 바뀌었을 뿐이다. 그래서 두 식은 \(x\)가 어떤 수이든 언제나 같은 값을 갖는다. 분배법칙은 '같은 것을 두 가지 방법으로 센 결과는 같다'는 사실이다.</p>
+    <p>곱하는 수가 음수이거나 괄호 안에 뺄셈이 있어도 분배법칙은 그대로 성립한다. 다만 괄호 안의 <b>모든 항</b>에 곱해야 하고, 부호 계산은 제1권 Ⅱ장의 규칙을 따른다.</p>
+    <div class="derive">
+      <span>\(-2(3x - 1)\)</span><span>\(=\)</span><span>\((-2) \times 3x + (-2) \times (-1)\)</span><span class="n">두 항에 모두 곱한다</span>
+      <span></span><span>\(=\)</span><span>\(-6x + 2\)</span><span class="n"></span>
+      <span>\((6x - 4) \div 2\)</span><span>\(=\)</span><span>\((6x - 4) \times \dfrac{1}{2}\)</span><span class="n">나눗셈은 역수의 곱셈으로</span>
+      <span></span><span>\(=\)</span><span>\(3x - 2\)</span><span class="n"></span>
+    </div>
+
+    <h3>동류항</h3>
+    <p>\(3x\)와 \(5x\)처럼 <b>문자와 차수가 각각 같은 항</b>을 <b>동류항</b>이라 한다. 상수항끼리도 동류항이다. 반면 \(3x\)와 \(3y\)는 문자가 다르고, \(2x\)와 \(2x^2\)은 차수가 다르므로 동류항이 아니다.</p>
+    <p>동류항끼리는 분배법칙을 거꾸로 써서 하나의 항으로 정리할 수 있다.</p>
+    \[ 3x + 5x = (3 + 5)x = 8x, \qquad 4a - 7a = (4 - 7)a = -3a \]
+    <p>그림 3.3으로 말하면 '\(x\) 막대 3개와 \(x\) 막대 5개를 합치면 \(x\) 막대 8개'라는 당연한 이야기다. 그러나 \(2x + 3\)은 \(5x\)로 정리할 수 <b>없다</b>. \(x\) 막대 2개와 작은 정사각형 3개는 종류가 다른 조각이기 때문이다. 식의 값으로 확인해도 된다. \(x = 10\)이면 \(2x + 3 = 23\)이지만 \(5x = 50\)이다.</p>
+
+    <h3>일차식의 덧셈과 뺄셈</h3>
+    <p>일차식의 덧셈은 괄호를 풀고 동류항끼리 모으면 된다. 음수는 '반대 방향'의 조각으로 생각하자. \(x\) 막대 하나와 \(-x\) 막대 하나를 합치면 0이 되어 사라진다. 1과 \(-1\)도 마찬가지다.</p>
+    <p>첫째 식의 \(x\)의 계수 <span class="scrub" data-var="a" data-min="-3" data-max="3" data-step="1"></span>, 상수항 <span class="scrub" data-var="b" data-min="-3" data-max="3" data-step="1"></span>, 둘째 식의 \(x\)의 계수 <span class="scrub" data-var="c" data-min="-3" data-max="3" data-step="1"></span>, 상수항 <span class="scrub" data-var="d" data-min="-3" data-max="3" data-step="1"></span>. 이 네 수를 바꾸어 가며 두 일차식을 더해 보라.</p>
+    <figure>
+      <svg id="fig4"></svg>
+      <figcaption><b>그림 3.4</b>붉게 칠한 조각은 양수(\(x\), \(1\)), 점선 조각은 음수(\(-x\), \(-1\))이다. 셋째 줄에서 흐리게 지워진 조각은 양수와 음수가 짝지어 0이 된 것이다.</figcaption>
+    </figure>
+    <div id="eq4"></div>
+    <p>그림에서 보듯 \(x\) 막대는 \(x\) 막대끼리, 작은 정사각형은 작은 정사각형끼리만 합쳐진다. 그래서 계산은 언제나 '\(x\)의 계수끼리, 상수항끼리'이다.</p>
+    <aside class="sn" style="margin-top:28px"><span class="tag">자주 하는 실수</span>괄호 앞에 \(-\)가 있으면 괄호 안의 <b>모든 항</b>의 부호를 바꾼다. \(-(2x - 3)\)을 \(-2x - 3\)으로 쓰는 실수가 아주 흔하다. \(-(2x - 3) = (-1) \times (2x - 3) = -2x + 3\)이다.</aside>
+    <p>뺄셈은 빼는 식의 각 항의 부호를 바꾸어 더한다. 그림으로는 빼는 식의 조각을 모두 뒤집어(양수 ↔ 음수) 더하는 것이다. 이것은 \(-(2x - 3)\)이 \((-1) \times (2x - 3)\)이라는 것, 곧 분배법칙에서 나온다.</p>
+    <div class="derive">
+      <span>\((5x - 1) - (2x - 3)\)</span><span>\(=\)</span><span>\(5x - 1 - 2x + 3\)</span><span class="n">괄호를 풀며 부호를 바꾼다</span>
+      <span></span><span>\(=\)</span><span>\((5x - 2x) + (-1 + 3)\)</span><span class="n">동류항끼리 모은다</span>
+      <span></span><span>\(=\)</span><span>\(3x + 2\)</span><span class="n"></span>
+    </div>
+    <p>계수가 분수인 경우는 통분부터 한다.</p>
+    <div class="derive">
+      <span>\(\dfrac{x + 1}{2} - \dfrac{x - 2}{3}\)</span><span>\(=\)</span><span>\(\dfrac{3(x + 1) - 2(x - 2)}{6}\)</span><span class="n">분모를 6으로 통분</span>
+      <span></span><span>\(=\)</span><span>\(\dfrac{3x + 3 - 2x + 4}{6}\)</span><span class="n">분배법칙, 부호 주의</span>
+      <span></span><span>\(=\)</span><span>\(\dfrac{x + 7}{6}\)</span><span class="n">\(= \dfrac{1}{6}x + \dfrac{7}{6}\) 로 써도 된다</span>
+    </div>
+    <p>계산이 맞는지는 3.2절의 <b>식의 값</b>으로 검산할 수 있다. 처음 식과 결과 식은 모든 \(x\)에서 값이 같아야 하므로, 아무 수나 하나 넣어 비교해 본다. \(x = 1\)이면 처음 식은 \(\dfrac{2}{2} - \dfrac{-1}{3} = 1 + \dfrac{1}{3} = \dfrac{4}{3}\), 결과 식은 \(\dfrac{8}{6} = \dfrac{4}{3}\)으로 같다. 값이 다르게 나오면 어딘가 틀린 것이다.</p>
+
+    <h3>같은 개수를 다르게 세기</h3>
+    <p>3.1절의 성냥개비를 다른 방법으로 세어 보자. 셋 모두 정사각형 \(n\)개를 만드는 데 필요한 개수를 센 것이다.</p>
+    <ul class="plain">
+      <li>첫 정사각형에 4개, 나머지 \((n - 1)\)개의 정사각형에 3개씩 → \(4 + 3(n - 1)\)</li>
+      <li>가로 막대는 위에 \(n\)개, 아래에 \(n\)개, 세로 막대는 \((n + 1)\)개 → \(n + n + (n + 1)\)</li>
+      <li>정사각형마다 4개씩 세면 맞닿은 \((n - 1)\)개의 막대를 두 번 센다 → \(4n - (n - 1)\)</li>
+    </ul>
+    <p>겉모습은 모두 다르지만 정리하면</p>
+    \[ 4 + 3n - 3 = 3n + 1, \qquad 3n + 1, \qquad 4n - n + 1 = 3n + 1 \]
+    <p>로 모두 식 (3.1)과 같아진다. 세는 방법이 달라도 센 대상이 같으면 식은 같은 식으로 정리된다. 식의 계산은 서로 다른 생각이 결국 같은 것임을 확인해 주는 도구다.</p>
+    <aside class="sn">다음 장 「일차방정식」에서는 \(3n + 1 = 52\)처럼 식의 값이 주어졌을 때 \(n\)을 찾는다. 이 장에서 익힌 동류항 정리와 분배법칙이 거기서 그대로 쓰인다.</aside>
+    <p>이제 식을 세우고(3.1절), 값을 구하고(3.2절), 간단히 정리하는(3.3절) 세 가지 도구가 모두 갖추어졌다.</p>
+
+    <aside class="sn"><span class="tag">건너뛰어도 좋다</span>문자로 '모든 경우'를 한꺼번에 따지는 맛보기다. 문자를 써서 성질을 증명하는 일은 제2권 Ⅱ장 「식의 계산」에서 본격적으로 한다.</aside>
+    <div class="further">
+      <div class="label">한 걸음 더</div>
+      <h3>문자로 증명하기 — 두 자리 수의 비밀</h3>
+      <p>두 자리 자연수와, 그 수의 십의 자리와 일의 자리 숫자를 바꾼 수를 더해 보자. \(52 + 25 = 77\), \(38 + 83 = 121\), \(94 + 49 = 143\)…. 결과가 모두 11의 배수다. 우연일까?</p>
+      <p>예를 몇 개 더 들어 보는 것으로는 '모든 두 자리 수'에 대해 확신할 수 없다. 그러나 문자를 쓰면 한 번에 끝난다. 십의 자리 숫자를 \(a\), 일의 자리 숫자를 \(b\)라 하면 두 수는 \(10a + b\)와 \(10b + a\)이므로</p>
+      \[ (10a + b) + (10b + a) = 11a + 11b = 11(a + b) \]
+      <p>이다. \(a + b\)는 자연수이므로 합은 언제나 11의 배수이다. 동류항 정리와 분배법칙만으로 무한히 많은 경우를 한꺼번에 증명한 것이다. 같은 방법으로 두 수의 차 \((10a + b) - (10b + a)\)는 언제나 9의 배수임을 보일 수 있다(확인 문제 8).</p>
+    </div>
+
+    <!-- ===================== 정리 ===================== -->
+    <h2 data-sec="정리" id="summary"><span class="no">✦</span>정리</h2>
+    <table class="sum">
+      <thead><tr><th></th><th style="width:250px">내용</th><th>예</th></tr></thead>
+      <tbody>
+        <tr><td>곱셈 기호 생략</td><td>수는 문자 앞에, 1은 생략, 문자는 알파벳 순서, 같은 문자의 곱은 거듭제곱</td><td><span style="white-space:nowrap">\(b \times a \times (-1) \times a\)</span><br><span style="white-space:nowrap">\(= -a^2 b\)</span></td></tr>
+        <tr><td>나눗셈 기호 생략</td><td>분수 꼴로 쓴다. 섞여 있으면 역수의 곱셈으로 바꾼 뒤 생략</td><td><span style="white-space:nowrap">\(a \div b \times c = \dfrac{ac}{b}\)</span></td></tr>
+        <tr><td>식의 값</td><td>문자에 수를 대입해 계산한 값. 생략된 \(\times\)를 되살리고, 음수는 괄호에 넣는다</td><td>\(x = -3\)일 때<br><span style="white-space:nowrap">\(-x^2 = -(-3)^2 = -9\)</span></td></tr>
+        <tr><td>항 · 계수 · 차수</td><td>항과 계수는 부호까지 포함. 다항식의 차수는 가장 큰 항의 차수</td><td>\(2x^2 - 3x + 5\)에서<br>\(x\)의 계수 \(-3\), 차수 2</td></tr>
+        <tr><td>일차식</td><td>차수가 1인 다항식</td><td>\(3n + 1,\ \ \dfrac{x}{2} - 7\)</td></tr>
+        <tr><td>분배법칙</td><td>괄호 안의 모든 항에 곱한다</td><td><span style="white-space:nowrap">\(-2(3x - 1) = -6x + 2\)</span></td></tr>
+        <tr><td>동류항</td><td>문자와 차수가 같은 항. 계수끼리 더해 하나로 정리</td><td>\(3x + 5x = 8x\)<br>\(2x + 3\)은 더 정리되지 않음</td></tr>
+        <tr><td>덧셈 · 뺄셈</td><td>괄호를 풀고(뺄 때는 모든 항의 부호를 바꿈) 동류항끼리 정리. 식의 값으로 검산</td><td><span style="white-space:nowrap">\((5x - 1) - (2x - 3)\)</span><br><span style="white-space:nowrap">\(= 3x + 2\)</span></td></tr>
+      </tbody>
+    </table>
+
+    <!-- ===================== 확인 ===================== -->
+    <h2 data-sec="확인" id="check"><span class="no">✎</span>스스로 확인</h2>
+    <details class="ex">
+      <summary><span class="k">1.</span><span>곱셈·나눗셈 기호를 생략하여 나타내시오.<br><span style="white-space:nowrap">(1) \(x \times (-1) \times y\)</span> &nbsp;&nbsp; <span style="white-space:nowrap">(2) \(a \times b \times a \times 3\)</span> &nbsp;&nbsp; <span style="white-space:nowrap">(3) \(x \div 4 \times y\)</span> &nbsp;&nbsp; <span style="white-space:nowrap">(4) \(2 \div a \div b\)</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">(1) \(-xy\) &nbsp; (2) \(3a^2 b\) &nbsp; (3) \(x \times \dfrac{1}{4} \times y = \dfrac{xy}{4}\) &nbsp; (4) \(2 \times \dfrac{1}{a} \times \dfrac{1}{b} = \dfrac{2}{ab}\)</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">2.</span><span>다음을 문자를 사용한 식으로 나타내시오.<br>(1) 한 개에 \(x\)원인 사과 5개와 한 개에 \(y\)원인 배 2개를 사고 10000원을 냈을 때의 거스름돈<br>(2) 정가가 \(a\)원인 옷을 \(30\%\) 할인한 가격</span><span class="open">답 보기</span></summary>
+      <div class="ans">(1) 물건값은 \(5x + 2y\)원이므로 거스름돈은 \(10000 - (5x + 2y) = 10000 - 5x - 2y\) (원). <br>(2) 할인 금액은 \(a \times \dfrac{30}{100} = \dfrac{3}{10}a\)원이므로 \(a - \dfrac{3}{10}a = \dfrac{7}{10}a\) (원). (\(0.7a\)원이라고 써도 된다.)</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">3.</span><span>\(x = -3\)일 때 다음 식의 값을 구하시오.<br><span style="white-space:nowrap">(1) \(5 - 2x\)</span> &nbsp;&nbsp; <span style="white-space:nowrap">(2) \(x^2 - x\)</span> &nbsp;&nbsp; <span style="white-space:nowrap">(3) \(-\dfrac{x^2}{3}\)</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">(1) \(5 - 2 \times (-3) = 5 + 6 = 11\) <br>(2) \((-3)^2 - (-3) = 9 + 3 = 12\) <br>(3) \(-\dfrac{(-3)^2}{3} = -\dfrac{9}{3} = -3\)</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">4.</span><span>지면의 기온이 \(20\,^\circ\mathrm{C}\)이고, 1&nbsp;km 올라갈 때마다 기온이 \(6\,^\circ\mathrm{C}\)씩 낮아진다. 높이 \(x\)&nbsp;km인 곳의 기온을 식으로 나타내고, 높이 3.5&nbsp;km인 곳의 기온을 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">기온은 \((20 - 6x)\,^\circ\mathrm{C}\). \(x = 3.5\)를 대입하면 \(20 - 6 \times 3.5 = 20 - 21 = -1\), 즉 \(-1\,^\circ\mathrm{C}\).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">5.</span><span>다음 중 일차식을 모두 고르시오.<br><span style="white-space:nowrap">① \(2x - 1\)</span> &nbsp; <span style="white-space:nowrap">② \(x^2 + 1\)</span> &nbsp; <span style="white-space:nowrap">③ \(\dfrac{1}{x} + 2\)</span> &nbsp; <span style="white-space:nowrap">④ \(0 \times x + 5\)</span> &nbsp; <span style="white-space:nowrap">⑤ \(\dfrac{x}{3} - 7\)</span> &nbsp; <span style="white-space:nowrap">⑥ \(3 - y\)</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">①, ⑤, ⑥. &nbsp; ②는 차수가 2이다. ③은 분모에 문자가 있으므로 다항식이 아니다. ④는 정리하면 \(5\)로 상수항뿐이다(차수 0). ⑤는 \(\dfrac{1}{3}x - 7\)이므로 일차식이다.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">6.</span><span>다음을 계산하시오.<br><span style="white-space:nowrap">(1) \(-3(2x - 5)\)</span> &nbsp;&nbsp; <span style="white-space:nowrap">(2) \((8x - 12) \div (-4)\)</span> &nbsp;&nbsp; <span style="white-space:nowrap">(3) \(2(3x - 1) - 3(x - 4)\)</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">(1) \((-3) \times 2x + (-3) \times (-5) = -6x + 15\) <br>(2) \((8x - 12) \times \left(-\dfrac{1}{4}\right) = -2x + 3\) <br>(3) \(6x - 2 - 3x + 12 = (6x - 3x) + (-2 + 12) = 3x + 10\). &nbsp; 검산: \(x = 1\)이면 처음 식 \(2 \times 2 - 3 \times (-3) = 4 + 9 = 13\), 결과 \(3 + 10 = 13\).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">7.</span><span>\(\dfrac{x - 1}{2} - \dfrac{2x - 3}{3}\)을 계산하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">통분하면 \(\dfrac{3(x - 1) - 2(2x - 3)}{6} = \dfrac{3x - 3 - 4x + 6}{6} = \dfrac{-x + 3}{6}\), 즉 \(-\dfrac{1}{6}x + \dfrac{1}{2}\). <br>검산: \(x = 1\)이면 처음 식 \(0 - \dfrac{-1}{3} = \dfrac{1}{3}\), 결과 \(\dfrac{-1 + 3}{6} = \dfrac{1}{3}\).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">8.</span><span>(1) 성냥개비로 정사각형을 가로로 \(n\)칸, 세로로 2칸 붙여 만들 때(위아래 두 줄) 필요한 성냥개비의 개수를 \(n\)으로 나타내고, \(n = 10\)일 때의 개수를 구하시오.<br>(2) 두 자리 자연수에서 십의 자리와 일의 자리 숫자를 바꾼 수를 뺀 값은 언제나 9의 배수임을 보이시오. <span class="lv">활용 · 한 걸음 더</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">(1) 가로 막대는 가로줄 3개에 \(n\)개씩 \(3n\)개, 세로 막대는 세로줄 \((n + 1)\)개에 2개씩 \(2(n + 1)\)개. 합은 \(3n + 2(n + 1) = 3n + 2n + 2 = 5n + 2\). \(n = 10\)이면 \(5 \times 10 + 2 = 52\)개. (확인: \(n = 1\)이면 정사각형 2개를 위아래로 붙인 모양으로 7개, \(5 \times 1 + 2 = 7\).) <br>(2) 십의 자리 숫자를 \(a\), 일의 자리 숫자를 \(b\)라 하면 \((10a + b) - (10b + a) = 10a + b - 10b - a = 9a - 9b = 9(a - b)\). \(a - b\)는 정수이므로 차는 언제나 9의 배수이다. 예: \(52 - 25 = 27 = 9 \times 3\).</div>
+    </details>
+  </article>
+</div>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/curriculum.js"></script>
+<script src="../assets/book.js"></script>
+<script>
+/* ============ 이 장의 그림 ============ */
+const B = Book;
+const M = s => katex.renderToString(s, { throwOnError: false });   // 문장 속 수식
+const S = { n: 4, x: -2, k: 3, u: 2, a: 3, b: -2, c: -1, d: 3 };
+
+// 일차식 ax + b 를 TeX/SVG 글자로: (3, -2) → '3x - 2', (-1, 0) → '-x', (0, 0) → '0'
+function lin(a, b, x = 'x') {
+  let s = a === 0 ? '' : (a === 1 ? '' : a === -1 ? '-' : B.texNum(a)) + x;
+  if (b !== 0) s += s ? ` ${b > 0 ? '+' : '-'} ${B.texNum(Math.abs(b))}` : B.texNum(b);
+  return s || '0';
+}
+const P0 = t => t === '0' ? '0' : `(${t})`;                     // 식을 괄호로 (0 은 그대로)
+const par = v => v < 0 ? `(${B.texNum(v)})` : B.texNum(v);      // 음수는 괄호에
+
+/* 그림 3.1  성냥개비 */
+function fig1() {
+  const n = S.n, total = 3 * n + 1;
+  document.getElementById('n1').textContent = total;
+  document.getElementById('cap1').innerHTML =
+    `정사각형 ${n}개 → ${M(`1 + 3 \\times ${n} = ${total}`)}개.`;
+  const C = B.fig('fig1', { w: 640, h: 156 });
+  const bw = 620, xr = [-0.45, 10.4], u = bw / (xr[1] - xr[0]), bh = 152;
+  const F = C.panel({ x: xr, y: [-0.68, -0.68 + bh / u], box: [10, 2, bw, bh] });
+  const stick = (x1, y1, x2, y2, ink) => {
+    const g = 0.08, L = Math.hypot(x2 - x1, y2 - y1), ex = (x2 - x1) / L * g, ey = (y2 - y1) / L * g;
+    F.line(x1 + ex, y1 + ey, x2 - ex, y2 - ey, ink ? 'c-ink' : 'c-main');
+    F.point(x2 - ex, y2 - ey, ink ? 'p-ink' : 'p-acc', 4);
+  };
+  stick(0, 0, 0, 1, true);
+  for (let i = 0; i < n; i++) {
+    stick(i, 1, i + 1, 1);
+    stick(i, 0, i + 1, 0);
+    stick(i + 1, 0, i + 1, 1);
+    F.text(i + 0.5, 0, '+3', { anchor: 'middle', dy: 24, cls: 't-acc' });
+  }
+  F.text(0, 0, '1', { anchor: 'middle', dy: 24 });
+  F.text(0, 1, `n = ${n}`, { dy: -34, cls: 't-lg' });
+  F.text(0, 1, `성냥개비 ${total}개`, { dx: 70, dy: -34, cls: 't-acc' });
+  C.done();
+}
+
+/* 그림 3.2  대입: x → 2x − 3 */
+function fig2() {
+  const x = S.x, v = 2 * x - 3;
+  const C = B.fig('fig2', { w: 640, h: 200 });
+  const F = C.panel({ x: [-12.6, 6.6], y: [-0.55, 1.45], box: [78, 8, 556, 186] });
+  const top = 1, bot = 0;
+  const numberLine = (y, lab) => {
+    F.line(-12.5, y, 6.5, y, 'axis');
+    for (let t = -12; t <= 6; t++) {
+      C.raw(`<line class="tick" x1="${F.X(t)}" y1="${F.Y(y) - (t % 2 ? 3 : 5)}" x2="${F.X(t)}" y2="${F.Y(y) + (t % 2 ? 3 : 5)}"/>`);
+      if (t % 2 === 0) F.text(t, y, B.num(t), { anchor: 'middle', dy: y === top ? -11 : 21, cls: 't-mut' });
+    }
+    F.text(-12.6, y, lab, { anchor: 'end', dx: -12, dy: 6, cls: 't-lg' });
+  };
+  for (let i = -4; i <= 4; i++) F.line(i, top, 2 * i - 3, bot, 'c-ref');
+  numberLine(top, 'x');
+  numberLine(bot, '2x - 3');
+  F.line(x, top - 0.04, v, bot + 0.07, 'arrow', true);
+  F.point(x, top, 'p-acc', 5.5);
+  F.point(v, bot, 'p-ring', 5.5);
+  F.text(x, top, `x = ${B.num(x)}`, { anchor: 'middle', dy: -30, cls: 't-acc' });
+  F.text(v, bot, B.num(v), { anchor: 'middle', dy: 44, cls: 't-lg t-acc' });
+  C.done();
+
+  // 대입 과정
+  const X = par(x), sq = x * x;
+  const row = (l, r, note) => `<span>${M(l)}</span><span>${M('=')}</span><span>${M(r)}</span><span class="n">${note}</span>`;
+  document.getElementById('sub2').innerHTML =
+    row('2x - 3', `2 \\times ${X} - 3 = ${B.texNum(2 * x)} - 3 = ${B.texNum(v)}`, x < 0 ? '음수는 괄호에 넣어 대입' : '생략된 × 를 되살린다') +
+    row('x^2', `${X}^2 = ${X} \\times ${X} = ${B.texNum(sq)}`, '') +
+    row('-x^2', `-${X}^2 = ${x < 0 ? `-\\{${X} \\times ${X}\\}` : `-(${X} \\times ${X})`} = ${B.texNum(-sq)}`, '제곱을 먼저, 부호는 나중에');
+}
+
+/* 그림 3.3  분배법칙: k(x + u) = kx + ku */
+const XL = 2.35;   // x 막대의 길이 (일부러 정수가 아니게)
+function tileSVG(F, x0, y0, w, h, neg, label, fade) {
+  const X1 = F.X(x0), Y1 = F.Y(y0 + h), W = F.X(x0 + w) - X1, H = F.Y(y0) - Y1;
+  let s = neg
+    ? `<rect class="guide-ink" style="fill:#fbf8f2;stroke:var(--ink);stroke-dasharray:3 2.5;stroke-width:1.2" x="${X1}" y="${Y1}" width="${W}" height="${H}"/>`
+    : `<rect class="shape" style="stroke-width:1.2;fill:rgba(181,54,27,.2)" x="${X1}" y="${Y1}" width="${W}" height="${H}"/>`;
+  if (label) s += `<text x="${X1 + W / 2}" y="${Y1 + H / 2 + 4.5}" text-anchor="middle">${B.svgMath(label)}</text>`;
+  return fade ? `<g opacity=".28">${s}</g>` : s;
+}
+function fig3() {
+  const { k, u } = S;
+  document.getElementById('k3').innerHTML = M(`${k}(x + ${u})`);
+  document.getElementById('u3').innerHTML = M(`x + ${u}`);
+  document.getElementById('cap3').innerHTML =
+    `지금은 ${M(`${k}(x + ${u}) = ${lin(k, k * u)}`)}.`;
+  const C = B.fig('fig3', { w: 640, h: 300 });
+  const xr = [-0.6, 17.4], bw = 640, sc = bw / (xr[1] - xr[0]), bh = 300;
+  const F = C.panel({ x: xr, y: [-1.75, -1.75 + bh / sc], box: [0, 0, bw, bh] });
+  const g = 0.18, w = 1;
+  // 왼쪽: (x + u) 묶음을 세로로 k개
+  for (let i = 0; i < k; i++) {
+    const x0 = i * (w + 0.35);
+    let s = '';
+    for (let j = 0; j < u; j++) s += tileSVG(F, x0, j, w, 1, false, '1');
+    s += tileSVG(F, x0, u + g, w, XL, false, 'x');
+    C.raw(s);
+    C.raw(`<rect class="guide" x="${F.X(x0 - 0.1)}" y="${F.Y(u + g + XL + 0.1)}" width="${F.X(x0 + w + 0.1) - F.X(x0 - 0.1)}" height="${F.Y(-0.1) - F.Y(u + g + XL + 0.1)}" rx="4"/>`);
+  }
+  const lw = k * (w + 0.35) - 0.35;
+  F.text(lw / 2, 0, `(x + ${u}) 묶음 ${k}개`, { anchor: 'middle', dy: 26 });
+  F.text(lw / 2, 0, `${k}(x + ${u})`, { anchor: 'middle', dy: 50, cls: 't-lg t-acc' });
+  // 가운데 등호
+  F.text(7.35, (u + XL) / 2, '=', { anchor: 'middle', dy: 8, cls: 't-lg' });
+  // 오른쪽: x 막대끼리, 1끼리
+  const R0 = 8.6, gx = 0.1;
+  let s = '';
+  for (let i = 0; i < k; i++) {
+    s += tileSVG(F, R0 + i * (w + gx), u + 0.75, w, XL, false, 'x');
+    for (let j = 0; j < u; j++) s += tileSVG(F, R0 + i * (w + gx), j, w, 1, false, '1');
+  }
+  C.raw(s);
+  const rw = k * (w + gx) - gx;
+  F.text(R0 + rw, u + 0.75 + XL / 2, `x가 ${k}개 → ${lin(k, 0)}`, { dx: 12, dy: 5 });
+  F.text(R0 + rw, u / 2, `1이 ${k * u}개 → ${k * u}`, { dx: 12, dy: 5 });
+  F.text(R0 + rw / 2, 0, lin(k, k * u), { anchor: 'middle', dy: 50, cls: 't-lg t-acc' });
+  C.done();
+}
+
+/* 그림 3.4  동류항: (ax + b) + (cx + d) */
+function fig4() {
+  const { a, b, c, d } = S;
+  const C = B.fig('fig4', { w: 640, h: 312 });
+  const xr = [0, 21.6], sc = 640 / 21.6, bh = 312;
+  const F = C.panel({ x: xr, y: [-0.25, -0.25 + bh / sc], box: [0, 0, 640, bh] });
+  const TX = 2.4, P = 1.2, T0 = 5.4, GAP = 0.7;
+  // 한 줄에 x 막대 xs[], 1 조각 us[] 를 그린다 (+1 / -1 / 0=흐리게 지운 짝)
+  const drawRow = (y0, xs, us) => {
+    let s = '', at = T0;
+    xs.forEach(t => { s += tileSVG(F, at, y0, 1, TX, t.neg, t.neg ? '-x' : 'x', t.fade); at += P; });
+    if (xs.length && us.length) at += GAP;
+    us.forEach(t => { s += tileSVG(F, at, y0, 1, 1, t.neg, t.neg ? '-' : '', t.fade); at += P; });
+    C.raw(s);
+  };
+  const many = (n, extra = {}) => Array.from({ length: Math.abs(n) }, () => ({ neg: n < 0, ...extra }));
+  const rows = [8.25, 4.65, 0.45];
+  drawRow(rows[0], many(a), many(b));
+  drawRow(rows[1], many(c), many(d));
+  // 합: 짝지어 0이 되는 것은 흐리게
+  const merge = (p, q) => {
+    const pos = Math.max(p, 0) + Math.max(q, 0), neg = Math.max(-p, 0) + Math.max(-q, 0), z = Math.min(pos, neg);
+    const out = [];
+    for (let i = 0; i < z; i++) out.push({ neg: false, fade: true }, { neg: true, fade: true });
+    return out.concat(many(pos - neg));
+  };
+  const mx = merge(a, c), mu = merge(b, d);
+  drawRow(rows[2], mx, mu);
+  // 지운 짝 위에 사선
+  const strike = (list, start, h) => {
+    for (let i = 0; i + 1 < list.length && list[i].fade; i += 2) {
+      F.line(start + i * P - 0.1, rows[2] - 0.1, start + (i + 1) * P + 1.1, rows[2] + h + 0.1, 'c-thin');
+    }
+  };
+  strike(mx, T0, TX);
+  strike(mu, T0 + mx.length * P + (mx.length && mu.length ? GAP : 0), 1);
+  F.line(0.2, 3.7, 21.4, 3.7, 'c-thin');
+  F.text(0.3, rows[0] + TX / 2, lin(a, b), { dy: 6, cls: 't-lg' });
+  F.text(0.3, rows[1] + TX / 2, `+ ${P0(lin(c, d))}`, { dy: 6, cls: 't-lg' });
+  F.text(0.3, rows[2] + TX / 2, `= ${lin(a + c, b + d)}`, { dy: 6, cls: 't-lg t-acc' });
+  C.done();
+  const sum = (p, q) => `${B.texNum(p)} ${q < 0 ? '+ (' + B.texNum(q) + ')' : '+ ' + B.texNum(q)}`;
+  B.tex('eq4', `${P0(lin(a, b))} + ${P0(lin(c, d))} = \\{${sum(a, c)}\\}x + \\{${sum(b, d)}\\} = ${lin(a + c, b + d)}`, true);
+}
+
+B.live(S, () => { fig1(); fig2(); fig3(); fig4(); });
+</script>
+</body>
+</html>

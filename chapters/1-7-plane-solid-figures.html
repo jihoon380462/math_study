@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>평면도형과 입체도형 · 제1권 Ⅶ · 수학의 길</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+<div class="wrap">
+
+  <section class="opener">
+    <div class="numeral"></div>
+    <div>
+      <div class="label"></div>
+      <h1>평면도형과<br>입체도형</h1>
+      <p class="epigraph">벌집의 육각형, 바퀴의 둥근 테, 음료 캔의 원기둥.<br>이 장은 도형의 각과 길이, 넓이와 부피를 공식이 아니라 '왜 그렇게 되는가'에서부터 다시 세운다.</p>
+      <div class="objectives">
+        <div class="t">이 장의 목표</div>
+        <ol>
+          <li>다각형을 삼각형으로 나누어 내각의 합과 외각의 합을 설명할 수 있다.</li>
+          <li>부채꼴의 호의 길이와 넓이가 중심각의 크기에 정비례함을 알고, 이를 계산에 쓸 수 있다.</li>
+          <li>다면체와 회전체를 구별하고, 정다면체가 다섯 가지뿐인 이유를 말할 수 있다.</li>
+          <li>전개도를 이용해 기둥·뿔·구의 겉넓이와 부피를 구할 수 있다.</li>
+        </ol>
+        <div class="t" style="margin-top:16px">먼저 알고 오면 좋은 것</div>
+        제1권 Ⅴ 좌표평면과 그래프 (정비례) &nbsp;·&nbsp; 제1권 Ⅵ 기본 도형 (맞꼭지각, 평행선의 성질) &nbsp;·&nbsp; 초등학교에서 배운 삼각형·직사각형·원의 넓이
+      </div>
+    </div>
+  </section>
+
+  <article class="text">
+
+    <!-- ===================== 7.1 ===================== -->
+    <h2 data-sec="7.1"><span class="no">7.1</span>다각형</h2>
+    <p>세 개 이상의 선분으로 둘러싸인 평면도형을 <b>다각형</b>이라 한다. 다각형을 이루는 선분을 <b>변</b>, 변과 변이 만나는 점을 <b>꼭짓점</b>이라 하고, 변이 \(n\)개인 다각형을 \(n\)각형이라 부른다. 삼각형, 사각형, 오각형이 모두 다각형이다. 원처럼 곡선이 섞여 있거나, 선분이 끊어져 있어 완전히 둘러싸지 못한 도형은 다각형이 아니다.</p>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>다각형에서 이웃한 두 변이 이루는 내부의 각을 그 꼭짓점에서의 <b>내각</b>이라 한다. 한 변과 그 변에 이웃한 변의 연장선이 이루는 각을 그 꼭짓점에서의 <b>외각</b>이라 한다.</p>
+    </div>
+    <aside class="sn"><b>외각은 두 개?</b><br>한 꼭짓점에서 어느 변을 연장하느냐에 따라 외각을 두 개 그릴 수 있다. 그러나 두 각은 맞꼭지각이므로 크기가 같다. 그래서 꼭짓점마다 외각 하나만 생각한다.</aside>
+    <p>외각은 내각 바로 옆에서 연장선과 함께 한 직선을 이룬다. 그러므로 어느 꼭짓점에서나 내각과 외각의 크기의 합은 \(180^\circ\)이다. 이 단순한 사실이 이 절에서 몇 번이고 쓰인다.</p>
+
+    <h3>삼각형의 세 내각</h3>
+    <p>다각형에 관한 이야기는 모두 삼각형에서 시작한다. 삼각형 \(ABC\)의 꼭짓점 \(A\)를 지나고 변 \(BC\)에 평행한 직선 \(l\)을 그어 보자.</p>
+    <figure>
+      <svg id="fig1"></svg>
+      <figcaption><b>그림 7.1</b>같은 표시를 한 각끼리 크기가 같다(평행선의 엇각). 세 각이 직선 \(l\) 위에 모여 평각 \(180^\circ\)를 이룬다.</figcaption>
+    </figure>
+    <p>제1권 Ⅵ장에서 보았듯이 평행한 두 직선이 다른 한 직선과 만날 때 생기는 엇각은 크기가 같다. 그래서 \(A\)의 왼쪽에 생긴 각은 \(\angle B\)와 같고, 오른쪽에 생긴 각은 \(\angle C\)와 같다. 그런데 이 두 각과 \(\angle A\)는 직선 \(l\) 위에 빈틈없이 나란히 놓여 평각을 이룬다. 따라서</p>
+    \[ \angle A + \angle B + \angle C = 180^\circ \]
+    <p>이다. 삼각형의 모양이 어떻든 이 논리는 그대로 통하므로, <b>모든 삼각형의 세 내각의 크기의 합은 \(180^\circ\)</b>이다. 여기서 외각의 성질도 곧바로 나온다. 꼭짓점 \(C\)에서의 외각은 \(180^\circ - \angle C\)인데, 위 식에서 \(180^\circ - \angle C = \angle A + \angle B\)이다. 즉 <b>삼각형의 한 외각의 크기는 그와 이웃하지 않는 두 내각의 크기의 합과 같다.</b></p>
+
+    <h3>\(n\)각형의 내각의 합</h3>
+    <p>사각형은 대각선 하나로 삼각형 두 개로 나뉜다. 오각형은 한 꼭짓점에서 대각선 두 개를 그으면 삼각형 세 개로 나뉜다. 일반적으로 \(n\)각형의 한 꼭짓점에서는 자기 자신과 이웃한 두 꼭짓점을 뺀 \((n-3)\)개의 꼭짓점으로 대각선을 그을 수 있고, 이 대각선들이 \(n\)각형을 \((n-2)\)개의 삼각형으로 나눈다.</p>
+    <aside class="sn hint">← 붉은 숫자를 좌우로 끌어 보세요 →<br><span style="color:var(--ink-soft)">본문 속 붉은 점선 숫자는 모두 이렇게 바꿀 수 있다. 클릭한 뒤 ← → 키로도 바뀐다.</span></aside>
+    <p>꼭짓점의 개수를 \(n =\) <span class="scrub" data-var="n" data-min="3" data-max="12" data-step="1"></span> 으로 바꾸어 보라. <span id="t2"></span></p>
+    <figure>
+      <svg id="fig2"></svg>
+      <figcaption><b>그림 7.2</b>왼쪽: 붉은 점에서 그은 대각선이 다각형을 삼각형으로 나눈다. 오른쪽: 꼭짓점의 개수 \(n\)에 따른 내각의 합. <span id="cap2"></span></figcaption>
+    </figure>
+    <p>삼각형들의 내각을 모두 모으면 정확히 \(n\)각형의 내각이 된다. 삼각형의 꼭짓점은 모두 \(n\)각형의 꼭짓점이고, 삼각형들의 각이 겹치지도 빠지지도 않고 \(n\)각형의 각을 채우기 때문이다. 그러므로 다음이 성립한다. 그림은 정다각형으로 그렸지만 이 논리는 모양과 상관없다.</p>
+    <div class="def">
+      <div class="label">정리</div>
+      <p>\(n\)각형의 내각의 크기의 합은</p>
+      \[ 180^\circ \times (n - 2) \tag{7.1} \]
+    </div>
+    <p>그림 7.2의 오른쪽 점들이 한 직선 위에 놓이는 것도 같은 이유다. 꼭짓점이 하나 늘 때마다 삼각형이 하나 늘어나므로, 내각의 합은 \(180^\circ\)씩 커진다.</p>
+    <p>내친김에 대각선의 개수도 세어 두자. 꼭짓점마다 \((n-3)\)개씩이니 \(n(n-3)\)개를 그은 것 같지만, 대각선 \(AC\)는 \(A\)에서 한 번, \(C\)에서 한 번, 두 번 세어졌다. 따라서 \(n\)각형의 대각선은 모두 \(\dfrac{n(n-3)}{2}\)개이다. 육각형이라면 \(\dfrac{6 \times 3}{2} = 9\)개이다.</p>
+
+    <h3>외각의 합은 언제나 360°</h3>
+    <p>이번에는 다각형의 둘레를 따라 걷는다고 상상하자. 한 변을 따라 걷다가 꼭짓점에 이르면 다음 변 쪽으로 몸을 틀어야 하는데, 이때 트는 각이 바로 그 꼭짓점의 외각이다. 한 바퀴를 돌아 처음 자리에 오면 처음과 같은 방향을 보게 되므로, 그동안 튼 각을 모두 더하면 꼭 한 바퀴, 곧 \(360^\circ\)일 것이다.</p>
+    <p>계산으로도 확인할 수 있다. 꼭짓점마다 내각과 외각의 합이 \(180^\circ\)이므로 \(n\)개의 꼭짓점에서 모두 더하면 \(180^\circ \times n\)이다. 여기서 내각의 합 (7.1)을 빼면 외각의 합만 남는다.</p>
+    <div class="derive">
+      <span>(외각의 합)</span><span>\(=\)</span><span>\(180^\circ \times n - 180^\circ \times (n-2)\)</span><span class="n">(내각 + 외각) 전체에서 내각의 합을 뺀다</span>
+      <span></span><span>\(=\)</span><span>\(180^\circ \times n - 180^\circ \times n + 360^\circ\)</span><span class="n">괄호를 푼다</span>
+      <span></span><span>\(=\)</span><span>\(360^\circ\)</span><span class="n">\(n\)이 사라진다</span>
+    </div>
+    <p>\(n\)이 지워졌다는 것이 핵심이다. <b>다각형의 외각의 크기의 합은 꼭짓점의 개수와 상관없이 언제나 \(360^\circ\)</b>이다. 아래 다각형은 일부러 찌그러뜨려 그렸다. 꼭짓점을 \(n =\) <span class="scrub" data-var="n2" data-min="3" data-max="8" data-step="1"></span> 개로 바꾸어도 외각들을 한 점에 모으면 언제나 꼭 한 바퀴가 된다.</p>
+    <figure>
+      <svg id="fig3"></svg>
+      <figcaption><b>그림 7.3</b>왼쪽: 화살표 방향으로 둘레를 걸을 때 꼭짓점마다 트는 각(외각). 오른쪽: 그 외각들을 한 점에 모은 것. <span id="cap3"></span></figcaption>
+    </figure>
+    <aside class="sn"><span class="tag">로봇공학으로 가는 길</span>'걸으며 트는 각'은 이동 로봇이 실제로 하는 계산이다. 로봇은 꺾을 때마다 자기가 향한 방향(헤딩)을 갱신하는데, 볼록한 닫힌 경로를 한 바퀴 돌아 제자리에 오면 방향 변화의 합은 \(360^\circ\)이어야 한다. 제10권 Ⅺ장 「이동 로봇의 기구학」의 오도메트리에서 방향을 누적하는 계산이 이것이다.</aside>
+    <p>외각의 합이 \(n\)과 상관없다는 사실은 계산을 크게 줄여 준다. 내각을 하나하나 구하기 어려울 때에도 외각 쪽에서 접근하면 답이 쉽게 나오는 경우가 많다.</p>
+
+    <h3>정다각형</h3>
+    <p>모든 변의 길이가 같고 모든 내각의 크기가 같은 다각형을 <b>정다각형</b>이라 한다. 정\(n\)각형은 \(n\)개의 내각이 모두 같으므로 (7.1)을 \(n\)으로 나누면 한 내각이 되고, 외각의 합 \(360^\circ\)를 \(n\)으로 나누면 한 외각이 된다. 곧 정\(n\)각형의 한 내각과 한 외각의 크기는 각각</p>
+    \[ \frac{180^\circ \times (n - 2)}{n}, \qquad \frac{360^\circ}{n} \]
+    <p>이다.</p>
+    <aside class="sn"><span class="tag">자주 하는 실수</span>변의 길이만 같다고 정다각형이 되지는 않는다. 마름모는 네 변의 길이가 같지만 내각이 서로 다를 수 있고, 직사각형은 네 내각이 같지만 변의 길이가 다를 수 있다. 두 조건이 모두 필요하다.</aside>
+    <p>예를 들어 한 외각이 \(30^\circ\)인 정다각형은 \(360^\circ \div 30^\circ = 12\)이므로 정십이각형이고, 한 내각은 \(180^\circ - 30^\circ = 150^\circ\)이다. 같은 답을 (7.1)로 구하면 \(\dfrac{180^\circ \times 10}{12} = 150^\circ\). 외각을 거치는 쪽이 훨씬 가볍다.</p>
+
+    <!-- ===================== 7.2 ===================== -->
+    <h2 data-sec="7.2"><span class="no">7.2</span>원과 부채꼴</h2>
+    <p>평면 위의 한 점 \(O\)에서 일정한 거리에 있는 모든 점으로 이루어진 도형을 <b>원</b>이라 한다. 점 \(O\)를 원의 <b>중심</b>, 그 일정한 거리를 <b>반지름</b>이라 한다. 원과 관련된 이름들을 그림 7.4에 모았다.</p>
+    <figure>
+      <svg id="fig4"></svg>
+      <figcaption><b>그림 7.4</b>왼쪽: 호, 현, 할선. 오른쪽: 부채꼴과 중심각, 활꼴.</figcaption>
+    </figure>
+    <ul class="plain">
+      <li><b>호</b> \(AB\): 원 위의 두 점 \(A, B\)로 나뉜 원의 두 부분 가운데 하나. 기호로 \(\overset{\frown}{AB}\)라 쓰고, 보통은 짧은 쪽을 가리킨다.</li>
+      <li><b>현</b> \(AB\): 원 위의 두 점 \(A, B\)를 이은 선분. 원의 중심을 지나는 현이 지름이며, 지름은 가장 긴 현이다.</li>
+      <li><b>할선</b>: 원 위의 두 점을 지나는 직선. 현을 양쪽으로 끝없이 늘인 것이다.</li>
+      <li><b>부채꼴</b>: 두 반지름과 그 사이의 호로 이루어진 도형. 두 반지름이 이루는 각을 부채꼴의 <b>중심각</b>이라 한다.</li>
+      <li><b>활꼴</b>: 현과 호로 이루어진 도형.</li>
+    </ul>
+    <aside class="sn">반원은 부채꼴이면서 동시에 활꼴이다. 중심각이 \(180^\circ\)인 부채꼴이고, 지름이라는 현과 호로 이루어진 활꼴이기도 하다.</aside>
+    <p>부채꼴은 이름 그대로 부채를 펼친 모양이고, 활꼴은 활에 시위를 건 모양이다. 이름이 모양을 말해 준다.</p>
+
+    <h3>원주율과 원의 넓이</h3>
+    <p>원의 크기가 달라도 <b>(원의 둘레) ÷ (지름)</b>은 언제나 같은 값이다. 원은 모두 모양이 같고 크기만 다른 도형이어서, 확대하면 둘레와 지름이 같은 비율로 커지기 때문이다. 이 일정한 값을 <b>원주율</b>이라 하고 그리스 문자 \(\pi\)(파이)로 나타낸다.</p>
+    <aside class="sn">기원전 3세기의 아르키메데스는 원의 안과 밖에 정구십육각형을 그려 그 둘레를 계산하고, \(\pi\)가 \(3\tfrac{10}{71}\)과 \(3\tfrac{1}{7}\) 사이에 있음을 보였다. 소수로 약 3.1408과 3.1429 사이이다. 다각형으로 원에 다가가는 생각은 그림 7.5에서도 쓰인다.</aside>
+    <p>\(\pi = 3.14159\cdots\)는 소수점 아래가 끝없이 이어지면서 되풀이되지도 않는 수이다(제3권 Ⅰ장에서 이런 수를 무리수라고 부른다). 그래서 계산할 때는 \(\pi\)를 문자처럼 그대로 두는 것이 정확하다. 반지름이 \(r\)인 원의 둘레 \(l\)과 넓이 \(S\)는</p>
+    \[ l = 2\pi r, \qquad S = \pi r^2 \]
+    <p>이다. 둘레는 원주율의 정의, 곧 (지름 \(2r\)) \(\times\, \pi\)에서 바로 나온다. 그러면 넓이는 왜 \(\pi r^2\)일까? 원을 똑같은 부채꼴 <span class="scrub" data-var="pc" data-min="4" data-max="48" data-step="2"></span> 조각으로 잘라, 위쪽 절반은 뾰족한 끝이 아래로, 아래쪽 절반은 뾰족한 끝이 위로 가도록 번갈아 늘어놓아 보자.</p>
+    <figure>
+      <svg id="fig5"></svg>
+      <figcaption><b>그림 7.5</b>원을 부채꼴로 잘라 번갈아 늘어놓은 것. <span id="cap5"></span></figcaption>
+    </figure>
+    <p>조각이 많아질수록 아래위의 구불구불한 호는 곧게 펴지고 비스듬한 옆선은 수직에 가까워져, 전체가 직사각형에 가까워진다. 이 직사각형의 세로는 반지름 \(r\)이고, 가로는 원둘레의 절반인 \(\pi r\)이다. 원둘레의 절반은 위쪽에, 나머지 절반은 아래쪽에 놓였기 때문이다. 따라서 원의 넓이는 \(\pi r \times r = \pi r^2\)이다.</p>
+
+    <h3>부채꼴의 호의 길이와 넓이</h3>
+    <p>한 원에서 중심각을 두 배로 하면, 부채꼴은 똑같은 부채꼴 두 개를 붙인 모양이 되므로 호의 길이도 넓이도 두 배가 된다. 세 배, 절반으로 해도 마찬가지다. 즉 <b>한 원에서 부채꼴의 호의 길이와 넓이는 각각 중심각의 크기에 정비례한다.</b> 중심각이 \(360^\circ\)인 부채꼴은 원 전체이므로, 중심각이 \(x^\circ\)인 부채꼴은 원의 \(\dfrac{x}{360}\)만큼이다.</p>
+    <p>반지름 \(r =\) <span class="scrub" data-var="r" data-min="2" data-max="5" data-step="0.5"></span>, 중심각 \(x =\) <span class="scrub" data-var="x" data-min="5" data-max="360" data-step="5"></span>\(^\circ\) 로 바꾸어 보라. <span id="t6"></span></p>
+    <figure>
+      <svg id="fig6"></svg>
+      <figcaption><b>그림 7.6</b>왼쪽: 부채꼴(붉은 선이 호, 점선이 현). 오른쪽: 중심각 \(x^\circ\)에 따른 호의 길이(붉은 직선)와 현의 길이(검은 곡선). <span id="cap6"></span></figcaption>
+    </figure>
+    <p>정리하면, 반지름이 \(r\), 중심각이 \(x^\circ\)인 부채꼴의 호의 길이 \(l\)과 넓이 \(S\)는 다음과 같다.</p>
+    \[ l = 2\pi r \times \frac{x}{360}, \qquad S = \pi r^2 \times \frac{x}{360} \tag{7.2} \]
+    <aside class="sn"><span class="tag">자주 하는 실수</span>현의 길이는 중심각에 정비례하지 <b>않는다</b>. 중심각이 같으면 현의 길이도 같지만, 중심각을 두 배로 한다고 현이 두 배가 되지는 않는다.</aside>
+    <p>호와 달리 현은 그렇지 않다. 그림 7.6 오른쪽의 검은 곡선은 직선이 아니다. 구체적으로 보자. 중심각이 \(60^\circ\)이면 삼각형 \(OAB\)는 두 변이 반지름이고 끼인각이 \(60^\circ\)인 이등변삼각형이어서 나머지 두 각도 \(60^\circ\)씩, 곧 정삼각형이 된다. 그래서 현의 길이는 \(r\)이다. 중심각을 세 배인 \(180^\circ\)로 하면 현은 지름 \(2r\)이 될 뿐, \(3r\)이 되지 않는다. 호는 원을 따라 휘어 있으므로 중심각을 늘리면 그만큼 길어지지만, 현은 지름보다 길어질 수 없다.</p>
+
+    <h3>넓이를 호의 길이로 나타내기</h3>
+    <p>(7.2)의 두 식을 나란히 놓으면 넓이를 호의 길이로 나타낼 수 있다.</p>
+    <div class="derive">
+      <span>\(S\)</span><span>\(=\)</span><span>\(\pi r^2 \times \dfrac{x}{360}\)</span><span class="n"></span>
+      <span></span><span>\(=\)</span><span>\(\dfrac12 \times r \times \left(2\pi r \times \dfrac{x}{360}\right)\)</span><span class="n">\(\pi r^2 = \frac12 \times r \times 2\pi r\)</span>
+      <span></span><span>\(=\)</span><span>\(\dfrac12 r l\)</span><span class="n">괄호 안이 호의 길이 \(l\)</span>
+    </div>
+    \[ S = \frac12 r l \tag{7.3} \]
+    <aside class="sn"><b>각을 길이로 재기</b><br>중심각을 도(°) 대신 '호의 길이 ÷ 반지름'으로 재는 방법을 호도법이라 한다. 호의 길이가 반지름과 같을 때의 중심각이 1라디안(약 \(57.3^\circ\))이고, \(180^\circ = \pi\)라디안이다. 이렇게 재면 (7.2)와 (7.3)이 \(l = r\theta\), \(S = \frac12 r^2\theta\)로 짧아진다. 제5권 Ⅲ장 「삼각함수」에서 본격적으로 쓴다.</aside>
+    <p>중심각을 몰라도 반지름과 호의 길이만 알면 넓이를 구할 수 있다는 뜻이다. 이 식은 삼각형의 넓이 공식 \(\frac12\) × (밑변) × (높이)를 닮았는데, 우연이 아니다. 그림 7.5처럼 부채꼴을 가는 조각으로 자르면 조각 하나하나는 높이가 \(r\)인 가는 삼각형에 가깝고, 그 밑변을 모두 더하면 호의 길이 \(l\)이 된다.</p>
+    <p>예를 들어 반지름이 \(6\) cm, 중심각이 \(60^\circ\)인 부채꼴의 호의 길이는 \(2\pi \times 6 \times \frac{60}{360} = 2\pi\) (cm)이고, 넓이는 (7.3)으로 \(\frac12 \times 6 \times 2\pi = 6\pi\) (cm²)이다. (7.2)로 \(\pi \times 36 \times \frac{60}{360} = 6\pi\)를 계산해도 같다.</p>
+    <aside class="sn"><span class="tag">로봇공학으로 가는 길</span>바퀴 축에 달린 엔코더는 바퀴가 몇 도 돌았는지를 센다. 미끄러지지 않는다면 로봇이 나아간 거리는 그 각에 대한 호의 길이 \(2\pi r \times x \div 360\)이다. 왼쪽·오른쪽 바퀴의 이 거리로 로봇의 위치와 방향을 추정하는 것이 제10권 Ⅺ장 「이동 로봇의 기구학」의 오도메트리이다.</aside>
+    <p>호의 길이는 굴러가는 바퀴에서 눈으로 볼 수 있다. 반지름이 \(r\)인 바퀴가 미끄러지지 않고 \(x^\circ\) 돌면, 바퀴 둘레 가운데 그 중심각에 해당하는 호가 바닥에 차례로 닿았다 떨어지므로 바퀴는 정확히 그 호의 길이만큼 나아간다. 반지름이 \(3\) cm인 바퀴가 \(120^\circ\) 돌면 \(2\pi \times 3 \times \frac{120}{360} = 2\pi \approx 6.28\) (cm)를 간다.</p>
+
+    <!-- ===================== 7.3 ===================== -->
+    <h2 data-sec="7.3"><span class="no">7.3</span>다면체와 회전체</h2>
+    <p>평면도형이 평면 위에 놓인 도형이라면, <b>입체도형</b>은 공간의 일부를 차지하는 도형이다. 입체도형은 크게 둘로 나뉜다. 겉면이 모두 평평한 다각형인 것과, 굽은 면을 가진 것이다.</p>
+
+    <h3>다면체</h3>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>다각형인 면으로만 둘러싸인 입체도형을 <b>다면체</b>라 한다. 다면체를 둘러싼 다각형을 <b>면</b>, 면과 면이 만나는 선분을 <b>모서리</b>, 모서리와 모서리가 만나는 점을 <b>꼭짓점</b>이라 한다. 면이 4개, 5개, 6개, … 인 다면체를 각각 사면체, 오면체, 육면체, … 라 한다.</p>
+    </div>
+    <p>다면체 가운데 자주 만나는 세 가족이 있다.</p>
+    <ul class="plain">
+      <li><b>각기둥</b>: 두 밑면이 서로 평행하고 합동인 다각형이며, 옆면이 모두 직사각형인 다면체.</li>
+      <li><b>각뿔</b>: 밑면이 다각형이고 옆면이 모두 삼각형인 다면체. 옆면들은 한 꼭짓점에서 만난다.</li>
+      <li><b>각뿔대</b>: 각뿔을 밑면에 평행한 평면으로 잘랐을 때 생기는 두 입체도형 가운데 각뿔이 아닌 쪽. 두 밑면은 평행하지만 크기가 다르고, 옆면은 모두 사다리꼴이다.</li>
+    </ul>
+    <p>이름은 밑면의 모양을 따른다. 밑면이 오각형이면 오각기둥, 오각뿔, 오각뿔대이다. 면, 모서리, 꼭짓점의 개수는 다음과 같다.</p>
+    <table class="sum">
+      <thead><tr><th></th><th>면의 개수</th><th>모서리의 개수</th><th>꼭짓점의 개수</th></tr></thead>
+      <tbody>
+        <tr><td>\(n\)각기둥</td><td>\(n + 2\)</td><td>\(3n\)</td><td>\(2n\)</td></tr>
+        <tr><td>\(n\)각뿔</td><td>\(n + 1\)</td><td>\(2n\)</td><td>\(n + 1\)</td></tr>
+        <tr><td>\(n\)각뿔대</td><td>\(n + 2\)</td><td>\(3n\)</td><td>\(2n\)</td></tr>
+      </tbody>
+    </table>
+    <aside class="sn"><b>오일러의 공식</b><br>표의 세 줄에서 (꼭짓점) − (모서리) + (면)을 계산해 보라. 각기둥은 \(2n - 3n + (n + 2) = 2\), 각뿔은 \((n+1) - 2n + (n+1) = 2\). 18세기 수학자 오일러가 찾은 이 관계는 볼록한 다면체라면 어느 것에서나 성립한다.</aside>
+    <p>표를 외울 필요는 없다. 세어 보면 된다. \(n\)각기둥의 꼭짓점은 위 밑면에 \(n\)개, 아래 밑면에 \(n\)개로 \(2n\)개이다. 모서리는 위 밑면의 \(n\)개, 아래 밑면의 \(n\)개, 두 밑면을 잇는 옆 모서리 \(n\)개로 \(3n\)개이다. 면은 밑면 2개와 옆면 \(n\)개이다. \(n\)각뿔은 밑면의 꼭짓점 \(n\)개에 꼭대기 하나가 더해지고, 모서리는 밑면의 \(n\)개와 꼭대기로 올라가는 \(n\)개이다. 각뿔대는 각뿔의 꼭대기를 잘라 내어 밑면이 하나 더 생긴 것이므로 개수가 각기둥과 같다.</p>
+
+    <h3>정다면체는 왜 다섯 가지뿐인가</h3>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>모든 면이 서로 합동인 정다각형이고, 각 꼭짓점에 모인 면의 개수가 모두 같은 다면체를 <b>정다면체</b>라 한다.</p>
+    </div>
+    <p>정다면체는 정사면체, 정육면체, 정팔면체, 정십이면체, 정이십면체의 다섯 가지뿐이다. 정다각형은 끝없이 많은데 정다면체는 왜 다섯 개뿐일까? 꼭짓점 하나만 들여다보면 이유가 보인다.</p>
+    <ul class="plain">
+      <li>입체의 꼭짓점이 되려면 그 꼭짓점에 면이 <b>적어도 3개</b> 모여야 한다. 면 2개로는 공간을 둘러쌀 수 없다.</li>
+      <li>한 꼭짓점에 모인 각의 합은 <b>\(360^\circ\)보다 작아야</b> 한다. 꼭 \(360^\circ\)이면 평평하게 깔려 버리고, 넘으면 겹친다. \(360^\circ\)보다 작아야 남는 틈을 접어 붙여 뾰족한 꼭짓점을 만들 수 있다.</li>
+    </ul>
+    <p>면의 모양을 정 <span class="scrub" data-var="m" data-min="3" data-max="6" data-step="1"></span> 각형으로, 한 꼭짓점에 모이는 면의 개수를 <span class="scrub" data-var="k" data-min="3" data-max="6" data-step="1"></span> 개로 바꾸어 가며, 평면 위에 펼쳐 보라.</p>
+    <figure>
+      <svg id="fig7"></svg>
+      <figcaption><b>그림 7.7</b>한 꼭짓점에 정다각형을 모아 평면에 펼친 모습. <span id="cap7"></span></figcaption>
+    </figure>
+    <p>정삼각형은 한 내각이 \(60^\circ\)이므로 한 꼭짓점에 3개(\(180^\circ\)), 4개(\(240^\circ\)), 5개(\(300^\circ\))까지 모일 수 있고, 6개면 \(360^\circ\)가 되어 안 된다. 정사각형(\(90^\circ\))은 3개(\(270^\circ\))만, 정오각형(\(108^\circ\))도 3개(\(324^\circ\))만 된다. 정육각형(\(120^\circ\))은 3개만 모여도 \(360^\circ\)이고, 정칠각형부터는 한 내각이 \(120^\circ\)보다 크므로 3개도 모일 수 없다. 가능한 경우는 정확히 다섯이고, 다섯 경우 모두 실제로 정다면체가 만들어진다.</p>
+    <table class="sum">
+      <thead><tr><th></th><th>면의 모양</th><th>꼭짓점에 모인 면</th><th>면</th><th>모서리</th><th>꼭짓점</th></tr></thead>
+      <tbody>
+        <tr><td>정사면체</td><td>정삼각형</td><td>3</td><td>4</td><td>6</td><td>4</td></tr>
+        <tr><td>정육면체</td><td>정사각형</td><td>3</td><td>6</td><td>12</td><td>8</td></tr>
+        <tr><td>정팔면체</td><td>정삼각형</td><td>4</td><td>8</td><td>12</td><td>6</td></tr>
+        <tr><td>정십이면체</td><td>정오각형</td><td>3</td><td>12</td><td>30</td><td>20</td></tr>
+        <tr><td>정이십면체</td><td>정삼각형</td><td>5</td><td>20</td><td>30</td><td>12</td></tr>
+      </tbody>
+    </table>
+    <aside class="sn"><b>모서리와 꼭짓점도 세어진다</b><br>정십이면체는 정오각형 12개이니 변이 \(12 \times 5 = 60\)개인데, 모서리 하나에 면이 2개씩 만나므로 모서리는 \(60 \div 2 = 30\)개. 꼭짓점 하나에 면이 3개씩 모이므로 꼭짓점은 \(60 \div 3 = 20\)개이다.</aside>
+    <aside class="sn">축구공은 정오각형 12개와 정육각형 20개로 되어 있다. 면의 모양이 두 가지이므로 정다면체가 아니다. 정이십면체의 꼭짓점들을 깎아 낸 모양이다.</aside>
+    <p>표의 개수도 외울 필요가 없다. 면의 개수와 면의 모양, 한 꼭짓점에 모인 면의 개수만 알면 모서리와 꼭짓점의 개수를 계산할 수 있다(여백 참고). 다섯 줄 모두 오일러의 공식 (꼭짓점) − (모서리) + (면) \(= 2\)도 성립한다.</p>
+
+    <h3>회전체</h3>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>평면도형을 한 직선을 축으로 하여 1회전 시킬 때 생기는 입체도형을 <b>회전체</b>라 하고, 그 직선을 <b>회전축</b>이라 한다. 원기둥, 원뿔, 원뿔대, 구가 회전체이다. 원기둥, 원뿔, 원뿔대에서 옆면을 만드는 선분을 <b>모선</b>이라 한다.</p>
+    </div>
+    <p>한 변이 회전축 위에 놓인 직각사다리꼴을 돌려 보자. 밑변은 2로 두고, 윗변을 <span class="scrub" data-var="ra" data-min="0" data-max="2" data-step="0.25"></span>, 돌린 각을 <span class="scrub" data-var="phi" data-min="0" data-max="360" data-step="15"></span>\(^\circ\) 로 바꾸어 보라.</p>
+    <figure>
+      <svg id="fig8"></svg>
+      <figcaption><b>그림 7.8</b>회전축(가운데 점선)을 축으로 평면도형을 돌리는 모습. 붉은 곡선은 두 꼭짓점이 지나간 자취, 회색 점선은 다 돌았을 때의 입체도형. <span id="cap8"></span></figcaption>
+    </figure>
+    <p>윗변이 0이면 도형은 직각삼각형이 되어 <b>원뿔</b>이 생기고, 윗변이 밑변과 같으면 직사각형이 되어 <b>원기둥</b>이 생긴다. 그 사이이면 <b>원뿔대</b>이다. 원뿔대는 원뿔을 밑면에 평행한 평면으로 잘랐을 때 꼭대기 쪽이 아닌 부분이기도 하다. 반원을 지름을 축으로 하여 돌리면 <b>구</b>가 생긴다.</p>
+    <p>회전체를 자르면 단면에서 두 가지 성질을 볼 수 있다.</p>
+    <ul class="plain">
+      <li><b>회전축에 수직인 평면</b>으로 자르면 단면은 언제나 원이다. 단면의 점들은 모두 회전축 위의 한 점을 중심으로 빙 돌아간 점들이기 때문이다.</li>
+      <li><b>회전축을 품은 평면</b>으로 자르면 단면은 처음의 평면도형과, 그것을 회전축에 대하여 뒤집은 도형을 붙인 모양이다. 그래서 회전축에 대하여 선대칭이다. 원기둥은 직사각형, 원뿔은 이등변삼각형, 원뿔대는 윗변과 아랫변이 평행한 사다리꼴, 구는 원이 된다.</li>
+    </ul>
+    <p>그림 7.8에서 다 돌렸을 때 원래 자리에 놓인 도형(점선)과 그 반대편 도형을 합한 것이 바로 회전축을 품은 단면이다.</p>
+
+    <!-- ===================== 7.4 ===================== -->
+    <h2 data-sec="7.4"><span class="no">7.4</span>겉넓이와 부피</h2>
+    <p>입체도형의 <b>겉넓이</b>는 겉면 전체의 넓이이고, <b>부피</b>는 입체가 차지하는 공간의 크기이다. 겉넓이는 겉면을 잘라 평면 위에 펼친 그림, 곧 <b>전개도</b>를 그리면 평면도형의 넓이 문제로 바뀐다.</p>
+
+    <h3>기둥의 겉넓이</h3>
+    <p>밑면이 세 변의 길이가 3 cm, 4 cm, 5 cm인 직각삼각형이고 높이가 10 cm인 삼각기둥을 생각하자. 옆면 세 개를 펼쳐 이어 붙이면 가로가 \(3 + 4 + 5 = 12\) (cm), 곧 <b>밑면의 둘레</b>이고 세로가 높이 10 cm인 직사각형 하나가 된다. 그래서 옆넓이는 \(12 \times 10 = 120\) (cm²)이다. 밑넓이는 \(\frac12 \times 3 \times 4 = 6\) (cm²)이고 밑면이 두 개이므로, 겉넓이는 \(6 \times 2 + 120 = 132\) (cm²)이다. 일반적으로</p>
+    <p style="text-align:center">(기둥의 겉넓이) = (밑넓이) × 2 + (옆넓이), &nbsp;&nbsp; (옆넓이) = (밑면의 둘레) × (높이)</p>
+    <p>원기둥도 똑같다. 옆면을 모선을 따라 잘라 펼치면 직사각형이 되는데, 이 직사각형의 가로는 밑면인 원의 둘레 \(2\pi r\)이고 세로는 높이 \(h\)이다. 반지름 \(r =\) <span class="scrub" data-var="cr" data-min="0.5" data-max="2.5" data-step="0.5"></span>, 높이 \(h =\) <span class="scrub" data-var="ch" data-min="1" data-max="4.5" data-step="0.5"></span> 로 바꾸어 보라.</p>
+    <figure>
+      <svg id="fig9"></svg>
+      <figcaption><b>그림 7.9</b>원기둥과 그 전개도(같은 축척). 원기둥 앞쪽의 붉은 선을 따라 자르면, 그 선이 전개도 직사각형의 양쪽 붉은 변이 된다. <span id="cap9"></span></figcaption>
+    </figure>
+    \[ S = 2\pi r^2 + 2\pi r h \tag{7.4} \]
+    <p><span id="t9"></span></p>
+
+    <h3>기둥의 부피</h3>
+    <p>기둥은 밑면과 똑같은 얇은 판을 높이만큼 쌓아 올린 것으로 볼 수 있다. 밑넓이가 \(S\)인 판을 높이 \(h\)만큼 쌓으면 부피는 \(S\)의 \(h\)배이다.</p>
+    \[ V = Sh \tag{7.5} \]
+    <p>여기서 \(S\)는 밑넓이, \(h\)는 높이이다.</p>
+    <aside class="sn"><span class="tag">로봇공학으로 가는 길</span>로봇 팔의 링크는 흔히 원기둥이나 직육면체로 어림한다. 질량은 (밀도) × (부피)로 구하고, 이 질량이 어떻게 퍼져 있는지가 제7권 Ⅳ장 「다중적분」의 관성 모멘트, 그리고 제10권 Ⅶ장 「동역학」의 질량행렬로 이어진다.</aside>
+    <p>앞의 삼각기둥의 부피는 \(6 \times 10 = 60\) (cm³)이다. 원기둥은 밑넓이가 \(\pi r^2\)이므로 \(V = \pi r^2 h\)이다. 그림 7.9의 원기둥이라면 <span id="v9"></span>이다.</p>
+
+    <h3>뿔의 겉넓이</h3>
+    <p>뿔의 겉넓이는 (밑넓이) + (옆넓이)이다. 밑면이 한 변 6 cm인 정사각형이고 옆면이 높이 5 cm인 합동인 이등변삼각형 네 개인 사각뿔이라면, \(36 + 4 \times \left(\frac12 \times 6 \times 5\right) = 36 + 60 = 96\) (cm²)이다.</p>
+    <p>원뿔의 옆면을 모선을 따라 잘라 펼치면 <b>부채꼴</b>이 된다. 이 부채꼴의 반지름은 모선의 길이 \(l\)이고, 호의 길이는 밑면인 원의 둘레 \(2\pi r\)이다. 그러므로 7.2절의 (7.3)을 그대로 쓰면 옆넓이는</p>
+    \[ \frac12 \times l \times 2\pi r = \pi r l \]
+    <p>이고, 원뿔의 겉넓이는 다음과 같다.</p>
+    \[ S = \pi r^2 + \pi r l \tag{7.6} \]
+    <p>부채꼴의 중심각도 알 수 있다. 호의 길이 \(2\pi r\)는 반지름 \(l\)인 원 전체의 둘레 \(2\pi l\)의 \(\frac{r}{l}\)이므로, 중심각은 \(360^\circ \times \frac{r}{l}\)이다. 밑면의 반지름 \(r =\) <span class="scrub" data-var="kr" data-min="1" data-max="3" data-step="0.5"></span>, 모선의 길이 \(l =\) <span class="scrub" data-var="kl" data-min="1.5" data-max="6" data-step="0.5"></span> 로 바꾸어 보라.</p>
+    <figure>
+      <svg id="fig10"></svg>
+      <figcaption><b>그림 7.10</b>원뿔과 그 전개도(같은 축척). 옆면은 반지름이 모선의 길이 \(l\)인 부채꼴이다. <span id="cap10"></span></figcaption>
+    </figure>
+    <aside class="sn">모선의 길이가 밑면의 반지름보다 길어야 원뿔이 된다. 모선이 반지름에 가까워질수록 부채꼴이 원에 가까워지고 원뿔은 납작해진다. 높이 \(h\)와 \(r, l\) 사이의 관계 \(r^2 + h^2 = l^2\)는 제2권 Ⅷ장 「피타고라스 정리」에서 다룬다. 그림의 \(h\)는 그 식으로 계산한 값이다.</aside>
+    <p><span id="t10"></span></p>
+
+    <h3>뿔의 부피</h3>
+    <p>뿔의 부피는 밑넓이와 높이가 같은 기둥의 부피의 \(\dfrac13\)이다.</p>
+    \[ V = \frac13 Sh \tag{7.7} \]
+    <p>왜 하필 \(\dfrac13\)일까? 정육면체 하나로 확인할 수 있다. 한 모서리가 \(a\)인 정육면체의 한 꼭짓점 \(P\)를 꼭대기로 하고, \(P\)를 포함하지 않는 세 면을 각각 밑면으로 하는 사각뿔 세 개를 만들어 보자.</p>
+    <figure>
+      <svg id="fig11"></svg>
+      <figcaption><b>그림 7.11</b>정육면체를 꼭짓점 \(P\)를 꼭대기로 하는 사각뿔 세 개로 나눈 것. 밑면은 차례로 오른쪽 면, 뒷면, 아랫면이다. 세 사각뿔을 합치면 정육면체가 된다.</figcaption>
+    </figure>
+    <p>세 사각뿔은 모두 밑면이 한 변 \(a\)인 정사각형이고 높이가 \(a\)여서 서로 합동이며, 겹치지 않고 정육면체를 꼭 채운다. 그러므로 사각뿔 하나의 부피는</p>
+    \[ \frac{a^3}{3} = \frac13 \times a^2 \times a \]
+    <aside class="sn">정육면체 나누기는 특별한 경우의 확인일 뿐이다. 어떤 뿔이든 \(\frac13\)이 된다는 일반적인 증명에는 적분이 필요하다. 제6권 Ⅵ장 「여러 가지 적분법」의 '정적분의 활용: 넓이·부피·길이'에서 단면의 넓이를 쌓아 부피를 구하는 방법으로 이를 보인다.</aside>
+    <p>로, 밑넓이 \(a^2\)과 높이 \(a\)가 같은 기둥, 곧 정육면체 부피의 \(\frac13\)이다. 모양이 다른 뿔로 같은 밑넓이, 같은 높이의 기둥 그릇에 물을 부어 보아도 정확히 세 번 만에 가득 찬다. 원뿔의 부피는 \(V = \dfrac13 \pi r^2 h\)이다. 반지름 3, 모선 5, 높이 4인 원뿔이라면 \(V = \frac13 \times \pi \times 9 \times 4 = 12\pi\)이다.</p>
+
+    <h3>구의 겉넓이와 부피</h3>
+    <p>반지름이 \(r\)인 구의 겉넓이 \(S\)와 부피 \(V\)는 다음과 같다.</p>
+    \[ S = 4\pi r^2, \qquad V = \frac43 \pi r^3 \tag{7.8} \]
+    <aside class="sn">아르키메데스는 이 발견을 무척 자랑스러워해서, 원기둥 안에 구가 꼭 들어간 그림을 자기 무덤에 새겨 달라고 했다고 전한다. 로마의 키케로가 훗날 이 그림으로 그의 무덤을 찾아냈다.</aside>
+    <p>두 식은 구가 꼭 들어가는 원기둥, 곧 반지름 \(r\), 높이 \(2r\)인 원기둥과 비교하면 기억하기 쉽다. 이 원기둥의 옆넓이는 \(2\pi r \times 2r = 4\pi r^2\)으로 구의 겉넓이와 같다. 원기둥의 부피는 \(\pi r^2 \times 2r = 2\pi r^3\)이고, 구의 부피 \(\frac43 \pi r^3\)는 그 \(\dfrac23\)이다. 같은 원기둥 안에 밑면과 높이가 같은 원뿔을 넣으면 그 부피는 \(\frac13 \times \pi r^2 \times 2r = \frac23 \pi r^3\)이므로</p>
+    \[ \frac23 \pi r^3 : \frac43 \pi r^3 : 2\pi r^3 = 1 : 2 : 3 \]
+    <p>곧 원뿔 : 구 : 원기둥의 부피의 비는 \(1 : 2 : 3\)이다. 2000여 년 전 아르키메데스가 밝힌 관계이다.</p>
+
+    <aside class="sn"><span class="tag">건너뛰어도 좋다</span>아래 상자는 교과서 밖의 이야기다. 겉넓이에서 부피를 끌어내는 생각을 보여 준다.</aside>
+    <div class="further">
+      <div class="label">한 걸음 더</div>
+      <h3>원의 넓이와 구의 부피는 같은 생각에서 나온다</h3>
+      <p>원을 중심에서 가는 조각으로 자르면 조각 하나하나는 높이가 \(r\)인 가는 삼각형에 가깝다. 밑변을 모두 더하면 원의 둘레 \(2\pi r\)이므로</p>
+      \[ \frac12 \times r \times 2\pi r = \pi r^2 \]
+      <p>이다. 구에서도 똑같이 해 보자. 구의 겉면을 아주 작은 조각으로 나누고 각 조각을 중심과 이으면, 구는 높이가 \(r\)인 가느다란 뿔 수많은 개로 나뉜다. 뿔의 부피는 \(\frac13\) × (밑넓이) × (높이)이고, 밑넓이를 모두 더하면 구의 겉넓이 \(4\pi r^2\)이므로</p>
+      \[ V = \frac13 \times r \times 4\pi r^2 = \frac43 \pi r^3 \]
+      <p>이 된다. 평면에서는 '둘레 × 반지름 ÷ 2', 공간에서는 '겉넓이 × 반지름 ÷ 3'. 차원이 하나 올라가니 2가 3으로 바뀌었다. 겉넓이를 알면 부피가 따라 나오는 이 관계는 미분과 적분을 배우면 더 깊은 의미를 갖는다.</p>
+    </div>
+
+    <!-- ===================== 정리 ===================== -->
+    <h2 data-sec="정리" id="summary"><span class="no">✦</span>정리</h2>
+    <table class="sum">
+      <thead><tr><th></th><th>식</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td>\(n\)각형</td><td>내각의 합 \(180^\circ \times (n-2)\)<br>외각의 합 \(360^\circ\)<br>대각선 \(\frac{n(n-3)}{2}\)개</td><td>대각선으로 삼각형 \((n-2)\)개<br>(내각 + 외각) \(180^\circ \times n\)에서<br>내각의 합을 뺀다</td></tr>
+        <tr><td>정\(n\)각형</td><td>한 내각 \(\frac{180^\circ \times (n-2)}{n}\)<br>한 외각 \(\frac{360^\circ}{n}\)</td><td>각이 모두 같으므로 \(n\)으로 나눈다</td></tr>
+        <tr><td>원</td><td>\(l = 2\pi r\)<br>\(S = \pi r^2\)</td><td>\(\pi\) = 둘레 ÷ 지름<br>잘라 늘어놓으면 가로 \(\pi r\), 세로 \(r\)</td></tr>
+        <tr><td>부채꼴</td><td>\(l = 2\pi r \times \frac{x}{360}\)<br>\(S = \pi r^2 \times \frac{x}{360} = \frac12 r l\)</td><td>호의 길이와 넓이는 중심각에 정비례<br>(현의 길이는 아니다)</td></tr>
+        <tr><td>다면체</td><td>\(n\)각기둥 \((n+2,\ 3n,\ 2n)\)<br>\(n\)각뿔 \((n+1,\ 2n,\ n+1)\)<br>\(n\)각뿔대 \((n+2,\ 3n,\ 2n)\)</td><td>(면, 모서리, 꼭짓점)<br>정다면체는 다섯 가지뿐<br>(한 꼭짓점의 각의 합 &lt; 360°)</td></tr>
+        <tr><td>회전체</td><td>원기둥 · 원뿔 · 원뿔대 · 구</td><td>축에 수직인 단면은 원<br>축을 품은 단면은 선대칭</td></tr>
+        <tr><td>기둥</td><td>겉넓이 = 밑넓이 × 2 + 옆넓이<br>\(V = Sh\)<br>원기둥 \(2\pi r^2 + 2\pi r h\), \(\ \pi r^2 h\)</td><td>옆면의 전개도는 가로가<br>밑면의 둘레인 직사각형</td></tr>
+        <tr><td>뿔</td><td>겉넓이 = 밑넓이 + 옆넓이<br>\(V = \frac13 Sh\)<br>원뿔 \(\pi r^2 + \pi r l\), \(\ \frac13 \pi r^2 h\)</td><td>원뿔의 옆면은 반지름 \(l\),<br>호 \(2\pi r\)인 부채꼴</td></tr>
+        <tr><td>구</td><td>\(S = 4\pi r^2\)<br>\(V = \frac43 \pi r^3\)</td><td>원뿔 : 구 : 원기둥 = 1 : 2 : 3</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ===================== 확인 ===================== -->
+    <h2 data-sec="확인" id="check"><span class="no">✎</span>스스로 확인</h2>
+    <details class="ex">
+      <summary><span class="k">1.</span><span>정십이각형의 내각의 크기의 합, 한 내각의 크기, 한 외각의 크기, 대각선의 개수를 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">내각의 합 \(180^\circ \times (12 - 2) = 1800^\circ\). 한 내각 \(1800^\circ \div 12 = 150^\circ\). 한 외각 \(360^\circ \div 12 = 30^\circ\) (\(180^\circ - 150^\circ\)와 같다). 대각선 \(\dfrac{12 \times 9}{2} = 54\)개.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">2.</span><span>한 내각의 크기가 \(140^\circ\)인 정다각형의 이름을 말하고, 그 대각선의 개수를 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">한 외각은 \(180^\circ - 140^\circ = 40^\circ\)이고 외각의 합은 \(360^\circ\)이므로 꼭짓점은 \(360 \div 40 = 9\)개, <b>정구각형</b>이다. 대각선은 \(\dfrac{9 \times 6}{2} = 27\)개. (확인: \(\dfrac{180^\circ \times 7}{9} = 140^\circ\).)</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">3.</span><span>(1) 반지름이 6 cm, 중심각이 \(120^\circ\)인 부채꼴의 호의 길이와 넓이를 구하시오. (2) 반지름이 4 cm, 호의 길이가 \(2\pi\) cm인 부채꼴의 넓이와 중심각을 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">(1) \(l = 2\pi \times 6 \times \frac{120}{360} = 4\pi\) (cm), \(S = \pi \times 36 \times \frac{120}{360} = 12\pi\) (cm²). 확인: \(\frac12 \times 6 \times 4\pi = 12\pi\).<br>(2) \(S = \frac12 r l = \frac12 \times 4 \times 2\pi = 4\pi\) (cm²). 원 전체의 둘레가 \(8\pi\)이고 \(2\pi\)는 그 \(\frac14\)이므로 중심각은 \(360^\circ \times \frac14 = 90^\circ\).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">4.</span><span>모서리가 18개인 각뿔대의 이름을 말하고, 면과 꼭짓점의 개수를 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">\(n\)각뿔대의 모서리는 \(3n\)개이므로 \(3n = 18\), \(n = 6\). <b>육각뿔대</b>이고 면은 \(6 + 2 = 8\)개, 꼭짓점은 \(2 \times 6 = 12\)개. 확인: \(12 - 18 + 8 = 2\).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">5.</span><span>밑면의 반지름이 3 cm, 높이가 5 cm인 원기둥의 겉넓이와 부피를 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">밑넓이 \(9\pi\), 옆면은 가로 \(2\pi \times 3 = 6\pi\), 세로 5인 직사각형이므로 옆넓이 \(30\pi\). 겉넓이 \(9\pi \times 2 + 30\pi = 48\pi\) (cm²). 부피 \(9\pi \times 5 = 45\pi\) (cm³).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">6.</span><span>밑면의 반지름이 3 cm, 모선의 길이가 5 cm, 높이가 4 cm인 원뿔이 있다. 전개도에서 옆면인 부채꼴의 중심각, 원뿔의 겉넓이와 부피를 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">중심각 \(360^\circ \times \frac35 = 216^\circ\). 옆넓이 \(\pi \times 3 \times 5 = 15\pi\)이므로 겉넓이 \(9\pi + 15\pi = 24\pi\) (cm²). (부채꼴로 확인: \(\pi \times 25 \times \frac{216}{360} = 15\pi\).) 부피 \(\frac13 \times 9\pi \times 4 = 12\pi\) (cm³).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">7.</span><span>반지름이 3 cm인 구의 겉넓이와 부피를 구하고, 이 구가 꼭 들어가는 원기둥의 부피와 비교하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">겉넓이 \(4\pi \times 9 = 36\pi\) (cm²), 부피 \(\frac43 \pi \times 27 = 36\pi\) (cm³). 원기둥은 반지름 3, 높이 6이므로 부피 \(9\pi \times 6 = 54\pi\) (cm³). 구 : 원기둥 \(= 36\pi : 54\pi = 2 : 3\). (겉넓이와 부피의 수치가 같은 것은 \(r = 3\)일 때만의 우연이다. 단위도 다르다.)</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">8.</span><span>바퀴의 반지름이 3 cm인 로봇이 있다. 바퀴 축의 엔코더는 바퀴가 \(1^\circ\) 돌 때마다 한 눈금씩 센다. (1) 엔코더가 600눈금을 셌다면 로봇은 몇 cm 나아갔는가? (2) 1 m를 가려면 약 몇 눈금이 필요한가? 바퀴는 미끄러지지 않는다고 한다. <span class="lv">활용</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">(1) 나아간 거리는 중심각 \(600^\circ\)에 대한 호의 길이이다. \(2\pi \times 3 \times \frac{600}{360} = 10\pi \approx 31.4\) (cm). (한 바퀴 반을 넘게 돌았다. 360°를 넘어도 식은 그대로 통한다.)<br>(2) 한 눈금에 \(2\pi \times 3 \times \frac{1}{360} = \frac{\pi}{60}\) (cm)씩 간다. \(100 \div \frac{\pi}{60} = \frac{6000}{\pi} \approx 1909.9\)이므로 약 1910눈금.</div>
+    </details>
+  </article>
+</div>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/curriculum.js"></script>
+<script src="../assets/book.js"></script>
+<script>
+/* ============ 이 장의 그림 ============ */
+const B = Book;
+const M = s => katex.renderToString(s, { throwOnError: false });   // 문장 속 수식
+const $ = id => document.getElementById(id);
+const S = { n: 6, n2: 5, pc: 12, r: 3, x: 120, m: 3, k: 3, ra: 1, phi: 240, cr: 2, ch: 4, kr: 3, kl: 5 };
+
+/* ---- 도우미 ---- */
+const rad = d => d * Math.PI / 180, deg = t => t * 180 / Math.PI;
+const cos = d => Math.cos(rad(d)), sin = d => Math.sin(rad(d));
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+// (nu/de)·tail 를 기약분수로. tail 은 '\\pi' 같은 꼬리
+function fr(nu, de, tail = '') {
+  const g = gcd(nu, de); nu /= g; de /= g;
+  if (de === 1) return (nu === 1 && tail ? '' : nu) + tail;
+  return `\\frac{${nu}}{${de}}${tail}`;
+}
+const dstr = v => Number.isInteger(+v.toFixed(6)) ? `${Math.round(v)}^\\circ` : `${B.texNum(v, 1)}^\\circ`;
+// 좌표 목록 → SVG path
+const dOf = (F, pts, close) => pts.map((p, i) => (i ? 'L' : 'M') + F.X(p[0]).toFixed(2) + ' ' + F.Y(p[1]).toFixed(2)).join('') + (close ? 'Z' : '');
+const path = (C, F, pts, cls, close = true, style = '') => C.raw(`<path class="${cls}" d="${dOf(F, pts, close)}"${style ? ` style="${style}"` : ''}/>`);
+const seg = (C, F, p, q, cls, style = '') => path(C, F, [p, q], cls, false, style);
+function arcPts(cx, cy, r, a1, a2) {
+  const n = Math.max(6, Math.ceil(Math.abs(a2 - a1) / 3)), o = [];
+  for (let i = 0; i <= n; i++) { const t = a1 + (a2 - a1) * i / n; o.push([cx + r * cos(t), cy + r * sin(t)]); }
+  return o;
+}
+const arc = (C, F, cx, cy, r, a1, a2, cls, style) => path(C, F, arcPts(cx, cy, r, a1, a2), cls, false, style);
+// 종이색 테두리를 두른 글자 (선 위에 놓여도 읽히도록)
+const htext = (C, F, x, y, s, o = {}) => C.raw(`<text x="${F.X(x) + (o.dx || 0)}" y="${F.Y(y) + (o.dy || 0)}" text-anchor="${o.anchor || 'start'}" class="${o.cls || ''}" style="paint-order:stroke;stroke:#f5efe3;stroke-width:4px;stroke-linejoin:round">${B.svgMath(s)}</text>`);
+const wedge = (C, F, cx, cy, r, a1, a2, cls, style) => path(C, F, [[cx, cy], ...arcPts(cx, cy, r, a1, a2)], cls, true, style);
+
+/* 입체 그림: 회전축이 세로인 원을 조금 위에서 본 모습(타원). 각 t 의 점 → 화면 좌표.
+   sin t > 0 쪽이 뒤(화면 위쪽), sin t < 0 쪽이 앞. */
+const Q = 0.3;
+const ov = (cx, z, rho, t) => [cx + rho * cos(t), z + Q * rho * sin(t)];
+function ellPts(cx, z, rho, t1, t2) {
+  const n = Math.max(6, Math.ceil(Math.abs(t2 - t1) / 3)), o = [];
+  for (let i = 0; i <= n; i++) o.push(ov(cx, z, rho, t1 + (t2 - t1) * i / n));
+  return o;
+}
+// 원뿔대(rt = 0 이면 원뿔, rt = rb 이면 원기둥). mode 'ref' 는 모두 점선.
+function solid(C, F, cx, z0, rb, rt, h, mode, fill) {
+  const t0 = deg(Math.asin(Math.max(-1, Math.min(1, Q * (rb - rt) / h))));   // 옆선이 닿는 곳
+  const vis = mode === 'ref' ? 'c-ref' : 'c-ink', st = mode === 'ref' ? '' : 'stroke-width:1.6';
+  if (fill) path(C, F, [...ellPts(cx, z0, rb, 180 - t0, 360 + t0), ...ellPts(cx, z0 + h, rt, 360 + t0, 180 - t0)], fill, true, 'stroke:none');
+  path(C, F, ellPts(cx, z0, rb, t0, 180 - t0), 'c-ref', false);              // 밑면의 가려진 뒤쪽
+  path(C, F, ellPts(cx, z0, rb, 180 - t0, 360 + t0), vis, false, st);        // 밑면의 앞쪽
+  if (rt > 0) path(C, F, ellPts(cx, z0 + h, rt, 0, 360), vis, true, st);     // 윗면
+  seg(C, F, ov(cx, z0, rb, t0), ov(cx, z0 + h, rt, t0), vis, st);
+  seg(C, F, ov(cx, z0, rb, 180 - t0), ov(cx, z0 + h, rt, 180 - t0), vis, st);
+}
+
+/* 그림 7.1  삼각형의 세 내각 (고정 그림) */
+function fig1() {
+  const C = B.fig('fig1', { w: 640, h: 300 });
+  const F = C.panel({ x: [-0.6, 5.0], y: [-0.5, 3.1], box: [96, 6, 448, 288] });
+  const A = [1.4, 2.6], Bv = [0, 0], Cv = [4, 0];
+  const ang = (p, q) => deg(Math.atan2(q[1] - p[1], q[0] - p[0]));
+  seg(C, F, [-0.45, A[1]], [4.85, A[1]], 'c-thin');
+  path(C, F, [A, Bv, Cv], 'shape');
+  const aBA = ang(Bv, A), aCA = ang(Cv, A), aAB = ang(A, Bv) + 360, aAC = ang(A, Cv) + 360;
+  // ∠B 와 그 엇각: 붉은 한 줄
+  arc(C, F, ...Bv, 0.55, 0, aBA, 'arrow');
+  arc(C, F, ...A, 0.55, 180, aAB, 'arrow');
+  // ∠C 와 그 엇각: 검은 두 줄
+  arc(C, F, ...Cv, 0.55, aCA, 180, 'c-thin'); arc(C, F, ...Cv, 0.64, aCA, 180, 'c-thin');
+  arc(C, F, ...A, 0.55, aAC, 360, 'c-thin'); arc(C, F, ...A, 0.64, aAC, 360, 'c-thin');
+  // ∠A
+  wedge(C, F, ...A, 0.36, aAB, aAC, 'sq', 'stroke:none;fill:rgba(29,25,20,.12)');
+  arc(C, F, ...A, 0.36, aAB, aAC, 'c-thin');
+  F.text(...A, 'A', { anchor: 'middle', dy: -12, cls: 't-lg' });
+  F.text(...Bv, 'B', { anchor: 'end', dx: -8, dy: 16, cls: 't-lg' });
+  F.text(...Cv, 'C', { dx: 8, dy: 16, cls: 't-lg' });
+  F.text(4.85, A[1], 'l', { dx: 6, dy: 6, cls: 't-lg' });
+  C.done();
+}
+
+/* 그림 7.2  n각형을 삼각형으로 나누기 */
+const NAME = ['', '', '', '정삼각형', '정사각형', '정오각형', '정육각형', '정칠각형', '정팔각형', '정구각형', '정십각형', '정십일각형', '정십이각형'];
+function fig2() {
+  const n = S.n;
+  const C = B.fig('fig2', { w: 640, h: 330 });
+  const F = C.panel({ x: [-1.2, 1.2], y: [-1.2, 1.2], box: [6, 6, 318, 318] });
+  let V = [];
+  for (let i = 0; i < n; i++) { const t = -90 - 180 / n + i * 360 / n; V.push([cos(t), sin(t)]); }
+  const ys = V.map(p => p[1]), sh = -(Math.min(...ys) + Math.max(...ys)) / 2;
+  V = V.map(([x, y]) => [x, y + sh]);
+  for (let i = 1; i <= n - 2; i++) {
+    path(C, F, [V[0], V[i], V[i + 1]], 'sq', true, `stroke:none;fill:rgba(181,54,27,${i % 2 ? 0.2 : 0.07})`);
+  }
+  path(C, F, V, 'c-ink');
+  for (let i = 2; i <= n - 2; i++) seg(C, F, V[0], V[i], 'arrow');
+  for (let i = 1; i <= n - 2; i++) {
+    const g = [(V[0][0] + V[i][0] + V[i + 1][0]) / 3, (V[0][1] + V[i][1] + V[i + 1][1]) / 3];
+    F.text(...g, String(i), { anchor: 'middle', dy: 5, cls: 't-acc' });
+  }
+  V.forEach((p, i) => { if (i) F.point(...p, 'p-ink', 2.6); });
+  F.point(...V[0], 'p-acc', 5);
+  // 오른쪽: n 에 따른 내각의 합
+  const R = C.panel({ x: [2, 13], y: [0, 2000], box: [384, 16, 246, 290] });
+  R.axes({ grid: false, xticks: [3, 6, 9, 12], yticks: [360, 720, 1080, 1440, 1800], xlabel: 'n', ylabel: '내각의 합 (°)' });
+  R.line(3, 180, 12, 1800, 'c-ref');
+  for (let j = 3; j <= 12; j++) R.point(j, (j - 2) * 180, 'p-open', 3);
+  R.line(n, 0, n, (n - 2) * 180, 'guide'); R.line(2, (n - 2) * 180, n, (n - 2) * 180, 'guide');
+  R.point(n, (n - 2) * 180, 'p-acc', 5.5);
+  R.text(n, (n - 2) * 180, `${(n - 2) * 180}°`, { anchor: n > 9 ? 'end' : 'start', dx: n > 9 ? -10 : 10, dy: n > 9 ? -6 : 4, cls: 't-acc' });
+  C.done();
+  const one = (n - 2) * 180 / n;
+  const oneT = Number.isInteger(one) ? `${one}^\\circ` : `\\frac{${(n - 2) * 180}^\\circ}{${n}} \\approx ${B.texNum(one, 1)}^\\circ`;
+  const split = n === 3 ? `${NAME[n]}은 그 자체가 삼각형 하나이므로` : `${NAME[n]}은 붉은 점에서 그은 대각선 ${n - 3}개에 의해 삼각형 ${n - 2}개로 나뉘므로`;
+  $('t2').innerHTML = `${split} 내각의 합은 ${M(`180^\\circ \\times ${n - 2} = ${(n - 2) * 180}^\\circ`)}이고, ${n}개의 내각이 모두 같으므로 한 내각은 ${M(oneT)}이다.`;
+  $('cap2').innerHTML = `${NAME[n]}: 삼각형 ${n - 2}개, 내각의 합 ${M(`${(n - 2) * 180}^\\circ`)}, 대각선 ${M(`\\frac{${n} \\times ${n - 3}}{2} = ${n * (n - 3) / 2}`)}개.`;
+}
+
+/* 그림 7.3  외각의 합 */
+const ARCS = { 3: [80, 160, 120], 4: [50, 90, 150, 70], 5: [30, 120, 40, 110, 60], 6: [30, 80, 40, 100, 60, 50],
+  7: [30, 70, 40, 80, 30, 60, 50], 8: [20, 60, 30, 70, 40, 50, 30, 60] };   // 외접원 위의 호(합 360°)
+function fig3() {
+  const n = S.n2, arcs = ARCS[n];
+  const C = B.fig('fig3', { w: 640, h: 330 });
+  const L = C.panel({ x: [-1.62, 1.62], y: [-1.55, 1.55], box: [4, 6, 336, 322] });
+  const V = []; let a = -90 - arcs[0] / 2;
+  for (let i = 0; i < n; i++) { V.push([cos(a), sin(a)]); a += arcs[i]; }
+  path(C, L, V, 'shape');
+  const hd = i => { const p = V[i], q = V[(i + 1) % n]; return deg(Math.atan2(q[1] - p[1], q[0] - p[0])); };
+  const ext = [];
+  for (let i = 0; i < n; i++) {
+    const P = V[i], Qv = V[(i + 1) % n], hin = hd((i - 1 + n) % n);
+    const e = Math.round((((hd(i) - hin) % 360) + 360) % 360);
+    ext.push(e);
+    seg(C, L, P, [P[0] + 0.55 * cos(hin), P[1] + 0.55 * sin(hin)], 'guide-ink');
+    wedge(C, L, ...P, 0.26, hin, hin + e, 'sq', 'stroke:none;fill:rgba(181,54,27,.28)');
+    arc(C, L, ...P, 0.26, hin, hin + e, 'arrow');
+    const mid = hin + e / 2;
+    L.text(P[0] + 0.5 * cos(mid), P[1] + 0.5 * sin(mid), `${e}°`, { anchor: 'middle', dy: 5, cls: 't-acc' });
+    L.line(P[0] + 0.36 * (Qv[0] - P[0]), P[1] + 0.36 * (Qv[1] - P[1]), P[0] + 0.62 * (Qv[0] - P[0]), P[1] + 0.62 * (Qv[1] - P[1]), 'c-thin', true);
+    L.point(...P, 'p-ink', 2.6);
+  }
+  const R = C.panel({ x: [-1.3, 1.3], y: [-1.3, 1.3], box: [374, 14, 254, 254] });
+  let s = 90;
+  ext.forEach((e, i) => {
+    wedge(C, R, 0, 0, 1, s, s + e, 'sq', `fill:rgba(181,54,27,${i % 2 ? 0.3 : 0.1});stroke:#b5361b;stroke-width:1`);
+    R.text(0.68 * cos(s + e / 2), 0.68 * sin(s + e / 2), `${e}°`, { anchor: 'middle', dy: 5 });
+    s += e;
+  });
+  R.point(0, 0, 'p-ink', 3);
+  R.text(0, -1.3, '합 360° — 꼭 한 바퀴', { anchor: 'middle', dy: 26, cls: 't-lg' });
+  C.done();
+  $('cap3').innerHTML = M(ext.map(e => `${e}^\\circ`).join(' + ') + ' = 360^\\circ');
+}
+
+/* 그림 7.4  원의 용어 (고정 그림) */
+function fig4() {
+  const C = B.fig('fig4', { w: 640, h: 250 });
+  const L = C.panel({ x: [-1.6, 1.6], y: [-1.3, 1.25], box: [8, 6, 300, 239] });
+  arc(C, L, 0, 0, 1, 0, 360, 'c-thin');
+  const A = [cos(200), sin(200)], Bp = [cos(340), sin(340)];
+  arc(C, L, 0, 0, 1, 200, 340, 'c-main');
+  seg(C, L, A, Bp, 'c-ink', 'stroke-width:1.6');
+  const y0 = sin(40);
+  seg(C, L, [-1.55, y0], [1.55, y0], 'c-ink', 'stroke-width:1.4');
+  L.point(cos(40), y0, 'p-ink', 3); L.point(cos(140), y0, 'p-ink', 3);
+  L.point(0, 0, 'p-ink', 3); L.text(0, 0, 'O', { dx: 6, dy: 16 });
+  L.point(...A, 'p-ink', 3.5); L.point(...Bp, 'p-ink', 3.5);
+  L.text(...A, 'A', { anchor: 'end', dx: -8, dy: 4, cls: 't-lg' });
+  L.text(...Bp, 'B', { dx: 8, dy: 4, cls: 't-lg' });
+  L.text(0, -1, '호 AB', { anchor: 'middle', dy: 20, cls: 't-acc' });
+  L.text(0, A[1], '현 AB', { anchor: 'middle', dy: 20 });
+  L.text(1.55, y0, '할선', { anchor: 'end', dy: -8 });
+  const R = C.panel({ x: [-1.6, 1.6], y: [-1.3, 1.25], box: [332, 6, 300, 239] });
+  arc(C, R, 0, 0, 1, 0, 360, 'c-thin');
+  wedge(C, R, 0, 0, 1, 20, 130, 'shape');
+  arc(C, R, 0, 0, 0.22, 20, 130, 'arrow');
+  R.text(0.42 * cos(75), 0.42 * sin(75), '중심각', { anchor: 'middle', dy: 4, cls: 't-acc' });
+  R.text(0.74 * cos(75), 0.74 * sin(75), '부채꼴', { anchor: 'middle', dy: 4 });
+  path(C, R, arcPts(0, 0, 1, 215, 325), 'sq', true);
+  R.text(0, -0.8, '활꼴', { anchor: 'middle', dy: 6 });
+  R.point(0, 0, 'p-ink', 3); R.text(0, 0, 'O', { anchor: 'end', dx: -6, dy: 14 });
+  C.done();
+}
+
+/* 그림 7.5  원을 잘라 늘어놓기 */
+function fig5() {
+  const n = S.pc, a = 360 / n, c = 2 * sin(a / 2), hg = cos(a / 2);
+  const C = B.fig('fig5', { w: 640, h: 250 });
+  const L = C.panel({ x: [-1.15, 1.15], y: [-1.15, 1.15], box: [8, 18, 207, 207] });
+  const top = 'fill:rgba(181,54,27,.25);stroke:#b5361b;stroke-width:1', bot = 'fill:none;stroke:#4b4238;stroke-width:1';
+  for (let i = 0; i < n; i++) wedge(C, L, 0, 0, 1, i * a, (i + 1) * a, 'sq', i < n / 2 ? top : bot);
+  const R = C.panel({ x: [-0.3, 3.9], y: [-0.62, 1.2], box: [250, 40, 378, 164] });
+  for (let j = 0; j < n / 2; j++) {
+    wedge(C, R, c / 2 + j * c, 0, 1, 90 - a / 2, 90 + a / 2, 'sq', top);
+    wedge(C, R, c + j * c, hg, 1, 270 - a / 2, 270 + a / 2, 'sq', bot);
+  }
+  R.text(c / 4, hg / 2, 'r', { anchor: 'end', dx: -8, dy: 5, cls: 't-lg' });
+  R.text((n + 1) * c / 4, hg - 1, '가로 = 원둘레의 절반 πr', { anchor: 'middle', dy: 24 });
+  C.done();
+  $('cap5').innerHTML = `${n}조각. 조각이 많을수록 가로 ${M('\\pi r')}, 세로 ${M('r')}인 직사각형에 가까워진다. (지금 양 옆선의 기울기는 수직에서 ${M(B.texNum(a / 2, 1) + '^\\circ')} 기울어져 있다.)`;
+}
+
+/* 그림 7.6  부채꼴 */
+function fig6() {
+  const { x, r } = S, R2 = Math.round(2 * r);
+  const C = B.fig('fig6', { w: 640, h: 300 });
+  const L = C.panel({ x: [-5.6, 5.6], y: [-5.6, 5.6], box: [6, 6, 288, 288] });
+  arc(C, L, 0, 0, r, 0, 360, 'c-ref');
+  const a1 = 90 - x / 2, a2 = 90 + x / 2;
+  wedge(C, L, 0, 0, r, a1, a2, 'shape');
+  arc(C, L, 0, 0, r, a1, a2, 'c-main');
+  if (x < 360) seg(C, L, [r * cos(a1), r * sin(a1)], [r * cos(a2), r * sin(a2)], 'guide-ink');
+  const ra = Math.min(0.9, r * 0.32);
+  arc(C, L, 0, 0, ra, a1, a2, 'arrow');
+  htext(C, L, 0, ra, `${x}°`, { anchor: 'middle', dy: -6, cls: 't-acc' });
+  L.text(0, r, 'l', { anchor: 'middle', dy: -8, cls: 't-lg t-acc' });
+  L.point(0, 0, 'p-ink', 3);
+  L.text(0, 0, 'O', { dx: 6, dy: 15 });
+  L.text(r / 2 * cos(a1), r / 2 * sin(a1), 'r', { anchor: 'middle', dx: 13 * cos(a1 - 90), dy: -13 * sin(a1 - 90) + 5, cls: 't-lg' });
+  const G = C.panel({ x: [0, 390], y: [0, 34], box: [352, 12, 276, 262] });
+  G.axes({ grid: false, xticks: [90, 180, 270, 360], yticks: [10, 20, 30], xlabel: 'x', ylabel: '길이' });
+  const lf = t => 2 * Math.PI * r * t / 360, cf = t => 2 * r * sin(t / 2);
+  G.curve(cf, 'c-ink', 0, 360);
+  G.curve(lf, 'c-main', 0, 360);
+  G.line(x, 0, x, lf(x), 'guide');
+  G.point(x, cf(x), 'p-ink', 4.5);
+  G.point(x, lf(x), 'p-acc', 5.5);
+  G.text(360, lf(360), '호의 길이', { anchor: 'end', dx: -6, dy: -10, cls: 't-acc' });
+  G.text(180, 2 * r, '현의 길이', { anchor: 'middle', dy: 18 });
+  C.done();
+  const lT = fr(R2 * x, 360, '\\pi'), sT = fr(R2 * R2 * x, 1440, '\\pi');
+  const lv = Math.PI * r * x / 180, sv = Math.PI * r * r * x / 360;
+  $('t6').innerHTML = `중심각 ${M(x + '^\\circ')}는 한 바퀴의 ${M(fr(x, 360))}이므로 호의 길이는 ${M(`l = 2\\pi \\times ${B.texNum(r)} \\times ${fr(x, 360)} = ${lT} \\approx ${B.texNum(lv)}`)}, 넓이는 ${M(`S = \\pi \\times ${B.texNum(r)}^2 \\times ${fr(x, 360)} = ${sT} \\approx ${B.texNum(sv)}`)} 이다.`;
+  $('cap6').innerHTML = `지금 호의 길이 ${M('\\approx ' + B.texNum(lv))}, 현의 길이 ${M('\\approx ' + B.texNum(cf(x)))}.`;
+}
+
+/* 그림 7.7  한 꼭짓점에 모인 정다각형 */
+const PN = ['', '', '', '정삼각형', '정사각형', '정오각형', '정육각형'];
+const SOLID = { '3,3': '정사면체', '3,4': '정팔면체', '3,5': '정이십면체', '4,3': '정육면체', '5,3': '정십이면체' };
+function fig7() {
+  const { m, k } = S, be = 180 - 360 / m, T = k * be;
+  const C = B.fig('fig7', { w: 640, h: 330 });
+  const F = C.panel({ x: [-2.35, 2.35], y: [-2.3, 2.3], box: [10, 5, 327, 320] });
+  const t0 = 90 - T / 2, side = { 3: 1.9, 4: 1.4, 5: 1.22, 6: 1 }[m];
+  const polys = [];
+  for (let i = 0; i < k; i++) {
+    const pts = [[0, 0]]; let x = 0, y = 0, h = t0 + i * be;
+    for (let j = 0; j < m - 1; j++) { x += side * cos(h); y += side * sin(h); pts.push([x, y]); h += 360 / m; }
+    polys.push(pts);
+  }
+  // 세로 가운데 맞추기 (틈의 글자까지 포함)
+  const ys = polys.flat().map(p => p[1]).concat(T < 360 ? [-1.15] : []);
+  const oy = -(Math.min(...ys) + Math.max(...ys)) / 2;
+  polys.forEach(pts => path(C, F, pts.map(([x, y]) => [x, y + oy]), 'sq', true, 'fill:rgba(181,54,27,.15);stroke:#1d1914;stroke-width:1.3'));
+  if (T < 360) {
+    arc(C, F, 0, oy, 0.5, 90 + T / 2, 450 - T / 2, 'guide');
+    F.text(0, oy - 0.95, `틈 ${360 - T}°`, { anchor: 'middle', dy: 5, cls: 't-acc' });
+  }
+  F.point(0, oy, 'p-acc', 4.5);
+  const P = C.panel({ x: [0, 1], y: [0, 1], box: [372, 40, 260, 260] });
+  const ok = T < 360, name = SOLID[`${m},${k}`];
+  P.text(0, 0.95, `${PN[m]} · 한 내각 ${be}°`);
+  P.text(0, 0.84, `한 꼭짓점에 ${k}개`);
+  P.text(0, 0.68, `${k} × ${be}° = ${T}°`, { cls: 't-lg t-acc' });
+  if (ok) {
+    P.text(0, 0.52, '360°보다 작다');
+    P.text(0, 0.42, '→ 틈을 접어 붙이면 꼭짓점이 된다');
+    P.text(0, 0.26, `→ ${name}`, { cls: 't-lg t-acc' });
+  } else if (T === 360) {
+    P.text(0, 0.52, '꼭 360°');
+    P.text(0, 0.42, '→ 평평하게 깔려 꼭짓점이 없다');
+    P.text(0, 0.26, '→ 정다면체가 될 수 없다', { cls: 't-lg' });
+  } else {
+    P.text(0, 0.52, '360°보다 크다');
+    P.text(0, 0.42, '→ 서로 겹친다');
+    P.text(0, 0.26, '→ 정다면체가 될 수 없다', { cls: 't-lg' });
+  }
+  C.done();
+  $('cap7').innerHTML = ok
+    ? `${PN[m]} ${k}개, 각의 합 ${M(T + '^\\circ < 360^\\circ')} — 남는 ${M((360 - T) + '^\\circ')}의 틈을 접어 붙이면 ${name}의 꼭짓점이 된다.`
+    : `${PN[m]} ${k}개, 각의 합 ${M(T + '^\\circ' + (T === 360 ? ' = ' : ' > ') + '360^\\circ')} — 꼭짓점을 만들 수 없다.`;
+}
+
+/* 그림 7.8  회전체 */
+function fig8() {
+  const a = S.ra, b = 2, h = 3, ph = S.phi;
+  const C = B.fig('fig8', { w: 640, h: 300 });
+  const F = C.panel({ x: [-5, 5], y: [-0.9, 3.79], box: [0, 0, 640, 300] });
+  const prof = [[0, 0], [b, 0], [a, h], [0, h]];
+  const at = t => prof.map(([r, z]) => ov(0, z, r, t));
+  if (ph > 0 && ph < 360) path(C, F, [...ellPts(0, 0, b, 0, ph), ...ellPts(0, h, a, ph, 0)], 'sq', true, 'stroke:none');
+  if (ph < 360) solid(C, F, 0, 0, b, a, h, 'ref');
+  else solid(C, F, 0, 0, b, a, h, 'solid', 'sq');
+  seg(C, F, [0, -0.75], [0, h + 0.6], 'guide-ink');
+  F.text(0, h + 0.6, '회전축', { anchor: 'middle', dy: -6, cls: 't-mut' });
+  path(C, F, at(0), 'guide-ink');
+  if (ph > 0 && ph < 360) {
+    path(C, F, ellPts(0, 0, b, 0, ph), 'c-main', false);
+    if (a > 0) path(C, F, ellPts(0, h, a, 0, ph), 'c-main', false);
+  }
+  if (ph < 360) path(C, F, at(ph), 'shape');
+  F.point(...ov(0, 0, b, ph), 'p-acc', 4);
+  if (a > 0) F.point(...ov(0, h, a, ph), 'p-acc', 4);
+  F.text((a + b) / 2, h / 2, '모선', { dx: 10, dy: 4, cls: 't-mut' });
+  const shp = a === 0 ? '직각삼각형' : a === b ? '직사각형' : '직각사다리꼴';
+  const sol = a === 0 ? '원뿔' : a === b ? '원기둥' : '원뿔대';
+  F.text(-4.8, 3.3, '돌리는 도형', { cls: 't-mut' });
+  F.text(-4.8, 2.9, shp, { cls: 't-lg' });
+  F.text(2.9, 3.3, '돌린 각', { cls: 't-mut' });
+  F.text(2.9, 2.9, `${ph}°`, { cls: 't-lg' });
+  F.text(2.9, 2.25, ph === 360 ? '완성된 회전체' : '다 돌리면', { cls: 't-mut' });
+  F.text(2.9, 1.85, sol, { cls: 't-lg t-acc' });
+  C.done();
+  $('cap8').innerHTML = `지금 도형은 ${shp}, 만들어지는 회전체는 ${sol}.`;
+}
+
+/* 그림 7.9  원기둥과 전개도 */
+function fig9() {
+  const r = S.cr, h = S.ch, s = 26, R2 = Math.round(2 * r), H2 = Math.round(2 * h);
+  const C = B.fig('fig9', { w: 640, h: 400 });
+  const F = C.panel({ x: [0, 640 / s], y: [0, 400 / s] });
+  const my = 400 / s / 2, cx = 3.3, z0 = my - h / 2;
+  solid(C, F, cx, z0, r, r, h, 'solid', 'sq');
+  seg(C, F, ov(cx, z0, r, 270), ov(cx, z0 + h, r, 270), 'res');
+  seg(C, F, [cx, z0 + h], [cx + r, z0 + h], 'c-thin');
+  F.point(cx, z0 + h, 'p-ink', 2.5);
+  F.text(cx + r / 2, z0 + h, 'r', { anchor: 'middle', dy: -6 });
+  F.text(cx + r, my, 'h', { dx: 8, dy: 5, cls: 't-lg' });
+  // 전개도
+  const W = 2 * Math.PI * r, nx = 7.8, y1 = my - h / 2, y2 = my + h / 2, mx = nx + W / 2;
+  F.rect(nx, y1, nx + W, y2, 'shape');
+  seg(C, F, [nx, y1], [nx, y2], 'res'); seg(C, F, [nx + W, y1], [nx + W, y2], 'res');
+  arc(C, F, mx, y2 + r, r, 0, 360, 'c-ink', 'stroke-width:1.6');
+  arc(C, F, mx, y1 - r, r, 0, 360, 'c-ink', 'stroke-width:1.6');
+  seg(C, F, [mx, y2 + r], [mx + r, y2 + r], 'c-thin');
+  F.point(mx, y2 + r, 'p-ink', 2.5);
+  F.text(mx + r / 2, y2 + r, 'r', { anchor: 'middle', dy: -6 });
+  F.text(nx + W, my, 'h', { dx: 8, dy: 5, cls: 't-lg' });
+  const two = h >= 1.5;
+  if (two) F.text(mx, my, '옆면', { anchor: 'middle', dy: -6, cls: 't-mut' });
+  F.text(mx, my, `2πr ≈ ${B.num(W)}`, { anchor: 'middle', dy: two ? 14 : 5, cls: 't-acc' });
+  C.done();
+  const sT = fr(R2 * (R2 + H2), 2, '\\pi');
+  $('cap9').innerHTML = `${M(`r = ${B.texNum(r)},\\ h = ${B.texNum(h)}`)}: 직사각형의 가로 ${M(`2\\pi r = ${fr(R2, 1, '\\pi')} \\approx ${B.texNum(W)}`)}.`;
+  $('t9').innerHTML = `지금의 원기둥이라면 밑넓이는 ${M(`\\pi \\times ${B.texNum(r)}^2 = ${fr(R2 * R2, 4, '\\pi')}`)}, 옆넓이는 ${M(`2\\pi \\times ${B.texNum(r)} \\times ${B.texNum(h)} = ${fr(R2 * H2, 2, '\\pi')}`)}이므로 겉넓이는 ${M(`${fr(R2 * R2, 4, '\\pi')} \\times 2 + ${fr(R2 * H2, 2, '\\pi')} = ${sT} \\approx ${B.texNum(2 * Math.PI * r * (r + h))}`)}이다.`;
+  $('v9').innerHTML = M(`V = \\pi \\times ${B.texNum(r)}^2 \\times ${B.texNum(h)} = ${fr(R2 * R2 * H2, 8, '\\pi')} \\approx ${B.texNum(Math.PI * r * r * h)}`);
+}
+
+/* 그림 7.10  원뿔과 전개도 */
+function fig10() {
+  const r = S.kr, l = S.kl, hh = Math.sqrt(l * l - r * r), th = 360 * r / l, s = 30;
+  const R2 = Math.round(2 * r), L2 = Math.round(2 * l);
+  const C = B.fig('fig10', { w: 640, h: 400 });
+  const Wd = 640 / s, Ht = 400 / s;
+  const F = C.panel({ x: [0, Wd], y: [0, Ht] });
+  const cx = 3.6, z0 = Ht / 2 - (hh - Q * r) / 2;
+  solid(C, F, cx, z0, r, 0, hh, 'solid', 'sq');
+  seg(C, F, [cx, z0], [cx, z0 + hh], 'guide-ink');
+  seg(C, F, [cx, z0], [cx + r, z0], 'c-thin');
+  F.point(cx, z0, 'p-ink', 2.5);
+  F.text(cx + r / 2, z0, 'r', { anchor: 'middle', dy: 16 });
+  if (hh > 1.6) F.text(cx, z0 + hh / 2, 'h', { anchor: 'end', dx: -6, dy: 5 });
+  const t0 = deg(Math.asin(Q * r / hh)), sp = ov(cx, z0, r, t0);
+  F.text((sp[0] + cx) / 2, (sp[1] + z0 + hh) / 2, 'l', { dx: 9, dy: 2, cls: 't-lg' });
+  F.text(cx, z0 - Q * r, `h ≈ ${B.num(hh)}`, { anchor: 'middle', dy: 36, cls: 't-mut' });
+  // 전개도
+  const topEx = Math.max(0, -l * cos(th / 2));
+  const ax = 14, ay = Ht / 2 + (l + 2 * r - topEx) / 2;
+  wedge(C, F, ax, ay, l, 270 - th / 2, 270 + th / 2, 'sq', 'stroke:#1d1914;stroke-width:1.6');
+  arc(C, F, ax, ay, l, 270 - th / 2, 270 + th / 2, 'c-main');
+  arc(C, F, ax, ay - l - r, r, 0, 360, 'c-ink', 'stroke-width:1.6');
+  const ar = Math.min(0.9, l * 0.25);
+  arc(C, F, ax, ay, ar, 270 - th / 2, 270 + th / 2, 'arrow');
+  F.text(ax, ay - ar, `${B.num(th, 1)}°`, { anchor: 'middle', dy: 18, cls: 't-acc' });
+  const ea = 270 + th / 2;
+  F.text(ax + l / 2 * cos(ea), ay + l / 2 * sin(ea), 'l', { anchor: 'middle', dx: 12 * cos(ea + 90), dy: -12 * sin(ea + 90) + 5, cls: 't-lg' });
+  const la = 270 + th * 0.3;
+  F.text(ax + (l + 0.3) * cos(la), ay + (l + 0.3) * sin(la), '호 = 2πr', { dx: 4, dy: 8, cls: 't-acc' });
+  seg(C, F, [ax, ay - l - r], [ax + r, ay - l - r], 'c-thin');
+  F.point(ax, ay - l - r, 'p-ink', 2.5);
+  F.text(ax + r / 2, ay - l - r, 'r', { anchor: 'middle', dy: -6 });
+  F.point(ax, ay, 'p-ink', 2.5);
+  C.done();
+  const thT = Number.isInteger(+th.toFixed(6)) ? `${Math.round(th)}^\\circ` : `${fr(720 * R2, 2 * L2)}^\\circ \\approx ${B.texNum(th, 1)}^\\circ`;
+  $('cap10').innerHTML = `${M(`r = ${B.texNum(r)},\\ l = ${B.texNum(l)}`)}: 부채꼴의 중심각 ${M(`360^\\circ \\times ${fr(R2, L2)} = ${thT}`)}.`;
+  $('t10').innerHTML = `지금의 원뿔이라면 밑넓이 ${M(`\\pi \\times ${B.texNum(r)}^2 = ${fr(R2 * R2, 4, '\\pi')}`)}, 옆넓이 ${M(`\\pi \\times ${B.texNum(r)} \\times ${B.texNum(l)} = ${fr(R2 * L2, 4, '\\pi')}`)}이므로 겉넓이는 ${M(`${fr(R2 * (R2 + L2), 4, '\\pi')} \\approx ${B.texNum(Math.PI * r * (r + l))}`)}이다. 모선을 반지름에 가깝게 줄이면 중심각이 ${M('360^\\circ')}에 다가가고, 모선을 길게 늘이면 부채꼴이 가늘어진다.`;
+}
+
+/* 그림 7.11  정육면체를 사각뿔 셋으로 (고정 그림) */
+function fig11() {
+  const C = B.fig('fig11', { w: 640, h: 215 });
+  const pr = ([x, y, z]) => [x + 0.42 * y, z + 0.3 * y];          // 비스듬히 본 그림
+  const V = (x, y, z) => pr([x, y, z]);
+  const cube = [[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]];
+  const E = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  const bases = [[[1,0,0],[1,1,0],[1,1,1],[1,0,1]], [[0,1,0],[1,1,0],[1,1,1],[0,1,1]], [[0,0,0],[1,0,0],[1,1,0],[0,1,0]]];
+  const names = ['오른쪽 면', '뒷면', '아랫면'];
+  const P = V(0, 0, 1);
+  bases.forEach((b, k) => {
+    const F = C.panel({ x: [-0.25, 1.67], y: [-0.2, 1.5], box: [12 + k * 214, 4, 200, 177] });
+    E.forEach(([i, j]) => seg(C, F, pr(cube[i]), pr(cube[j]), 'c-ref'));
+    const q = b.map(pr);
+    path(C, F, q, 'sq', true, 'stroke:none;fill:rgba(181,54,27,.22)');
+    for (let i = 0; i < 4; i++) path(C, F, [P, q[i], q[(i + 1) % 4]], 'sq', true, 'stroke:none;fill:rgba(181,54,27,.08)');
+    path(C, F, q, 'c-ink', true, 'stroke-width:1.4');
+    q.forEach(c => seg(C, F, P, c, 'c-ink', 'stroke-width:1.4'));
+    F.point(...P, 'p-acc', 4);
+    F.text(...P, 'P', { anchor: 'end', dx: -6, dy: -4, cls: 't-lg t-acc' });
+    F.text(0.71, -0.2, `${'①②③'[k]} 밑면: ${names[k]}`, { anchor: 'middle', dy: 26 });
+  });
+  C.done();
+}
+
+fig1(); fig4(); fig11();
+B.live(S, () => { fig2(); fig3(); fig5(); fig6(); fig7(); fig8(); fig9(); fig10(); }, {
+  constrain(s, k) {           // 모선은 반지름보다 길어야 한다
+    if (k === 'kr' && s.kl < s.kr + 0.5) s.kl = s.kr + 0.5;
+    if (k === 'kl' && s.kl < s.kr + 0.5) s.kr = Math.max(1, s.kl - 0.5);
+  },
+});
+</script>
+</body>
+</html>

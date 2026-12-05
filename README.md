@@ -5,7 +5,8 @@
 ## 여는 법
 
 빌드가 필요 없다. `index.html` 을 브라우저로 열면 된다(파일을 바로 열어도 동작한다).
-GitHub Pages 를 켜면(저장소 Settings → Pages → 브랜치 선택) 어디서든 주소로 열 수 있다.
+
+웹 주소로 열려면 GitHub Pages 를 켠다: 저장소 **Settings → Pages → Build and deployment** 에서 Source 를 *Deploy from a branch*, 브랜치를 고르고 폴더는 **/ (root)** 로 두고 Save. 몇 분 뒤 `https://jihoon380462.github.io/math_study/` 에서 열린다. 저장소가 공개(public)라서 이 주소도 누구나 열 수 있다. Pages 는 고른 브랜치 하나만 보여 주므로, 다른 브랜치에서 쓴 장은 그 브랜치에 합친 뒤에 보인다.
 
 본문 서체(Noto Serif KR)는 Google Fonts 에서 불러오므로 인터넷이 있어야 의도한 모양이 된다. 수식(KaTeX)은 저장소에 들어 있어 오프라인에서도 그려진다.
 
@@ -26,9 +27,12 @@ designs/                    처음에 만든 디자인 시안 5종 (보관용)
 
 ## 새 장 쓰기
 
-1. `chapters/_template.html` 을 복사해 `chapters/<권>-<장>-<이름>.html` 로 저장한다.
-2. `<body data-vol="…" data-ch="…">` 의 권·장 번호를 맞춘다. 책머리, 목차, 앞뒤 장 링크는 자동으로 붙는다.
-3. `assets/curriculum.js` 에서 해당 장에 `file: 'chapters/…html'` 을 적는다.
+1. `chapters/_template.html` 을 복사해 `chapters/` 안에 새 이름으로 저장한다. 예: `chapters/3-3-quadratic-eq.html`
+2. `assets/curriculum.js` 에서 그 장 줄에 파일 이름을 적는다. 예: `{ title: '이차방정식', file: 'chapters/3-3-quadratic-eq.html' },`
+3. 본문을 쓴다.
+
+권·장 번호, 장 첫머리의 숫자와 제목, 책머리, 목차, 앞뒤 장 링크는 2번의 한 줄을 보고 자동으로 채워진다.
+2번이 필요한 이유: 빌드 없이 파일만으로 돌아가는 사이트라서 브라우저가 `chapters/` 폴더에 어떤 파일이 있는지 스스로 알 수 없다. 목차가 그 장을 알려면 이 한 줄이 있어야 한다.
 
 본문에서 쓰는 것:
 

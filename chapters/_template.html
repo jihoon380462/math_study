@@ -12,18 +12,20 @@
 </head>
 <!--
   새 장 만드는 법
-  1. 이 파일을 복사해 chapters/<권>-<장>-<영문이름>.html 로 저장한다. 예) chapters/2-5-linear.html
-  2. 아래 data-vol(권 번호), data-ch(장 번호, 1부터)를 맞춘다. 책머리·목차·쪽 넘김은 자동으로 붙는다.
-  3. assets/curriculum.js 에서 그 장에 file: 'chapters/…html' 을 적는다. 그러면 목차에서 링크가 열린다.
+  1. 이 파일을 복사해 chapters/ 안에 새 이름으로 저장한다.  예) chapters/3-3-quadratic-eq.html
+  2. assets/curriculum.js 에서 그 장 줄에 file 을 적는다.  예) { title: '이차방정식', file: 'chapters/3-3-quadratic-eq.html' },
+  3. 아래 본문을 쓴다.
+  권·장 번호, 장 첫머리의 큰 숫자와 '제 ○ 장', 책머리, 목차, 앞뒤 장 링크는 2번만 하면 모두 자동으로 채워진다.
+  (2번 전에는 이 파일이 몇 권 몇 장인지 몰라서 첫머리가 비어 보인다.)
 -->
-<body data-root=".." data-vol="1" data-ch="1">
+<body>
 <div class="wrap">
 
   <section class="opener">
-    <div class="numeral">1</div>
+    <div class="numeral"></div>          <!-- 비워 두면 자동 -->
     <div>
-      <div class="label">제 1 장</div>
-      <h1>장 제목을<br>여기에</h1>
+      <div class="label"></div>         <!-- 비워 두면 자동 -->
+      <h1></h1>                         <!-- 비워 두면 목차의 장 이름. 다르게 쓰고 싶으면 여기에 -->
       <p class="epigraph">이 장을 여는 한두 문장.</p>
       <div class="objectives">
         <div class="t">이 장의 목표</div>
@@ -92,7 +94,8 @@
 <script src="../assets/curriculum.js"></script>
 <script src="../assets/book.js"></script>
 <script>
-/* 이 장의 그림. 끌어서 바꾸는 숫자의 값은 S 에 들어 있고, 바뀔 때마다 render 가 불린다. */
+/* 이 장의 그림. 끌어서 바꾸는 숫자의 값은 S 에 들어 있고, 바뀔 때마다 아래 함수가 다시 불린다.
+   그림이 필요 없으면 이 <script> 블록을 통째로 지워도 되고, 남겨 둬도 오류는 나지 않는다. */
 const B = Book;
 const S = { k: 1 };
 function figA() {

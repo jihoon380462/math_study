@@ -1,8 +1,8 @@
 /* =========================================================
    수학의 길 · 공통 스크립트
-   - 장 페이지: <body data-root=".." data-vol="3" data-ch="4">
-       책머리 · 진행선 · 목차 · 쪽 넘김 · 수식 렌더링 · 읽던 곳 저장을 자동으로 붙인다.
-   - 첫 화면:   <body data-root="." data-page="home">
+   - 장 페이지: 파일 이름을 curriculum.js 의 file 과 맞춰 몇 권 몇 장인지 스스로 찾는다.
+       책머리 · 장 번호 · 진행선 · 목차 · 쪽 넘김 · 수식 렌더링 · 읽던 곳 저장을 자동으로 붙인다.
+   - 첫 화면:   <body data-page="home">
    - 페이지 스크립트에서 쓰는 도구: Book.live(끌어서 바꾸는 숫자), Book.fig(그림), Book.num/tex…(서식)
    file:// 로 열어도 동작하도록 모듈·fetch 를 쓰지 않는다.
    ========================================================= */
@@ -10,9 +10,11 @@
   const ROMAN = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ', 'Ⅷ', 'Ⅸ', 'Ⅹ', 'Ⅺ', 'Ⅻ'];
   const KEY = 'mathbook.last';
   const body = document.body;
-  const ROOT = (body.dataset.root || '.').replace(/\/$/, '');
+  // 사이트 맨 위 주소 = 이 파일(assets/book.js)이 있는 곳에서 두 단계 위
+  const me = document.currentScript && document.currentScript.src;
+  const BASE = me ? me.replace(/assets\/book\.js(?:[?#].*)?$/, '') : './';
   const C = window.CURRICULUM || [];
-  const href = file => ROOT + '/' + file;
+  const href = file => BASE + file;
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
   /* ================= 서식 ================= */
@@ -136,6 +138,7 @@
   let figSeq = 0;
   function fig(svg, o) {
     if (typeof svg === 'string') svg = document.getElementById(svg);
+    if (!svg) svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');   // 그림 칸을 지웠어도 오류 없이
     const W = o.w, H = o.h, id = 'fg' + (++figSeq);
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.classList.add('fig');
@@ -235,12 +238,31 @@
   }
 
   /* ================= 장 페이지 ================= */
+  // 지금 열린 파일이 목차의 어느 장인지 찾는다 (주소 끝이 file 과 같은 장)
+  function findCurrent() {
+    const here = decodeURIComponent(location.pathname).replace(/\.html$/, '');
+    for (const v of C) for (let i = 0; i < v.chapters.length; i++) {
+      const f = v.chapters[i].file;
+      if (f && here.endsWith('/' + f.replace(/\.html$/, ''))) return { vol: v, i };
+    }
+    return null;
+  }
+
   function chapterPage() {
-    const vi = +body.dataset.vol, ci = +body.dataset.ch - 1;
-    const vol = C.find(v => v.vol === vi), ch = vol && vol.chapters[ci];
-    if (!ch) return;
+    const found = findCurrent();
+    if (!found) return;
+    const vol = found.vol, vi = vol.vol, ci = found.i, ch = vol.chapters[ci];
     const cur = { vol, i: ci };
     document.title = `${ch.title} · 제${vi}권 ${ROMAN[ci]} · 수학의 길`;
+
+    // 장 첫머리: 비어 있으면 목차에서 채운다
+    const op = document.querySelector('.opener');
+    if (op) {
+      const fill = (sel, v) => { const el = op.querySelector(sel); if (el && !el.textContent.trim()) el.textContent = v; };
+      fill('.numeral', ci + 1);
+      fill('.label', `제 ${ci + 1} 장`);
+      fill('h1', ch.title);
+    }
 
     // 절 번호에 id 붙이기
     document.querySelectorAll('h2[data-sec]').forEach(h => {
@@ -347,7 +369,7 @@
 
   renderMath();
   if (body.dataset.page === 'home') homePage();
-  else if (body.dataset.vol) chapterPage();
+  else chapterPage();
 
   window.Book = { num, texNum, texCoef, texTerm, texStd, texGen, tex, svgMath, live, fig, ROMAN };
 })();

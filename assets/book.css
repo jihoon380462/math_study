@@ -1,0 +1,240 @@
+/* =========================================================
+   수학의 길 · 책 디자인 시스템
+   종이 · 먹 · 주홍. 명조 본문, KaTeX 수식, 오른쪽 여백 주석.
+   ========================================================= */
+:root{
+  --paper:#f5efe3;
+  --paper-deep:#ece3d2;
+  --ink:#1d1914;
+  --ink-soft:#4b4238;
+  --muted:#8b7f70;
+  --rule:#d6c9b3;
+  --accent:#b5361b;
+  --accent-wash:rgba(181,54,27,.09);
+  --serif:'Noto Serif KR','Nanum Myeongjo','AppleMyungjo','Batang',serif;
+  --math:'KaTeX_Main','Times New Roman',serif;
+  --col:640px;          /* 본문 단 너비 */
+  --gap:64px;           /* 본문과 여백 주석 사이 */
+  --side:280px;         /* 여백 주석 너비 */
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-padding-top:76px}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--serif); font-size:18px; line-height:1.9;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(1100px 520px at 15% -5%, rgba(255,255,255,.65), transparent 65%),
+    radial-gradient(800px 900px at 105% 40%, rgba(140,110,70,.09), transparent 60%);
+}
+::selection{background:var(--accent);color:var(--paper)}
+a{color:inherit}
+
+/* ---------- KaTeX ---------- */
+.katex{font-size:1.08em; letter-spacing:0}
+.katex-display{margin:26px 0}
+.katex-display > .katex{font-size:1.32em}
+.katex .tag{color:var(--muted); font-size:.72em}
+
+/* ---------- 책머리 ---------- */
+.runhead{
+  position:fixed; top:0; left:0; right:0; z-index:20; height:52px;
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  padding:0 44px; background:rgba(245,239,227,.94); backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--rule);
+  font-size:13px; letter-spacing:.12em; color:var(--ink-soft);
+}
+.runhead a{text-decoration:none}
+.runhead a:hover{color:var(--accent)}
+.runhead .center{font-weight:700; color:var(--ink); letter-spacing:.32em}
+.runhead .right{justify-self:end; display:flex; gap:22px; align-items:center}
+.runhead .cursec{font-size:13px; letter-spacing:.04em; color:var(--ink-soft); max-width:300px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.runhead .cursec b{font-family:var(--math); font-weight:400; color:var(--accent); margin-right:6px; letter-spacing:0}
+.tocbtn{
+  font:inherit; font-size:13px; letter-spacing:.25em; background:none; color:var(--ink);
+  border:1px solid var(--ink); padding:3px 12px 3px 16px; cursor:pointer;
+}
+.tocbtn:hover{background:var(--ink); color:var(--paper)}
+.thread{position:fixed; top:51px; left:0; height:2px; background:var(--accent); width:0; z-index:21}
+
+/* ---------- 쪽 ---------- */
+.wrap{position:relative; z-index:1; width:1040px; margin:0 auto; padding:132px 0 90px}
+.text{width:var(--col)}
+
+.opener{
+  display:grid; grid-template-columns:220px 1fr; gap:40px;
+  padding-bottom:56px; border-bottom:1px solid var(--ink); margin-bottom:24px;
+}
+.opener .numeral{
+  font-family:var(--math); font-style:italic; font-size:250px; line-height:.78;
+  color:var(--accent); text-align:right; padding-right:14px; border-right:1px solid var(--rule);
+}
+.opener .label{font-size:13px; letter-spacing:.45em; color:var(--muted); margin:6px 0 10px}
+.opener h1{font-size:58px; line-height:1.18; font-weight:900; margin:0 0 26px; letter-spacing:-.02em}
+.epigraph{font-size:17px; color:var(--ink-soft); line-height:1.8; margin:0 0 30px; padding-left:18px; border-left:2px solid var(--accent)}
+.objectives{font-size:15px; line-height:1.8; color:var(--ink-soft)}
+.objectives .t{font-size:12px; letter-spacing:.35em; color:var(--ink); font-weight:700; margin-bottom:4px}
+.objectives ol{margin:0; padding-left:22px}
+
+h2{font-size:27px; font-weight:700; margin:84px 0 22px; letter-spacing:-.01em; line-height:1.4}
+h2 .no{font-family:var(--math); color:var(--accent); font-weight:400; margin-right:16px; font-size:30px}
+h3{font-size:19px; font-weight:700; margin:40px 0 12px}
+p{margin:0 0 1.15em}
+ul.plain{margin:0 0 1.2em; padding-left:1.1em}
+ul.plain li{margin-bottom:.35em}
+ul.plain li::marker{color:var(--accent); content:"—  "}
+.num{font-family:var(--math)}
+
+/* ---------- 여백 주석 (본문 흐름 안에 두면 오른쪽 여백으로 빠짐) ---------- */
+.sn{
+  float:right; clear:right; width:var(--side);
+  margin:4px calc(-1 * (var(--side) + var(--gap))) 18px 0;
+  font-size:14px; line-height:1.8; color:var(--ink-soft); text-align:left;
+  padding-top:10px; border-top:1px solid var(--rule);
+}
+.sn .tag{display:block; font-size:11px; letter-spacing:.28em; color:var(--accent); font-weight:700; margin-bottom:4px}
+.sn b{color:var(--ink)}
+.sn .katex{font-size:1.02em}
+.sn.hint{color:var(--accent)}
+
+/* ---------- 정의 · 한 걸음 더 ---------- */
+.def{border-top:2px solid var(--ink); border-bottom:1px solid var(--ink); padding:16px 4px 6px; margin:30px 0}
+.def .label{font-size:12px; letter-spacing:.42em; font-weight:700; margin-bottom:6px}
+.def p{margin-bottom:.6em}
+.further{background:var(--paper-deep); padding:22px 28px 10px; margin:40px 0; border-left:3px solid var(--accent)}
+.further > .label{font-size:12px; letter-spacing:.3em; font-weight:700; color:var(--accent); margin-bottom:2px}
+.further > h3{margin:0 0 12px}
+.further p{font-size:17px}
+
+/* ---------- 접어 둔 유도 ---------- */
+details.proof{margin:6px 0 28px; border:1px solid var(--rule); padding:0 20px}
+details.proof summary{cursor:pointer; padding:10px 0; font-size:15px; color:var(--ink-soft); list-style:none}
+details.proof summary::-webkit-details-marker{display:none}
+details.proof summary::before{content:"+ "; color:var(--accent); font-family:var(--math)}
+details.proof[open] summary::before{content:"− "}
+details.proof[open]{padding-bottom:6px}
+
+/* ---------- 유도 ---------- */
+.derive{
+  display:grid; grid-template-columns:auto auto auto 1fr; column-gap:14px; row-gap:8px;
+  margin:26px 0 30px 24px; align-items:baseline;
+}
+.derive .katex{font-size:1.3em}
+.derive .n{font-size:13px; color:var(--muted); padding-left:20px; line-height:1.5}
+.derive .hl{color:var(--accent)}
+
+/* ---------- 그림 ---------- */
+figure{margin:34px 0 30px}
+figure svg{display:block; width:100%; height:auto; overflow:visible}
+figcaption{font-size:14px; color:var(--ink-soft); margin-top:10px; line-height:1.75; border-top:1px solid var(--rule); padding-top:8px}
+figcaption b{color:var(--ink); letter-spacing:.12em; margin-right:10px}
+.fig text{font-family:var(--math); font-size:13px; fill:var(--ink-soft)}
+.fig .it{font-family:'KaTeX_Math','Times New Roman',serif; font-style:italic}
+.fig .t-lg{font-size:17px; fill:var(--ink)}
+.fig .t-acc{fill:var(--accent)}
+.fig .t-mut{fill:var(--muted)}
+.fig .t-ko{font-family:var(--serif); font-size:12.5px}
+.fig .ko{font-family:var(--serif); font-size:.92em; font-style:normal}
+.fig .res{stroke:var(--accent); stroke-width:2.4}
+.fig .axis{stroke:var(--ink); stroke-width:1; fill:none}
+.fig .tick{stroke:var(--ink)}
+.fig .grid{stroke:var(--rule); stroke-width:.6; stroke-dasharray:1 4}
+.fig .c-main{stroke:var(--accent); stroke-width:2.4; fill:none}
+.fig .c-ink{stroke:var(--ink); stroke-width:2.4; fill:none}
+.fig .c-ref{stroke:var(--muted); stroke-width:1.2; stroke-dasharray:5 5; fill:none}
+.fig .c-thin{stroke:var(--ink-soft); stroke-width:1.2; fill:none}
+.fig .guide{stroke:var(--accent); stroke-width:1; stroke-dasharray:2 4; opacity:.85; fill:none}
+.fig .guide-ink{stroke:var(--ink-soft); stroke-width:1; stroke-dasharray:2 4; fill:none}
+.fig .arrow{stroke:var(--accent); stroke-width:1.6; fill:none}
+.fig .p-acc{fill:var(--accent)}
+.fig .p-ink{fill:var(--ink)}
+.fig .p-open{fill:var(--paper); stroke:var(--muted); stroke-width:1.4}
+.fig .p-ring{fill:var(--paper); stroke:var(--accent); stroke-width:2}
+.fig .sq{fill:var(--accent-wash); stroke:var(--accent); stroke-width:1}
+.fig .shape{fill:var(--accent-wash); stroke:var(--ink); stroke-width:1.6}
+
+/* ---------- 끌어서 바꾸는 숫자 ---------- */
+.scrub{
+  font-family:var(--math); font-style:normal; font-size:1.08em; color:var(--accent);
+  border-bottom:1.5px dashed var(--accent); cursor:ew-resize; padding:0 3px; user-select:none;
+  white-space:nowrap; transition:background .15s; display:inline-block; min-width:1.1em; text-align:center; outline:none;
+}
+.scrub:hover,.scrub.on,.scrub:focus-visible{background:var(--accent-wash)}
+body.scrubbing, body.scrubbing *{cursor:ew-resize !important; user-select:none}
+[data-show]{font-family:var(--math)}
+
+/* ---------- 표 · 확인 문제 ---------- */
+table.sum{width:100%; border-collapse:collapse; font-size:16px; margin:26px 0}
+table.sum th,table.sum td{padding:10px 12px; text-align:left; vertical-align:top}
+table.sum thead th{border-top:2px solid var(--ink); border-bottom:1px solid var(--ink); font-size:13px; letter-spacing:.2em}
+table.sum tbody td{border-bottom:1px solid var(--rule)}
+table.sum tbody tr:last-child td{border-bottom:1px solid var(--ink)}
+table.sum td:first-child{font-weight:700; font-size:14px; letter-spacing:.06em; width:140px}
+
+details.ex{border-top:1px solid var(--rule); padding:14px 0 12px}
+details.ex:last-of-type{border-bottom:1px solid var(--rule)}
+details.ex summary{cursor:pointer; list-style:none; display:grid; grid-template-columns:44px 1fr auto; align-items:baseline; column-gap:8px}
+details.ex summary::-webkit-details-marker{display:none}
+details.ex summary .k{font-family:var(--math); color:var(--accent); font-size:20px}
+details.ex summary .open{font-size:12px; letter-spacing:.2em; color:var(--muted); white-space:nowrap}
+details.ex[open] summary .open{color:var(--accent)}
+details.ex .ans{margin:10px 0 0 52px; padding:10px 16px; background:var(--paper-deep); font-size:16px; color:var(--ink-soft)}
+.lv{font-size:11px; letter-spacing:.15em; color:var(--muted); margin-left:8px; font-weight:400}
+
+/* ---------- 쪽 넘김 ---------- */
+.pagefoot{
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  border-top:1px solid var(--ink); margin-top:100px; padding-top:18px; font-size:14px; color:var(--ink-soft)
+}
+.pagefoot a{text-decoration:none}
+.pagefoot a:hover{color:var(--accent)}
+.pagefoot .mid{font-family:var(--math); font-size:16px; text-align:center}
+.pagefoot .r{text-align:right}
+.pagefoot .soon{color:var(--muted)}
+.pagefoot .soon small{font-size:11px; letter-spacing:.15em; margin-left:6px}
+
+/* ---------- 목차 (겹침 화면 · 첫 화면 공용) ---------- */
+.toc{position:fixed; inset:0; z-index:50; background:var(--paper); display:none; overflow:auto}
+.toc.open{display:block}
+.toc-inner{width:1040px; margin:0 auto; padding:70px 0 90px}
+.toc-head{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid var(--ink); padding-bottom:16px; margin-bottom:8px}
+.toc-head h3{font-size:44px; font-weight:900; margin:0; letter-spacing:.3em}
+.toc-head small{font-size:14px; color:var(--muted)}
+.vol{display:grid; grid-template-columns:110px 240px 1fr; gap:24px; border-bottom:1px solid var(--rule); padding:18px 0; font-size:15px; line-height:1.9}
+.vol .vn{font-family:var(--math); font-size:15px; color:var(--muted); letter-spacing:.08em}
+.vol .vt{font-weight:700; font-size:18px}
+.vol .vt small{display:block; font-weight:400; font-size:13px; color:var(--muted)}
+.vol .ch{color:var(--muted)}
+.vol .ch .ci{white-space:nowrap}
+.vol .ch .ci:not(:last-child)::after{content:" ·"; color:var(--rule); font-weight:400}
+.vol .ch a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent)}
+.vol .ch a:hover{color:var(--accent)}
+.vol .ch .now{color:var(--accent); font-weight:700; border-bottom:0}
+.vol.current{background:linear-gradient(90deg, var(--accent-wash), transparent 70%)}
+.vol.current .vn{color:var(--accent)}
+.subtoc{margin:8px 0 0; padding:0; list-style:none; font-size:14px}
+.subtoc li{display:flex; gap:12px}
+.subtoc li b{font-family:var(--math); font-weight:400; color:var(--accent); width:34px}
+.subtoc a{text-decoration:none; color:var(--ink-soft)}
+.subtoc a:hover{color:var(--accent)}
+.subtoc li.here a{color:var(--ink); font-weight:700}
+.legend{font-size:13px; color:var(--muted); margin-top:18px}
+.legend a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--accent)}
+
+/* ---------- 첫 화면 ---------- */
+.cover{display:grid; grid-template-columns:1fr 340px; gap:60px; align-items:end; padding-bottom:48px; border-bottom:2px solid var(--ink); margin-bottom:8px}
+.cover .label{font-size:13px; letter-spacing:.45em; color:var(--muted); margin-bottom:14px}
+.cover h1{font-size:96px; font-weight:900; line-height:1; margin:0 0 26px; letter-spacing:-.03em}
+.cover h1 em{font-style:normal; color:var(--accent)}
+.cover .epigraph{margin:0}
+.resume{border:1px solid var(--ink); padding:18px 22px; text-decoration:none; display:block; background:rgba(255,255,255,.35)}
+.resume:hover{background:var(--ink); color:var(--paper)}
+.resume small{display:block; font-size:11px; letter-spacing:.3em; color:var(--accent); font-weight:700}
+.resume b{display:block; font-size:20px; margin:4px 0 2px}
+.resume span{font-size:14px; color:var(--muted)}
+.resume:hover span{color:var(--rule)}

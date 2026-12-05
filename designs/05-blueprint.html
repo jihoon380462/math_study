@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>시안 5 · 설계도 — 이차함수</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   시안 5 · 설계도 (BLUEPRINT)
+   구현 중심. 공학 도면 + 코드 노트북. 청사진 파랑과 흰 선, 손글씨 주석.
+   그래프 조작 = 코드의 숫자를 고쳐 실행 → 출력 도면이 다시 그려짐.
+   ========================================================= */
+:root{
+  --bp:#15457f;
+  --bp-deep:#0f3866;
+  --bp-cell:rgba(9,40,80,.55);
+  --line:rgba(234,242,255,.85);
+  --line-2:rgba(234,242,255,.35);
+  --line-3:rgba(234,242,255,.14);
+  --text:#eaf2ff;
+  --dim:#9ebde4;
+  --cy:#8fe3ff;
+  --hl:#ffe27a;
+  --ok:#9dffb0;
+  --err:#ff9a9a;
+  --code:'Nanum Gothic Coding',ui-monospace,monospace;
+  --hand:'Nanum Pen Script',cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  color:var(--text);font-family:var(--code);font-size:15px;line-height:1.7;
+  background-color:var(--bp);
+  background-image:
+    linear-gradient(var(--line-3) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line-3) 1px,transparent 1px),
+    linear-gradient(rgba(234,242,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(234,242,255,.05) 1px,transparent 1px);
+  background-size:96px 96px,96px 96px,16px 16px,16px 16px;
+  background-attachment:fixed;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+::selection{background:var(--hl);color:var(--bp-deep)}
+
+/* ---------- 도면 테두리 ---------- */
+.frame{position:fixed;inset:8px;border:1.5px solid var(--line-2);pointer-events:none;z-index:30}
+.frame::before{content:"";position:absolute;inset:14px;border:1px solid var(--line-3)}
+.zt,.zl{position:absolute;display:flex;font-size:10px;color:var(--dim);letter-spacing:.1em}
+.zt{left:14px;right:14px;top:0;height:14px}
+.zt span{flex:1;text-align:center;border-left:1px solid var(--line-3);line-height:14px}
+.zl{top:14px;bottom:14px;left:0;width:14px;flex-direction:column}
+.zl span{flex:1;display:flex;align-items:center;justify-content:center;border-top:1px solid var(--line-3)}
+
+/* ---------- 상단 탭 ---------- */
+.tabs{position:fixed;top:23px;left:23px;right:23px;height:46px;z-index:20;display:flex;align-items:stretch;
+  background:var(--bp-deep);border:1px solid var(--line-2);box-shadow:0 -24px 0 0 var(--bp)}
+.path{display:flex;align-items:center;padding:0 16px;color:var(--dim);font-size:13px;border-right:1px solid var(--line-2);white-space:nowrap}
+.path b{color:var(--text);font-weight:400}
+.tab{display:flex;align-items:center;gap:10px;padding:0 18px;border-right:1px solid var(--line-2);color:var(--dim);font-size:13.5px;white-space:nowrap}
+.tab.on{background:var(--bp);color:var(--text);box-shadow:inset 0 2px 0 var(--hl)}
+.tab .x{opacity:.6}
+.tab.lock{opacity:.5}
+.grow{flex:1}
+.kern{display:flex;align-items:center;gap:8px;padding:0 14px;font-size:12.5px;color:var(--dim);border-left:1px solid var(--line-2);white-space:nowrap}
+.kern i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.kern.busy i{background:var(--hl);box-shadow:0 0 8px var(--hl)}
+.tb{background:none;border:0;border-left:1px solid var(--line-2);padding:0 16px;font-size:13px;white-space:nowrap}
+.tb:hover{background:rgba(255,226,122,.12);color:var(--hl)}
+
+/* ---------- 본문 ---------- */
+.sheet{width:940px;margin:0 auto;padding:110px 0 90px;position:relative;left:-110px}
+.cell{display:grid;grid-template-columns:78px 1fr;margin-bottom:22px;position:relative}
+.gut{font-size:12.5px;color:var(--dim);text-align:right;padding:12px 12px 0 0;white-space:nowrap}
+.gut.run{color:var(--hl)}
+.cb{border:1px solid var(--line-2);background:var(--bp-cell);position:relative}
+.cell.sel .cb{border-color:var(--line);box-shadow:0 0 0 3px rgba(143,227,255,.18)}
+.ct{display:flex;align-items:center;gap:10px;height:32px;padding:0 6px 0 0;border-bottom:1px dashed var(--line-3);font-size:11.5px;color:var(--dim)}
+.ct .ty{height:100%;display:grid;place-items:center;padding:0 10px;border-right:1px solid var(--line-3);letter-spacing:.15em;color:var(--text)}
+.ct .ty.py{background:rgba(143,227,255,.12);color:var(--cy)}
+.ct .ty.test{background:rgba(157,255,176,.12);color:var(--ok)}
+.ct .ty.md{background:rgba(234,242,255,.06)}
+.ct .g{flex:1}
+.ct button{background:none;border:1px solid var(--line-3);padding:2px 10px;font-size:12px;color:var(--text)}
+.ct button:hover{border-color:var(--hl);color:var(--hl)}
+.ct kbd{font-family:var(--code);font-size:11px;color:var(--dim)}
+
+/* 마크다운 */
+.md-body{padding:18px 24px 20px}
+.md-body h1{font-size:30px;margin:0 0 4px;letter-spacing:-.01em;font-weight:700}
+.md-body h2{font-size:21px;margin:0 0 8px;font-weight:700}
+.md-body h1 small,.md-body h2 small{font-size:13px;color:var(--dim);font-weight:400;margin-left:12px}
+.md-body p{margin:6px 0 10px;color:#d7e6fb}
+.md-body code,.mono{background:rgba(234,242,255,.08);padding:1px 6px;border:1px solid var(--line-3);color:var(--cy);white-space:nowrap}
+.spec{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.spec td{border:1px solid var(--line-2);padding:7px 12px;vertical-align:top}
+.spec td:first-child{width:150px;color:var(--dim);background:rgba(234,242,255,.04)}
+.spec .ok{color:var(--ok)}
+.spec sup{font-size:.7em}
+.dimline{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:11px;letter-spacing:.2em;margin:-2px 0 10px}
+.dimline::before,.dimline::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.dimline span::before{content:"◀ "} .dimline span::after{content:" ▶"}
+.todo{list-style:none;padding:0;margin:8px 0 0}
+.todo li{display:flex;gap:10px;align-items:baseline;padding:4px 0}
+.todo li i{font-style:normal;width:16px;height:16px;border:1.5px solid var(--line);display:inline-grid;place-items:center;font-size:12px;flex:0 0 16px;transform:translateY(2px)}
+.todo li.done{color:var(--dim);text-decoration:line-through}
+.todo li.done i{background:var(--line);color:var(--bp-deep)}
+
+/* 코드 편집기 */
+.ed{position:relative;font-family:var(--code);font-size:14.5px;line-height:1.65}
+.ed pre,.ed textarea{margin:0;padding:14px 18px;font:inherit;white-space:pre;tab-size:4;letter-spacing:0;border:0;overflow:hidden}
+.ed pre{color:var(--text);pointer-events:none;min-height:40px}
+.ed textarea{position:absolute;inset:0;width:100%;height:100%;color:transparent;background:transparent;caret-color:var(--hl);resize:none;outline:none;overflow:hidden}
+.ed textarea::selection{background:rgba(255,226,122,.3);color:transparent}
+.tk-c{color:#8fb0d8;font-style:italic}
+.tk-k{color:var(--cy)}
+.tk-n{color:var(--hl)}
+.tk-f{color:#fff;font-weight:700}
+.tk-s{color:#ffc3a0}
+.tk-b{color:#c9b3ff}
+
+/* 출력 */
+.out{border-top:1px solid var(--line-2);display:grid;grid-template-columns:auto 1fr}
+.out .ol{font-size:12px;color:var(--hl);padding:12px 0 0 12px;white-space:nowrap}
+.out .ob{padding:10px 18px 16px;min-width:0}
+.out pre{margin:0;font-family:var(--code);font-size:14px;line-height:1.6;white-space:pre-wrap}
+.out .err{color:var(--err)}
+.out .pass{color:var(--ok)}
+.out svg{display:block;width:100%;height:auto;margin-top:8px}
+.out.stale{opacity:.45}
+.out .empty{color:var(--dim);font-size:13px;padding-top:2px}
+
+/* 손글씨 주석 */
+.hand{font-family:var(--hand);color:var(--hl);font-size:25px;line-height:1.05;position:absolute;transform:rotate(-3deg);pointer-events:none;white-space:nowrap}
+.hand.r{transform:rotate(2deg)}
+
+/* ---------- 표제란 ---------- */
+.titleblock{width:440px;margin:40px 0 0 auto;background:var(--bp-deep);border:1.5px solid var(--line);font-size:12.5px}
+.titleblock table{width:100%;border-collapse:collapse}
+.titleblock td{border:1px solid var(--line-2);padding:5px 8px;vertical-align:top}
+.titleblock td small{display:block;font-size:9.5px;color:var(--dim);letter-spacing:.12em}
+.titleblock .big{font-size:17px;font-weight:700;letter-spacing:.02em}
+.titleblock .big em{font-style:normal;font-size:10.5px;color:var(--dim);display:block;letter-spacing:.2em;font-weight:400}
+.titleblock .st b{color:var(--ok);font-weight:400}
+.titleblock .rev{text-align:center;font-size:22px;font-weight:700;color:var(--hl)}
+</style>
+</head>
+<body>
+
+<div class="frame">
+  <div class="zt"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="zl"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+</div>
+
+<nav class="tabs">
+  <div class="path">math_study / <b>&nbsp;middle-3 /</b></div>
+  <div class="tab">03_quadratic_eq.ipynb <span class="x">✓</span></div>
+  <div class="tab on">04_quadratic_fn.ipynb <span class="x">×</span></div>
+  <div class="tab lock">05_derivative.ipynb 🔒︎</div>
+  <div class="tab" style="padding:0 14px">+</div>
+  <div class="grow"></div>
+  <div class="kern" id="tabStatus"></div>
+  <div class="kern" id="kern"><i></i>Python 3 (시뮬)</div>
+  <button class="tb" id="runAll">▶▶ 전체 실행</button>
+  <button class="tb" id="restart">⟲ 재시작</button>
+</nav>
+
+<main class="sheet" id="sheet">
+
+  <!-- [1] 사양서 -->
+  <section class="cell" data-id="spec">
+    <div class="gut">MD</div>
+    <div class="cb">
+      <div class="ct"><span class="ty md">MARKDOWN</span><span class="g">모듈 사양</span></div>
+      <div class="md-body">
+        <h1>04 · 이차함수 <small>QUADRATIC FUNCTION · 중3</small></h1>
+        <div class="dimline"><span>사양서 SPEC</span></div>
+        <p>이 노트는 <b>이차함수를 하나의 부품</b>으로 본다. 입력·출력·불변량을 정의하고, 직접 구현하고, 테스트로 검증한 다음, 로봇에 장착한다.</p>
+        <table class="spec">
+          <tr><td>정의</td><td><span class="mono">f(x) = a·x<sup>2</sup> + b·x + c</span> &nbsp;단, <span class="mono">a ≠ 0</span></td></tr>
+          <tr><td>입력 / 출력</td><td>x ∈ ℝ &nbsp;→&nbsp; y ∈ ℝ</td></tr>
+          <tr><td>불변량</td><td>축 <span class="mono">x = −b / 2a</span> 에 대해 대칭 · 꼭짓점에서 최솟값(a&gt;0) 또는 최댓값(a&lt;0)</td></tr>
+          <tr><td>선수 모듈</td><td><span class="ok">✓</span> 02_linear_fn &nbsp; <span class="ok">✓</span> 03_quadratic_eq</td></tr>
+          <tr><td>사용처</td><td>05_derivative → 12_least_squares → <b>R07_trajectory</b> (로봇 궤적)</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- [2] 구현 -->
+  <section class="cell" data-id="impl">
+    <div class="gut" id="g-impl">In [ ]:</div>
+    <div class="cb">
+      <div class="ct"><span class="ty py">PYTHON</span><span class="g">구현 · 숫자를 고친 뒤 실행해 보세요</span><kbd>Shift+Enter</kbd><button data-run="impl">▶ 실행</button></div>
+      <div class="ed" data-ed="impl"><pre></pre><textarea spellcheck="false"></textarea></div>
+      <div class="out" id="o-impl"><div class="ol">Out[ ]:</div><div class="ob"><div class="empty">아직 실행하지 않았습니다.</div></div></div>
+    </div>
+    <div class="hand" style="right:-210px;top:70px">← a, b, c 만 바꿔도<br>&nbsp;&nbsp;&nbsp;도면이 다시 그려짐</div>
+  </section>
+
+  <!-- [3] 테스트 -->
+  <section class="cell" data-id="test">
+    <div class="gut" id="g-test">In [ ]:</div>
+    <div class="cb">
+      <div class="ct"><span class="ty test">TEST</span><span class="g">불변량 검증 · 위 셀의 a, b, c 가 무엇이든 통과해야 함</span><button data-run="test">▶ 실행</button></div>
+      <div class="ed" data-ed="test"><pre></pre><textarea spellcheck="false" readonly></textarea></div>
+      <div class="out" id="o-test"><div class="ol">Out[ ]:</div><div class="ob"><div class="empty">아직 실행하지 않았습니다.</div></div></div>
+    </div>
+    <div class="hand r" style="right:-190px;top:40px">외우지 말고<br>성질을 테스트로!</div>
+  </section>
+
+  <!-- [4] 응용 설명 -->
+  <section class="cell" data-id="app-md">
+    <div class="gut">MD</div>
+    <div class="cb">
+      <div class="ct"><span class="ty md">MARKDOWN</span><span class="g">응용</span></div>
+      <div class="md-body">
+        <h2>응용 · 공 받는 로봇 <small>R07_trajectory 미리보기</small></h2>
+        <p>카메라가 초당 30장으로 날아오는 공의 높이 <span class="mono">z</span>를 잰다. 측정값에는 잡음이 섞여 있다. 처음 0.5초 동안의 측정만으로 <span class="mono">z(t) = a·t<sup>2</sup> + b·t + c</span> 를 <b>가장 잘 맞추는</b> 포물선을 구하고, 그 포물선의 근으로 <b>공이 떨어질 시각</b>을 예측해 로봇 팔을 미리 보낸다.</p>
+        <p style="color:var(--dim);font-size:13.5px">물리: <span class="mono">z = z<sub>0</sub> + v<sub>0</sub>t − ½gt<sup>2</sup></span> 이므로 맞춘 계수 <span class="mono">a</span> 에서 중력가속도 <span class="mono">g = −2a</span> 까지 거꾸로 추정할 수 있다.</p>
+      </div>
+    </div>
+    <div class="hand" style="right:-230px;top:50px">"가장 잘 맞추는" =<br>최소제곱. 12번에서<br>정식으로 배움 ✎</div>
+  </section>
+
+  <!-- [5] 응용 코드 -->
+  <section class="cell" data-id="fit">
+    <div class="gut" id="g-fit">In [ ]:</div>
+    <div class="cb">
+      <div class="ct"><span class="ty py">PYTHON</span><span class="g">측정 → 적합 → 예측</span><button id="remeasure">↻ 다시 측정</button><button data-run="fit">▶ 실행</button></div>
+      <div class="ed" data-ed="fit"><pre></pre><textarea spellcheck="false"></textarea></div>
+      <div class="out" id="o-fit"><div class="ol">Out[ ]:</div><div class="ob"><div class="empty">아직 실행하지 않았습니다.</div></div></div>
+    </div>
+    <div class="hand r" style="right:-200px;top:120px">noise 를 0.2 로<br>올려 보기 →<br>g 추정이 흔들림</div>
+  </section>
+
+  <!-- [6] 과제 -->
+  <section class="cell" data-id="todo">
+    <div class="gut">MD</div>
+    <div class="cb">
+      <div class="ct"><span class="ty md">MARKDOWN</span><span class="g">과제 · 다음 모듈</span></div>
+      <div class="md-body">
+        <h2>과제</h2>
+        <ul class="todo" id="todo">
+          <li data-k="noroot"><i></i>구현 셀에서 a, b, c 를 바꿔 <b>근이 없는</b> 포물선 만들기</li>
+          <li data-k="neg"><i></i>구현 셀에서 <b>위로 볼록</b>한 포물선 만들기 (a &lt; 0)</li>
+          <li data-k="noise"><i></i>측정 셀에서 noise 를 0.2 이상으로 올려 실행하기</li>
+          <li data-k="n"><i></i>측정 셀에서 측정 개수 n 을 바꿔 실행하기</li>
+        </ul>
+        <p style="margin-top:16px">다음 → <span class="mono">05_derivative.ipynb</span> &nbsp;꼭짓점은 왜 <b>기울기가 0</b>인 곳인가.</p>
+      </div>
+    </div>
+  </section>
+  <aside class="titleblock">
+  <table>
+    <tr><td colspan="3" class="big"><em>도면명 TITLE</em>이차함수 · QUADRATIC</td><td class="rev" rowspan="2"><small>REV</small>C</td></tr>
+    <tr><td><small>도면번호</small>M3-04</td><td><small>축척</small>1 : 1</td><td><small>단위</small>m, s</td></tr>
+    <tr><td colspan="4"><small>경로 ROUTE</small>중3 → 고1 → 미적분 → 최소제곱 → 로봇 R07</td></tr>
+    <tr><td><small>작성</small>ME</td><td colspan="2"><small>날짜</small>2026-12-05</td><td><small>시트</small>1/1</td></tr>
+    <tr><td colspan="4" class="st"><small>상태 STATUS</small><span id="status"></span></td></tr>
+  </table>
+</aside>
+</main>
+
+
+
+<script>
+/* ================= 셀 코드 ================= */
+const SRC = {
+impl:
+`# 파라미터를 바꾸고 Shift+Enter
+a, b, c = 1.0, -2.0, -3.0
+
+def f(x):
+    return a*x**2 + b*x + c
+
+xv = -b / (2*a)             # 꼭짓점의 x  (완전제곱에서 유도)
+vertex = (xv, f(xv))
+roots = solve(f)            # 실근 목록, 없으면 []
+
+plot(f, x=(-4, 6), marks=[vertex, *roots])`,
+test:
+`check(vertex[1] == f(xv))                   # 꼭짓점은 곡선 위의 점
+check(isclose(f(xv - 2), f(xv + 2)))        # 축에 대해 대칭
+check(all(isclose(f(r), 0) for r in roots)) # 근에서 값은 0
+check(f(xv) <= f(xv + 0.1) if a > 0         # 꼭짓점 = 최솟값/최댓값
+      else f(xv) >= f(xv + 0.1))`,
+fit:
+`noise = 0.01                     # 센서 잡음 표준편차 [m]
+n     = 15                       # 30 fps 로 처음 n 장
+t, z  = measure(ball, fps=30, n=n, noise=noise)
+
+A = column_stack([t**2, t, ones(n)])
+a, b, c = lstsq(A, z)            # 최소제곱 적합
+
+g_est  = -2 * a                  # z = z0 + v0*t - g/2 * t**2
+t_land = max(solve(a, b, c))     # z = 0 이 되는 시각
+send_robot(x=VX * t_land, t=t_land)`,
+};
+
+/* ================= 구문 강조 ================= */
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const KW = /\b(def|return|if|else|for|in|and|or|not|import|from|as)\b/g;
+const BI = /\b(solve|plot|check|isclose|all|max|measure|column_stack|ones|lstsq|send_robot|abs)\b/g;
+function hl(code) {
+  return code.split('\n').map(line => {
+    let cmt = '', i = line.indexOf('#');
+    if (i >= 0) { cmt = line.slice(i); line = line.slice(0, i); }
+    let h = esc(line)
+      .replace(/\b(\d+\.?\d*)\b/g, '\u0001$1\u0002')
+      .replace(KW, '\u0003$1\u0004')
+      .replace(BI, '\u0005$1\u0006')
+      .replace(/(\u0004\s+)(\w+)(?=\()/, '$1\u0007$2\u0008');
+    h = h.replace(/\u0001/g, '<span class="tk-n">').replace(/\u0003/g, '<span class="tk-k">').replace(/\u0005/g, '<span class="tk-b">').replace(/\u0007/g, '<span class="tk-f">')
+      .replace(/[\u0002\u0004\u0006\u0008]/g, '</span>');
+    return h + (cmt ? `<span class="tk-c">${esc(cmt)}</span>` : '');
+  }).join('\n') + '\n';
+}
+const eds = {};
+document.querySelectorAll('.ed').forEach(ed => {
+  const k = ed.dataset.ed, ta = ed.querySelector('textarea'), pre = ed.querySelector('pre');
+  ta.value = SRC[k]; pre.innerHTML = hl(ta.value);
+  ta.addEventListener('input', () => { pre.innerHTML = hl(ta.value); markStale(k); });
+  ta.addEventListener('keydown', e => {
+    if (e.key === 'Tab') { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText('    ', s, ta.selectionEnd, 'end'); pre.innerHTML = hl(ta.value); }
+    if (e.key === 'Enter' && (e.shiftKey || e.ctrlKey || e.metaKey)) { e.preventDefault(); run(k); }
+  });
+  ta.addEventListener('focus', () => { document.querySelectorAll('.cell').forEach(c => c.classList.remove('sel')); ed.closest('.cell').classList.add('sel'); });
+  eds[k] = ta;
+});
+function markStale(k) { const o = document.getElementById('o-' + k); if (o && !o.querySelector('.empty')) o.classList.add('stale'); }
+
+/* ================= 수학 도구 ================= */
+const fx = (v, d = 2) => { const r = +(+v).toFixed(d); return (Object.is(r, -0) ? 0 : r).toFixed(d === 2 && Number.isInteger(r) ? 1 : d); };
+const num = s => {   // 숫자와 사칙연산만 허용
+  const e = String(s).replace(/−/g, '-').trim();
+  if (!/^[\d\s.+\-*/()eE]+$/.test(e)) throw new Error('숫자가 아님: ' + s.trim());
+  const v = Function('"use strict";return (' + e + ')')();
+  if (typeof v !== 'number' || !isFinite(v)) throw new Error('숫자가 아님: ' + s.trim());
+  return v;
+};
+function mulberry(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gauss(rnd) { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+function solve3(M, y) {
+  const A = M.map((r, i) => [...r, y[i]]);
+  for (let c = 0; c < 3; c++) {
+    let p = c; for (let r = c + 1; r < 3; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    [A[c], A[p]] = [A[p], A[c]];
+    for (let r = 0; r < 3; r++) if (r !== c) { const k = A[r][c] / A[c][c]; for (let j = c; j < 4; j++) A[r][j] -= k * A[c][j]; }
+  }
+  return [0, 1, 2].map(i => A[i][3] / A[i][i]);
+}
+const qroots = (a, b, c) => { const D = b * b - 4 * a * c; if (D < -1e-12) return []; if (Math.abs(D) <= 1e-12) return [-b / (2 * a)]; const s = Math.sqrt(D); return [(-b - s) / (2 * a), (-b + s) / (2 * a)].sort((x, y) => x - y); };
+
+/* ================= 커널 상태 ================= */
+let execCount = 0;
+const env = {};
+const ran = new Set();
+let testsPassed = 0, testsTotal = 4;
+const todo = new Set();
+function setGut(k) { const g = document.getElementById('g-' + k); execCount++; g.textContent = `In [${execCount}]:`; g.classList.add('run'); return execCount; }
+function out(k, n, html) { const o = document.getElementById('o-' + k); o.classList.remove('stale'); o.innerHTML = `<div class="ol">Out[${n}]:</div><div class="ob">${html}</div>`; }
+function busy(on) { document.getElementById('kern').classList.toggle('busy', on); }
+
+/* ================= 도면 그리기 ================= */
+function arrowDefs(id) {
+  return `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9" fill="none" stroke="#eaf2ff" stroke-width="1.4"/></marker>
+  <marker id="${id}h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1 L10 5 L0 9" fill="none" stroke="#ffe27a" stroke-width="1.6"/></marker></defs>`;
+}
+function frameSVG(W, H, xr, yr, P) {
+  const [x0, x1] = xr, [y0, y1] = yr;
+  const X = x => P + (x - x0) / (x1 - x0) * (W - 2 * P), Y = y => H - P - (y - y0) / (y1 - y0) * (H - 2 * P);
+  return { X, Y, W, H, x0, x1, y0, y1, P };
+}
+function niceTicks(lo, hi, n = 8) { const raw = (hi - lo) / n, p = Math.pow(10, Math.floor(Math.log10(raw))), s = [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= raw); const out = []; for (let v = Math.ceil(lo / s) * s; v <= hi + 1e-9; v += s) out.push(+v.toFixed(6)); return out; }
+function gridAxes(F, xl = 'x', yl = 'y') {
+  const { X, Y, W, H, x0, x1, y0, y1, P } = F; let s = '';
+  s += `<rect x="${P}" y="${P}" width="${W - 2 * P}" height="${H - 2 * P}" fill="rgba(9,40,80,.35)" stroke="rgba(234,242,255,.35)"/>`;
+  niceTicks(x0, x1).forEach(v => { s += `<line x1="${X(v)}" x2="${X(v)}" y1="${P}" y2="${H - P}" stroke="rgba(234,242,255,.1)"/><text x="${X(v)}" y="${H - P + 16}" fill="#9ebde4" font-size="11" text-anchor="middle">${+v.toFixed(2)}</text>`; });
+  niceTicks(y0, y1, 6).forEach(v => { s += `<line x1="${P}" x2="${W - P}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(234,242,255,.1)"/><text x="${P - 8}" y="${Y(v) + 4}" fill="#9ebde4" font-size="11" text-anchor="end">${+v.toFixed(2)}</text>`; });
+  if (y0 < 0 && y1 > 0) s += `<line x1="${P}" x2="${W - P}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(234,242,255,.75)" stroke-width="1.2"/>`;
+  if (x0 < 0 && x1 > 0) s += `<line x1="${X(0)}" x2="${X(0)}" y1="${P}" y2="${H - P}" stroke="rgba(234,242,255,.75)" stroke-width="1.2"/>`;
+  s += `<text x="${W - P + 8}" y="${(y0 < 0 && y1 > 0 ? Y(0) : H - P) + 4}" fill="#eaf2ff" font-size="13">${xl}</text>`;
+  s += `<text x="${(x0 < 0 && x1 > 0 ? X(0) : P)}" y="${P - 8}" fill="#eaf2ff" font-size="13" text-anchor="middle">${yl}</text>`;
+  return s;
+}
+const pathOf = (F, fn, a, b, n = 200) => { let d = ''; for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n; const y = Math.max(F.y0 - 5, Math.min(F.y1 + 5, fn(x))); d += (i ? 'L' : 'M') + F.X(x).toFixed(1) + ' ' + F.Y(y).toFixed(1); } return d; };
+const hand = (x, y, txt, size = 22, rot = -3) => `<text x="${x}" y="${y}" fill="#ffe27a" font-family="Nanum Pen Script" font-size="${size}" transform="rotate(${rot} ${x} ${y})">${txt}</text>`;
+
+/* ================= [2] 구현 실행 ================= */
+function runImpl() {
+  const src = eds.impl.value;
+  const m = src.match(/^\s*a\s*,\s*b\s*,\s*c\s*=\s*([^,\n]+),([^,\n]+),([^#\n]+)/m);
+  const n = setGut('impl');
+  if (!m) { out('impl', n, `<pre class="err">SyntaxError: 'a, b, c = 숫자, 숫자, 숫자' 줄을 찾을 수 없습니다.\n(시안의 시뮬레이터는 이 한 줄과 plot 의 x 범위만 해석합니다)</pre>`); return false; }
+  let a, b, c;
+  try { a = num(m[1]); b = num(m[2]); c = num(m[3]); } catch (e) { out('impl', n, `<pre class="err">ValueError: ${esc(e.message)}</pre>`); return false; }
+  if (a === 0) { out('impl', n, `<pre class="err">Traceback (most recent call last):\n  line 7, in &lt;module&gt;\n    xv = -b / (2*a)\nZeroDivisionError: float division by zero\n\n→ a = 0 이면 이차함수가 아닙니다. 02_linear_fn.ipynb 참고.</pre>`); return false; }
+  let xr = [-4, 6]; const mx = src.match(/x\s*=\s*\(\s*([^,]+),\s*([^)]+)\)/);
+  if (mx) { try { const u = num(mx[1]), v = num(mx[2]); if (v > u) xr = [u, v]; } catch (e) { } }
+  const f = x => a * x * x + b * x + c, xv = -b / (2 * a), yv = f(xv), roots = qroots(a, b, c);
+  Object.assign(env, { a, b, c, f, xv, yv, roots });
+  if (!roots.length) todo.add('noroot'); if (a < 0) todo.add('neg');
+
+  // y 범위 자동
+  let lo = Infinity, hi = -Infinity; for (let i = 0; i <= 100; i++) { const y = f(xr[0] + (xr[1] - xr[0]) * i / 100); lo = Math.min(lo, y); hi = Math.max(hi, y); }
+  lo = Math.min(lo, 0); hi = Math.max(hi, 0); const pad = (hi - lo) * .12 || 1;
+  const F = frameSVG(820, 360, xr, [lo - pad, hi + pad], 46);
+  let s = arrowDefs('ai') + gridAxes(F);
+  s += `<path d="${pathOf(F, f, xr[0], xr[1])}" fill="none" stroke="#fff" stroke-width="2.4"/>`;
+  // 대칭축
+  if (xv > xr[0] && xv < xr[1]) s += `<line x1="${F.X(xv)}" x2="${F.X(xv)}" y1="${F.P}" y2="${F.H - F.P}" stroke="#8fe3ff" stroke-dasharray="10 4 2 4" stroke-width="1.2"/><text x="${F.X(xv) + 6}" y="${a > 0 ? F.P + 14 : F.H - F.P - 8}" fill="#8fe3ff" font-size="12">CL  x = ${fx(xv)}</text>`;
+  // 근 사이 치수선
+  const y0 = F.y0 < 0 && F.y1 > 0 ? 0 : F.y0;
+  if (roots.length === 2) {
+    const dy = F.Y(y0) + (a > 0 ? -26 : 26);
+    s += `<line x1="${F.X(roots[0])}" x2="${F.X(roots[0])}" y1="${F.Y(y0)}" y2="${dy + (a > 0 ? -6 : 6)}" stroke="#eaf2ff" stroke-width=".8"/><line x1="${F.X(roots[1])}" x2="${F.X(roots[1])}" y1="${F.Y(y0)}" y2="${dy + (a > 0 ? -6 : 6)}" stroke="#eaf2ff" stroke-width=".8"/>`;
+    s += `<line x1="${F.X(roots[0])}" x2="${F.X(roots[1])}" y1="${dy}" y2="${dy}" stroke="#eaf2ff" marker-start="url(#ai)" marker-end="url(#ai)"/>`;
+    s += `<rect x="${(F.X(roots[0]) + F.X(roots[1])) / 2 - 26}" y="${dy - 9}" width="52" height="18" fill="#15457f"/><text x="${(F.X(roots[0]) + F.X(roots[1])) / 2}" y="${dy + 4}" fill="#eaf2ff" font-size="12" text-anchor="middle">${fx(roots[1] - roots[0])}</text>`;
+  }
+  // 꼭짓점 높이 치수선
+  if (Math.abs(yv) > 1e-9 && xv > xr[0] && xv < xr[1]) {
+    const dx = F.X(xv) - 70;
+    s += `<line x1="${F.X(xv)}" x2="${dx - 6}" y1="${F.Y(yv)}" y2="${F.Y(yv)}" stroke="#eaf2ff" stroke-width=".8"/>`;
+    s += `<line x1="${dx}" x2="${dx}" y1="${F.Y(0)}" y2="${F.Y(yv)}" stroke="#eaf2ff" marker-start="url(#ai)" marker-end="url(#ai)"/>`;
+    s += `<rect x="${dx - 22}" y="${(F.Y(0) + F.Y(yv)) / 2 - 9}" width="44" height="18" fill="#15457f"/><text x="${dx}" y="${(F.Y(0) + F.Y(yv)) / 2 + 4}" fill="#eaf2ff" font-size="12" text-anchor="middle">${fx(Math.abs(yv))}</text>`;
+  }
+  roots.forEach(r => { s += `<circle cx="${F.X(r)}" cy="${F.Y(0)}" r="4.5" fill="#15457f" stroke="#9dffb0" stroke-width="2"/>`; });
+  // 꼭짓점 표식
+  s += `<g stroke="#ffe27a" stroke-width="1.6"><circle cx="${F.X(xv)}" cy="${F.Y(yv)}" r="7" fill="none"/><line x1="${F.X(xv) - 12}" x2="${F.X(xv) + 12}" y1="${F.Y(yv)}" y2="${F.Y(yv)}"/><line x1="${F.X(xv)}" x2="${F.X(xv)}" y1="${F.Y(yv) - 12}" y2="${F.Y(yv) + 12}"/></g>`;
+  const hx = Math.min(F.X(xv) + 64, F.W - 210), hy = F.Y(yv) + (a > 0 ? 22 : -10);
+  s += `<path d="M${hx - 6} ${hy - 7} Q ${F.X(xv) + 34} ${hy - 4} ${F.X(xv) + 13} ${F.Y(yv) + 2}" fill="none" stroke="#ffe27a" stroke-width="1.6" marker-end="url(#aih)"/>`;
+  s += hand(hx, hy, `꼭짓점 = ${a > 0 ? '최솟값' : '최댓값'} ${fx(yv)}`, 24);
+
+  const txt = `vertex = (${fx(xv)}, ${fx(yv)})\nroots  = [${roots.map(r => fx(r)).join(', ')}]${roots.length ? '' : '          # 판별식 D = ' + fx(b * b - 4 * a * c) + ' < 0  → 실근 없음'}`;
+  out('impl', n, `<pre>${txt}</pre><svg viewBox="0 0 820 360">${s}</svg>`);
+  ran.add('impl'); return true;
+}
+
+/* ================= [3] 테스트 ================= */
+function runTest() {
+  const n = setGut('test');
+  if (!ran.has('impl')) { out('test', n, `<pre class="err">NameError: name 'vertex' is not defined\n→ 먼저 [구현] 셀을 실행하세요.</pre>`); testsPassed = 0; return false; }
+  const { f, xv, a, roots } = env, close = (u, v) => Math.abs(u - v) < 1e-9;
+  const R = [
+    ['꼭짓점은 곡선 위의 점', close(env.yv, f(xv))],
+    ['축에 대해 대칭', close(f(xv - 2), f(xv + 2))],
+    [`근에서 값은 0  (근 ${roots.length}개)`, roots.every(r => Math.abs(f(r)) < 1e-9)],
+    [`꼭짓점 = ${a > 0 ? '최솟값' : '최댓값'}`, a > 0 ? f(xv) <= f(xv + .1) : f(xv) >= f(xv + .1)],
+  ];
+  testsPassed = R.filter(r => r[1]).length;
+  out('test', n, `<pre>${R.map(([t, ok]) => `<span class="${ok ? 'pass' : 'err'}">${ok ? '✓ PASS' : '✗ FAIL'}</span>  ${t}`).join('\n')}\n\n<span class="pass">${testsPassed} passed</span> in 0.01s   (a = ${fx(a)}, b = ${fx(env.b)}, c = ${fx(env.c)})</pre>`);
+  ran.add('test'); return true;
+}
+
+/* ================= [5] 측정 · 적합 ================= */
+const BALL = { z0: 1.0, v0: 3.5, g: 9.81 }, VX = 1.6;
+let seed = 11;
+function runFit() {
+  const src = eds.fit.value, k = setGut('fit');
+  let noise = 0.01, N = 15;
+  try { const mn = src.match(/^\s*noise\s*=\s*([^#\n]+)/m); if (mn) noise = Math.max(0, num(mn[1])); const mN = src.match(/^\s*n\s*=\s*([^#\n]+)/m); if (mN) N = Math.round(num(mN[1])); }
+  catch (e) { out('fit', k, `<pre class="err">ValueError: ${esc(e.message)}</pre>`); return false; }
+  if (N < 3) { out('fit', k, `<pre class="err">LinAlgError: 미지수가 3개(a, b, c)라서 측정이 최소 3개 필요합니다. (n = ${N})</pre>`); return false; }
+  N = Math.min(N, 28);
+  if (noise >= 0.2) todo.add('noise'); if (N !== 15) todo.add('n');
+  const rnd = mulberry(seed), truth = t => BALL.z0 + BALL.v0 * t - BALL.g / 2 * t * t;
+  const T = [], Z = [];
+  for (let i = 0; i < N; i++) { const t = i / 30; T.push(t); Z.push(truth(t) + noise * gauss(rnd)); }
+  // 정규방정식 (AᵀA) x = Aᵀz
+  const M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], y = [0, 0, 0];
+  T.forEach((t, i) => { const r = [t * t, t, 1]; for (let p = 0; p < 3; p++) { y[p] += r[p] * Z[i]; for (let q = 0; q < 3; q++) M[p][q] += r[p] * r[q]; } });
+  const [a, b, c] = solve3(M, y);
+  const fit = t => a * t * t + b * t + c, rts = qroots(a, b, c);
+  const tl = rts.length ? Math.max(...rts) : NaN, tTrue = (BALL.v0 + Math.sqrt(BALL.v0 ** 2 + 2 * BALL.g * BALL.z0)) / BALL.g;
+  const gEst = -2 * a;
+
+  const F = frameSVG(820, 340, [0, 1.1], [-0.15, 1.85], 46);
+  let s = arrowDefs('af') + gridAxes(F, 't [s]', 'z [m]');
+  const tm = T[T.length - 1];
+  s += `<rect x="${F.X(0)}" y="${F.P}" width="${F.X(tm) - F.X(0)}" height="${F.H - 2 * F.P}" fill="rgba(143,227,255,.07)"/>`;
+  s += `<line x1="${F.X(tm)}" x2="${F.X(tm)}" y1="${F.P}" y2="${F.H - F.P}" stroke="#8fe3ff" stroke-dasharray="3 4"/>`;
+  s += `<path d="${pathOf(F, truth, 0, 1.1)}" fill="none" stroke="rgba(234,242,255,.45)" stroke-width="1.2" stroke-dasharray="2 4"/>`;
+  s += `<path d="${pathOf(F, fit, 0, tm)}" fill="none" stroke="#8fe3ff" stroke-width="2.6"/>`;
+  s += `<path d="${pathOf(F, fit, tm, 1.1)}" fill="none" stroke="#8fe3ff" stroke-width="2" stroke-dasharray="9 6"/>`;
+  T.forEach((t, i) => { const X = F.X(t), Y = F.Y(Z[i]); s += `<g stroke="#fff" stroke-width="1.3"><line x1="${X - 5}" x2="${X + 5}" y1="${Y}" y2="${Y}"/><line x1="${X}" x2="${X}" y1="${Y - 5}" y2="${Y + 5}"/></g>`; });
+  if (isFinite(tl) && tl < 1.1) {
+    const X = F.X(tl), Y0 = F.Y(0);
+    s += `<circle cx="${X}" cy="${Y0}" r="6" fill="none" stroke="#ffe27a" stroke-width="2"/>`;
+    // 로봇 그리퍼
+    s += `<g transform="translate(${X},${Y0 + 4})" stroke="#ffe27a" stroke-width="2" fill="none"><path d="M-14 22 L-14 10 L-6 4 M14 22 L14 10 L6 4 M-14 22 L14 22 M0 22 L0 34"/></g>`;
+    const dy = F.H - F.P + 30;
+    s += `<line x1="${F.X(0)}" x2="${X}" y1="${dy}" y2="${dy}" stroke="#ffe27a" marker-start="url(#afh)" marker-end="url(#afh)" stroke-width="1.2"/>`;
+    s += `<rect x="${(F.X(0) + X) / 2 - 56}" y="${dy - 10}" width="112" height="20" fill="#15457f"/><text x="${(F.X(0) + X) / 2}" y="${dy + 4}" fill="#ffe27a" font-size="12" text-anchor="middle">t_land ${fx(tl)} s</text>`;
+  }
+  s += hand(F.X(tm) + 10, F.P + 26, '여기까지 측정 → 이후는 예측', 23, -2);
+  s += hand(F.X(0.06), F.Y(0.55), '+ = 카메라 측정값', 21, -4);
+  s += `<text x="${F.W - F.P - 4}" y="${F.P + 16}" fill="rgba(234,242,255,.6)" font-size="11" text-anchor="end">··· 실제 궤적 (모름)   ── 적합   - - 예측</text>`;
+
+  const err = isFinite(tl) ? Math.abs(tl - tTrue) : NaN;
+  const txt = `a = ${fx(a, 3)}   b = ${fx(b, 3)}   c = ${fx(c, 3)}\n` +
+    `g_est  = ${fx(gEst)} m/s^2   # 참값 9.81, 오차 ${fx(Math.abs(gEst - 9.81) / 9.81 * 100, 1)}%\n` +
+    (isFinite(tl) ? `t_land = ${fx(tl)} s        # 참값 ${fx(tTrue)} s, 오차 ${fx(err * 1000, 0)} ms\n<span class="${err < 0.03 ? 'pass' : 'err'}">${err < 0.03 ? '✓ 로봇 도착 가능 (허용 30 ms)' : '✗ 너무 부정확 — 로봇이 놓침 (허용 30 ms)'}</span>  send_robot(x=${fx(VX * tl)} m, t=${fx(tl)} s)`
+      : `<span class="err">✗ 적합한 포물선이 바닥(z = 0)과 만나지 않음 — 잡음이 너무 큼</span>`);
+  out('fit', k, `<pre>${txt}</pre><svg viewBox="0 0 820 400">${s}</svg>`);
+  ran.add('fit'); return true;
+}
+
+/* ================= 실행 · 상태 ================= */
+const RUN = { impl: runImpl, test: runTest, fit: runFit };
+function run(k) {
+  busy(true);
+  setTimeout(() => {
+    RUN[k]();
+    if (k === 'impl' && ran.has('test')) document.getElementById('o-test').classList.add('stale');
+    busy(false); status();
+  }, 160);
+}
+function status() {
+  document.getElementById('status').innerHTML = `코드 셀 <b>${ran.size}/3</b> 실행 · 테스트 <b>${testsPassed}/${testsTotal}</b> 통과 · 과제 <b>${todo.size}/4</b>`;
+  document.getElementById('tabStatus').innerHTML = `셀 ${ran.size}/3 · 테스트 <span style="color:var(--ok)">${testsPassed}/${testsTotal}</span> · 과제 ${todo.size}/4`;
+  document.querySelectorAll('#todo li').forEach(li => { const d = todo.has(li.dataset.k); li.classList.toggle('done', d); li.querySelector('i').textContent = d ? '✓' : ''; });
+}
+document.querySelectorAll('[data-run]').forEach(b => b.onclick = () => run(b.dataset.run));
+document.getElementById('remeasure').onclick = () => { seed = (seed * 9301 + 49297) % 233280; run('fit'); };
+document.getElementById('runAll').onclick = () => { busy(true); setTimeout(() => { runImpl(); runTest(); runFit(); busy(false); status(); }, 200); };
+document.getElementById('restart').onclick = () => location.reload();
+
+/* 처음 열면 전체 실행된 상태로 */
+document.fonts && document.fonts.ready.then(() => { runImpl(); runTest(); runFit(); status(); });
+status();
+</script>
+</body>
+</html>

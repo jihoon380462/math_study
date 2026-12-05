@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>시안 4 · 훈련 — 이차함수</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&family=Archivo:ital,wght@0,500;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   시안 4 · 훈련 (DRILL)
+   문제풀이 중심. 흰색 · 검정 · 경고 노랑, 굵은 테두리와 딱딱한 그림자.
+   한 화면에 한 문제. 답 입력 → 즉시 판정 → 힌트 사다리 → 오답 패턴 기록.
+   그래프 조작 = 좌표평면을 클릭해 답을 찍기.
+   ========================================================= */
+:root{
+  --w:#ffffff; --k:#0a0a0a; --y:#ffe500; --r:#ff2a2a; --g:#e9e9e9; --g2:#9b9b9b;
+  --disp:'Black Han Sans','Noto Sans KR',sans-serif;
+  --body:'Noto Sans KR',sans-serif;
+  --num:'Archivo','Noto Sans KR',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--w);color:var(--k);font-family:var(--body);font-size:16px;min-height:100vh;padding-bottom:70px}
+button{font:inherit;color:inherit;cursor:pointer}
+.m{font-family:var(--num);font-weight:700;white-space:nowrap;letter-spacing:-.01em}
+.m sup{font-size:.6em}
+
+/* ---------- 상단 ---------- */
+.bar{height:84px;border-bottom:4px solid var(--k);display:grid;grid-template-columns:auto 1fr auto;align-items:stretch}
+.logo{background:var(--k);color:var(--y);font-family:var(--num);font-weight:900;font-size:30px;letter-spacing:.04em;display:grid;place-items:center;padding:0 28px}
+.set{display:flex;flex-direction:column;justify-content:center;padding:0 26px;border-right:4px solid var(--k)}
+.set small{font-family:var(--num);font-weight:800;font-size:11px;letter-spacing:.22em;color:var(--g2)}
+.set b{font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.2}
+.prog{display:flex;align-items:center;gap:8px;padding:0 26px;border-right:4px solid var(--k)}
+.sq{width:46px;height:46px;border:3px solid var(--k);display:grid;place-items:center;font-family:var(--num);font-weight:900;font-size:18px;background:var(--w);position:relative}
+.sq.cur{background:var(--y);transform:translateY(-3px);box-shadow:0 5px 0 var(--k)}
+.sq.ok{background:var(--k);color:var(--w)}
+.sq.bad{background:var(--r);color:var(--w)}
+.sq.bad::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(0,0,0,.18) 6px 9px)}
+.stats{display:flex;align-items:stretch}
+.stat{display:flex;flex-direction:column;justify-content:center;padding:0 24px;border-right:4px solid var(--k);min-width:120px}
+.stat small{font-family:var(--num);font-weight:800;font-size:11px;letter-spacing:.22em;color:var(--g2)}
+.stat b{font-family:var(--num);font-weight:900;font-size:30px;line-height:1}
+.stat.hot b{color:var(--k);background:var(--y);padding:0 6px;align-self:flex-start}
+.quit{border:0;background:none;padding:0 28px;font-weight:900;font-size:14px;letter-spacing:.1em}
+.quit:hover{background:var(--k);color:var(--w)}
+
+/* ---------- 무대 ---------- */
+.stage{width:1000px;margin:0 auto;padding:34px 0 40px}
+.qhead{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.qno{font-family:var(--num);font-weight:900;font-size:66px;line-height:.85;letter-spacing:-.04em}
+.qno span{color:transparent;-webkit-text-stroke:2.5px var(--k)}
+.tag{border:3px solid var(--k);padding:4px 12px;font-weight:900;font-size:14px;letter-spacing:.05em}
+.tag.k{background:var(--k);color:var(--w)}
+.diff{font-family:var(--num);font-weight:900;font-size:14px;letter-spacing:.2em}
+.qtext{font-family:var(--disp);font-weight:400;font-size:38px;line-height:1.45;margin:0 0 24px;word-break:keep-all}
+.qtext .m{font-size:1.02em;background:var(--y);padding:0 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+.answer{border:4px solid var(--k);box-shadow:10px 10px 0 var(--k);padding:24px 34px 28px;margin-bottom:28px;background:var(--w)}
+.answer .lab{font-weight:900;font-size:13px;letter-spacing:.25em;margin-bottom:16px}
+.pair{display:flex;align-items:center;gap:12px;font-family:var(--num);font-weight:800;font-size:64px;line-height:1}
+.pair input,.num input{width:150px;height:88px;border:4px solid var(--k);font-family:var(--num);font-weight:800;font-size:46px;text-align:center;outline:none;background:var(--w)}
+.pair input:focus,.num input:focus{background:var(--y)}
+.num{display:flex;align-items:center;gap:16px;font-family:var(--num);font-weight:800;font-size:40px}
+.num input{width:220px}
+.answer.wrong{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+
+.gridwrap{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+.gridwrap svg{display:block;border:3px solid var(--k);background:var(--w);cursor:crosshair}
+.picked{font-family:var(--num);font-weight:900;font-size:54px}
+.picked small{display:block;font-family:var(--body);font-size:14px;letter-spacing:.1em;font-weight:700;color:var(--g2)}
+
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.opt{border:3px solid var(--k);background:var(--w);padding:0;position:relative;text-align:left}
+.opt svg{display:block;width:100%;height:auto}
+.opt .ol{position:absolute;left:-3px;top:-3px;background:var(--k);color:var(--w);font-family:var(--num);font-weight:900;font-size:20px;width:38px;height:38px;display:grid;place-items:center}
+.opt:hover{background:#fffbe0}
+.opt.on{background:var(--y);box-shadow:6px 6px 0 var(--k);transform:translate(-3px,-3px)}
+
+.actions{display:flex;gap:16px;align-items:center}
+.btn{border:4px solid var(--k);background:var(--w);font-weight:900;font-size:19px;padding:16px 26px;box-shadow:6px 6px 0 var(--k);display:flex;align-items:center;gap:12px;transition:transform .06s, box-shadow .06s}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--k)}
+.btn kbd{font-family:var(--num);font-size:12px;font-weight:800;border:2px solid currentColor;padding:1px 6px;letter-spacing:.05em}
+.btn.go{background:var(--k);color:var(--y);margin-left:auto;font-size:22px;padding:16px 36px}
+.btn.go.next{background:var(--y);color:var(--k)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.hc{font-family:var(--num);font-weight:900}
+
+.hints{margin-top:28px;display:flex;flex-direction:column;gap:10px}
+.hint{display:grid;grid-template-columns:90px 1fr;border:3px solid var(--k);animation:drop .25s ease-out}
+.hint .hn{background:var(--k);color:var(--w);font-family:var(--num);font-weight:900;display:grid;place-items:center;font-size:14px;letter-spacing:.12em}
+.hint .ht{padding:14px 20px;font-size:19px;font-weight:700}
+.hint.sol .hn{background:var(--y);color:var(--k);border-right:3px solid var(--k)}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+
+/* ---------- 판정 띠 ---------- */
+.verdict{position:fixed;left:0;right:0;bottom:56px;z-index:5;border-top:4px solid var(--k);transform:translateY(130%);transition:transform .28s cubic-bezier(.2,1.2,.4,1)}
+.verdict.show{transform:translateY(0)}
+.verdict .in{width:1000px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;padding:20px 0}
+.verdict .big{font-family:var(--disp);font-weight:400;font-size:58px;line-height:1}
+.verdict .why{font-size:17px;line-height:1.6;font-weight:700}
+.verdict .why small{display:block;font-weight:400;font-size:14px;opacity:.8;margin-top:2px}
+.verdict.ok{background:var(--y)}
+.verdict.no{background:var(--r);color:var(--w)}
+.verdict .tagline{font-family:var(--num);font-weight:900;font-size:12px;letter-spacing:.2em;border:2px solid currentColor;padding:6px 10px;white-space:nowrap}
+
+/* ---------- 하단 단축키 ---------- */
+.keys{position:fixed;left:0;right:0;bottom:0;height:56px;z-index:6;background:var(--k);color:var(--w);display:flex;align-items:center;gap:30px;padding:0 28px;font-size:13px;font-weight:700}
+.keys kbd{font-family:var(--num);font-weight:900;font-size:12px;background:var(--w);color:var(--k);padding:2px 8px;margin-right:8px}
+.keys .sp{flex:1}
+.keys .note{color:var(--y);font-family:var(--num);letter-spacing:.15em;font-size:11px;font-weight:800}
+
+/* ---------- 결과 ---------- */
+.result{display:none}
+.result.show{display:block}
+.rhead{display:grid;grid-template-columns:1fr auto;align-items:end;border-bottom:4px solid var(--k);padding-bottom:20px;margin-bottom:30px}
+.rhead h2{font-family:var(--disp);font-weight:400;font-size:64px;margin:0;line-height:1}
+.rhead .pct{font-family:var(--num);font-weight:900;font-size:120px;line-height:.8;letter-spacing:-.05em}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rbox{border:4px solid var(--k);padding:20px 22px;box-shadow:8px 8px 0 var(--k)}
+.rbox h4{margin:0 0 12px;font-size:13px;letter-spacing:.25em;font-weight:900}
+.rbox .row{display:flex;justify-content:space-between;border-bottom:2px solid var(--g);padding:8px 0;font-weight:700}
+.rbox .row:last-child{border-bottom:0}
+.rbox.y{background:var(--y)}
+.rq{display:flex;gap:8px;margin-bottom:12px}
+.rq .sq{width:52px;height:52px}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="logo">DRILL</div>
+  <div class="set"><small>SET 03 · 중3 이차함수</small><b>꼭짓점 집중 훈련</b></div>
+  <div class="stats">
+    <div class="prog" id="prog"></div>
+    <div class="stat" id="streakBox"><small>STREAK</small><b id="streak">00</b></div>
+    <div class="stat"><small>TIME</small><b id="timer">00:00</b></div>
+    <button class="quit" onclick="finish()">그만하기 ✕</button>
+  </div>
+</header>
+
+<main class="stage">
+  <section id="qview">
+    <div class="qhead">
+      <div class="qno" id="qno"></div>
+      <div class="tag k" id="qtag"></div>
+      <div class="diff" id="qdiff"></div>
+    </div>
+    <h1 class="qtext" id="qtext"></h1>
+    <div class="answer" id="answer"></div>
+    <div class="actions">
+      <button class="btn" id="hintBtn" onclick="hint()">힌트 <span class="hc" id="hcount"></span> <kbd>H</kbd></button>
+      <button class="btn" id="solBtn" onclick="solution()">풀이 전체 보기</button>
+      <button class="btn go" id="goBtn" onclick="go()">제출 <kbd>ENTER</kbd></button>
+    </div>
+    <div class="hints" id="hints"></div>
+  </section>
+
+  <section class="result" id="result"></section>
+</main>
+
+<div class="verdict" id="verdict"><div class="in"><div class="big" id="vbig"></div><div class="why" id="vwhy"></div><div class="tagline" id="vtag"></div></div></div>
+
+<footer class="keys">
+  <span><kbd>ENTER</kbd>제출 · 다음</span>
+  <span><kbd>H</kbd>힌트</span>
+  <span><kbd>1</kbd>–<kbd>4</kbd>보기 선택</span>
+  <span><kbd>TAB</kbd>입력칸 이동</span>
+  <span class="sp"></span>
+  <span class="note">틀린 문제는 1 · 3 · 7일 뒤 다시 나옵니다</span>
+</footer>
+
+<script>
+/* ================= 문제 ================= */
+const QS = [
+  { type: 'pair', tag: '표준형 읽기', diff: 1,
+    q: '<span class="m">y = −3(x − 1)<sup>2</sup> + 4</span> 의 꼭짓점을 구하라.',
+    ans: [1, 4],
+    hints: ['표준형 <span class="m">y = a(x − p)<sup>2</sup> + q</span> 의 꼭짓점은 <span class="m">(p, q)</span>', '괄호 안이 <span class="m">x − 1</span> → <span class="m">p = 1</span>. 뒤의 <span class="m">+4</span> → <span class="m">q = 4</span>'],
+    traps: { '-1,4': ['부호 함정', '(x − 1) 이면 p = +1 입니다. 괄호 안 부호와 반대가 아니라, p 앞에 이미 − 가 있어요.'] } },
+  { type: 'pair', tag: '완전제곱식', diff: 2,
+    q: '<span class="m">y = 2x<sup>2</sup> − 8x + 5</span> 의 꼭짓점을 구하라.',
+    ans: [2, -3],
+    hints: ['<span class="m">x<sup>2</sup></span> 의 계수 2로 묶는다 → <span class="m">2(x<sup>2</sup> − 4x) + 5</span>', '괄호 안에 <span class="m">(−4 ÷ 2)<sup>2</sup> = 4</span> 를 더하고 뺀다 → <span class="m">2(x − 2)<sup>2</sup> − 8 + 5</span>', '<span class="m">= 2(x − 2)<sup>2</sup> − 3</span>'],
+    traps: { '2,1': ['계수 누락', '괄호 밖으로 꺼낸 −4에 2를 곱하지 않았어요. −4가 아니라 −8.'], '-2,-3': ['부호 함정', '(x − 2) 이므로 꼭짓점의 x좌표는 +2.'] } },
+  { type: 'grid', tag: '그래프에 찍기', diff: 2,
+    q: '<span class="m">y = x<sup>2</sup> + 4x + 1</span> 의 꼭짓점을 좌표평면에 찍어라.',
+    ans: [-2, -3],
+    hints: ['꼭짓점의 x좌표는 <span class="m">−b / 2a = −4 / 2 = −2</span>', 'x = −2 를 넣으면 <span class="m">4 − 8 + 1 = −3</span>'],
+    traps: { '2,-3': ['부호 함정', '−b/2a 에서 − 를 빠뜨렸어요. x = −2.'] } },
+  { type: 'choice', tag: '그래프 고르기', diff: 1,
+    q: '<span class="m">y = −(x + 1)<sup>2</sup> + 3</span> 의 그래프는?',
+    options: [{ a: -1, p: 1, q: 3 }, { a: 1, p: -1, q: 3 }, { a: -1, p: -1, q: 3 }, { a: -1, p: -1, q: -3 }],
+    ans: 2,
+    hints: ['<span class="m">a = −1 &lt; 0</span> → 위로 볼록 (∩)', '<span class="m">x + 1</span> → 꼭짓점의 x좌표는 −1, y좌표는 3'],
+    traps: { 0: ['부호 함정', '(x + 1) 이면 꼭짓점은 x = −1 쪽이에요.'], 1: ['볼록 방향', 'a 가 음수면 위로 볼록(∩)입니다.'], 3: ['상수항', '+3 이므로 꼭짓점은 x축 위쪽.'] } },
+  { type: 'num', tag: '활용 · 로봇', diff: 3, unit: 'm', label: '최고 높이',
+    q: '로봇 팔이 던진 공의 높이가 <span class="m">h(t) = −5t<sup>2</sup> + 20t + 1.5</span> (m) 일 때, 공의 최고 높이는?',
+    ans: 21.5,
+    hints: ['최고 높이 = 꼭짓점의 y좌표', '꼭짓점의 t좌표 <span class="m">t = −20 / (2 × (−5)) = 2</span>', '<span class="m">h(2) = −20 + 40 + 1.5</span>'],
+    traps: { '2': ['묻는 것 혼동', '2는 최고점에 도달하는 시각(초)이에요. 묻는 것은 높이.'], '20': ['상수항 누락', '+1.5 (던진 손의 높이) 를 빠뜨렸어요.'] } },
+  { type: 'num', tag: '접할 조건', diff: 3, unit: '', label: 'k =',
+    q: '<span class="m">y = x<sup>2</sup> − 6x + k</span> 의 그래프가 x축에 접할 때, 상수 <span class="m">k</span> 의 값은?',
+    ans: 9,
+    hints: ['x축에 접한다 = 꼭짓점의 y좌표가 0', '<span class="m">y = (x − 3)<sup>2</sup> − 9 + k</span>', '<span class="m">−9 + k = 0</span>'],
+    traps: { '-9': ['부호 함정', '−9 + k = 0 이면 k = +9.'], '3': ['좌표 혼동', '3은 꼭짓점의 x좌표예요.'] } },
+];
+
+/* ================= 상태 ================= */
+let idx = 0, phase = 'answer', streak = 0, bestStreak = 0, hintsUsed = 0, choice = null, gridPick = null;
+const res = QS.map(() => ({ r: null, hints: 0, trap: null, tries: 0 }));
+const t0 = Date.now();
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const parse = s => parseFloat(String(s).replace(/[−–]/g, '-').trim());
+
+setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('timer').textContent = pad(Math.floor(s / 60)) + ':' + pad(s % 60); }, 500);
+
+function renderProg() {
+  $('prog').innerHTML = QS.map((_, i) => {
+    const r = res[i].r; const cls = i === idx && phase !== 'done' ? 'cur' : r === 'ok' ? 'ok' : r === 'bad' ? 'bad' : '';
+    return `<div class="sq ${cls}">${r === 'ok' ? '✓' : r === 'bad' ? '✕' : i + 1}</div>`;
+  }).join('');
+  $('streak').textContent = pad(streak);
+  $('streakBox').classList.toggle('hot', streak >= 2);
+}
+
+/* ================= 그래프 도우미 ================= */
+function miniGraph(o, size = 210) {
+  const R = 5, s = size / (2 * R), X = x => (x + R) * s, Y = y => (R - y) * s;
+  let g = '';
+  for (let i = -R; i <= R; i++) g += `<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="${size}" stroke="#e9e9e9"/><line x1="0" y1="${Y(i)}" x2="${size}" y2="${Y(i)}" stroke="#e9e9e9"/>`;
+  g += `<line x1="0" y1="${Y(0)}" x2="${size}" y2="${Y(0)}" stroke="#0a0a0a" stroke-width="2"/><line x1="${X(0)}" y1="0" x2="${X(0)}" y2="${size}" stroke="#0a0a0a" stroke-width="2"/>`;
+  let d = ''; for (let i = 0; i <= 100; i++) { const x = -R + 2 * R * i / 100, y = o.a * (x - o.p) ** 2 + o.q; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Math.max(-50, Math.min(size + 50, Y(y))).toFixed(1); }
+  g += `<path d="${d}" fill="none" stroke="#0a0a0a" stroke-width="4"/><circle cx="${X(o.p)}" cy="${Y(o.q)}" r="5" fill="#0a0a0a"/>`;
+  return `<svg viewBox="0 0 ${size} ${size}"><clipPath id="c${o.p}${o.q}${o.a}"><rect width="${size}" height="${size}"/></clipPath><g clip-path="url(#c${o.p}${o.q}${o.a})">${g}</g></svg>`;
+}
+const GR = 6, GS = 336, gs = GS / (2 * GR), GX = x => (x + GR) * gs, GY = y => (GR - y) * gs;
+function gridSVG(pick, hover, reveal) {
+  let g = '';
+  for (let i = -GR; i <= GR; i++) {
+    g += `<line x1="${GX(i)}" y1="0" x2="${GX(i)}" y2="${GS}" stroke="${i === 0 ? '#0a0a0a' : '#e2e2e2'}" stroke-width="${i === 0 ? 3 : 1}"/>`;
+    g += `<line x1="0" y1="${GY(i)}" x2="${GS}" y2="${GY(i)}" stroke="${i === 0 ? '#0a0a0a' : '#e2e2e2'}" stroke-width="${i === 0 ? 3 : 1}"/>`;
+    if (i && i % 2 === 0 && Math.abs(i) < GR) { const t = String(i).replace('-', '−'); g += `<text x="${GX(i)}" y="${GY(0) + 18}" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="12">${t}</text><text x="${GX(0) - 7}" y="${GY(i) + 4}" text-anchor="end" font-family="Archivo" font-weight="800" font-size="12">${t}</text>`; }
+  }
+  if (reveal) {
+    let d = ''; for (let i = 0; i <= 120; i++) { const x = -GR + 2 * GR * i / 120, y = x * x + 4 * x + 1; d += (i ? 'L' : 'M') + GX(x).toFixed(1) + ' ' + Math.max(-40, Math.min(GS + 40, GY(y))).toFixed(1); }
+    g += `<path d="${d}" fill="none" stroke="#0a0a0a" stroke-width="3" stroke-dasharray="8 6"/>`;
+  }
+  if (hover && (!pick || hover[0] !== pick[0] || hover[1] !== pick[1])) g += `<rect x="${GX(hover[0]) - 9}" y="${GY(hover[1]) - 9}" width="18" height="18" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-dasharray="3 3"/>`;
+  if (pick) g += `<line x1="${GX(pick[0])}" y1="${GY(0)}" x2="${GX(pick[0])}" y2="${GY(pick[1])}" stroke="#0a0a0a" stroke-dasharray="4 4"/><line x1="${GX(0)}" y1="${GY(pick[1])}" x2="${GX(pick[0])}" y2="${GY(pick[1])}" stroke="#0a0a0a" stroke-dasharray="4 4"/>
+    <rect x="${GX(pick[0]) - 11}" y="${GY(pick[1]) - 11}" width="22" height="22" fill="#ffe500" stroke="#0a0a0a" stroke-width="4"/>`;
+  return `<svg id="gsvg" width="${GS}" height="${GS}" viewBox="0 0 ${GS} ${GS}"><clipPath id="gc"><rect width="${GS}" height="${GS}"/></clipPath><g clip-path="url(#gc)">${g}</g></svg>`;
+}
+
+/* ================= 문제 표시 ================= */
+function show() {
+  const Q = QS[idx]; phase = 'answer'; choice = null; gridPick = null; hintsUsed = 0;
+  $('qno').innerHTML = `<span>Q.</span>${pad(idx + 1)}`;
+  $('qtag').textContent = Q.tag;
+  $('qdiff').textContent = '★'.repeat(Q.diff) + '☆'.repeat(3 - Q.diff);
+  $('qtext').innerHTML = Q.q;
+  $('hints').innerHTML = '';
+  hideVerdict();
+  const A = $('answer');
+  if (Q.type === 'pair') {
+    A.innerHTML = `<div class="lab">꼭짓점 좌표</div><div class="pair">(<input id="i1" autocomplete="off" inputmode="decimal">,<input id="i2" autocomplete="off" inputmode="decimal">)</div>`;
+    setTimeout(() => $('i1') && $('i1').focus(), 30);
+  } else if (Q.type === 'num') {
+    A.innerHTML = `<div class="lab">답</div><div class="num">${Q.label}<input id="i1" autocomplete="off" inputmode="decimal">${Q.unit}</div>`;
+    setTimeout(() => $('i1') && $('i1').focus(), 30);
+  } else if (Q.type === 'choice') {
+    A.innerHTML = `<div class="lab">그래프를 고르시오 · 키보드 1–4</div><div class="choices">${Q.options.map((o, i) => `<button class="opt" data-i="${i}"><span class="ol">${'ABCD'[i]}</span>${miniGraph(o)}</button>`).join('')}</div>`;
+    A.querySelectorAll('.opt').forEach(b => b.onclick = () => pick(+b.dataset.i));
+  } else if (Q.type === 'grid') {
+    A.innerHTML = `<div class="lab">격자점을 클릭해 꼭짓점을 찍으시오</div><div class="gridwrap"><div id="gbox">${gridSVG(null, null)}</div><div class="picked"><small>내가 찍은 점</small><span id="gp">( ? , ? )</span></div></div>`;
+    bindGrid();
+  }
+  $('goBtn').innerHTML = '제출 <kbd>ENTER</kbd>'; $('goBtn').classList.remove('next');
+  $('hintBtn').disabled = false; $('solBtn').disabled = false;
+  updHint(); renderProg();
+}
+function bindGrid(reveal = false) {
+  const svg = $('gsvg');
+  const at = e => { const b = svg.getBoundingClientRect(); return [Math.round((e.clientX - b.left) / gs - GR), Math.round(GR - (e.clientY - b.top) / gs)]; };
+  svg.onmousemove = e => { if (phase !== 'answer') return; $('gbox').innerHTML = gridSVG(gridPick, at(e), reveal); bindGrid(reveal); };
+  svg.onclick = e => { if (phase !== 'answer') return; gridPick = at(e); $('gp').textContent = `(${gridPick[0]}, ${gridPick[1]})`.replace(/-/g, '−'); $('gbox').innerHTML = gridSVG(gridPick, null, reveal); bindGrid(reveal); };
+}
+function pick(i) {
+  if (phase !== 'answer') return;
+  choice = i; document.querySelectorAll('.opt').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+}
+function updHint() { const Q = QS[idx]; $('hcount').textContent = `${hintsUsed}/${Q.hints.length}`; $('hintBtn').disabled = hintsUsed >= Q.hints.length || phase === 'review'; }
+
+function hint() {
+  const Q = QS[idx]; if (hintsUsed >= Q.hints.length) return;
+  hintsUsed++; res[idx].hints = hintsUsed;
+  const last = hintsUsed === Q.hints.length;
+  $('hints').insertAdjacentHTML('beforeend', `<div class="hint ${last ? 'sol' : ''}"><div class="hn">${last ? '마지막' : 'STEP ' + hintsUsed}</div><div class="ht">${Q.hints[hintsUsed - 1]}</div></div>`);
+  updHint();
+}
+function solution() { while (hintsUsed < QS[idx].hints.length) hint(); }
+
+/* ================= 판정 ================= */
+function current() {
+  const Q = QS[idx];
+  if (Q.type === 'pair') return [parse($('i1').value), parse($('i2').value)];
+  if (Q.type === 'num') return [parse($('i1').value)];
+  if (Q.type === 'choice') return choice;
+  if (Q.type === 'grid') return gridPick;
+}
+function judge() {
+  const Q = QS[idx], v = current();
+  if (v == null || (Array.isArray(v) && v.some(x => Number.isNaN(x)))) { flash('답을 먼저 입력하세요'); return; }
+  let ok, key;
+  if (Q.type === 'choice') { ok = v === Q.ans; key = v; }
+  else if (Q.type === 'num') { ok = Math.abs(v[0] - Q.ans) < 1e-6; key = String(v[0]); }
+  else { ok = Math.abs(v[0] - Q.ans[0]) < 1e-6 && Math.abs(v[1] - Q.ans[1]) < 1e-6; key = v.join(','); }
+  const R = res[idx]; R.tries++;
+  if (ok) {
+    if (R.r !== 'bad') { R.r = 'ok'; streak++; bestStreak = Math.max(bestStreak, streak); }
+    phase = 'review';
+    showVerdict('ok', '정답.', hintsUsed ? `힌트 ${hintsUsed}개 사용 · 다음엔 힌트 없이!` : '힌트 없이 한 번에.', hintsUsed ? 'HINT USED' : `STREAK ${pad(streak)}`);
+    $('goBtn').innerHTML = (idx === QS.length - 1 ? '결과 보기' : '다음 문제') + ' <kbd>ENTER</kbd>'; $('goBtn').classList.add('next');
+    if (Q.type === 'grid') { $('gbox').innerHTML = gridSVG(gridPick, null, true); }
+  } else {
+    R.r = 'bad'; streak = 0;
+    const trap = Q.traps && Q.traps[key];
+    R.trap = trap ? trap[0] : '계산 실수';
+    $('answer').classList.remove('wrong'); void $('answer').offsetWidth; $('answer').classList.add('wrong');
+    showVerdict('no', '오답.', trap ? `${trap[1]}<small>다시 풀어 보세요. 이 문제는 오답노트에 저장됐어요.</small>` : '다시 풀어 보세요.<small>막히면 H 로 힌트를 한 단계씩 여세요. 오답노트에 저장됐어요.</small>', trap ? '유형: ' + trap[0] : '유형: 계산');
+  }
+  updHint(); renderProg();
+}
+function go() {
+  if ($('result').classList.contains('show')) return;
+  if (phase === 'answer') judge();
+  else if (phase === 'review') { if (idx < QS.length - 1) { idx++; show(); } else finish(); }
+}
+function showVerdict(kind, big, why, tag) {
+  const v = $('verdict'); v.className = 'verdict show ' + kind;
+  $('vbig').textContent = big; $('vwhy').innerHTML = why; $('vtag').textContent = tag;
+}
+function hideVerdict() { $('verdict').className = 'verdict'; }
+let flashT; function flash(msg) { showVerdict('no', '!', msg, 'EMPTY'); clearTimeout(flashT); flashT = setTimeout(hideVerdict, 1400); }
+
+/* ================= 결과 ================= */
+function finish() {
+  phase = 'done'; hideVerdict();
+  const n = res.filter(r => r.r === 'ok').length, tot = QS.length;
+  const traps = {}; res.forEach(r => { if (r.trap) traps[r.trap] = (traps[r.trap] || 0) + 1; });
+  const s = Math.floor((Date.now() - t0) / 1000);
+  $('qview').style.display = 'none';
+  const R = $('result'); R.classList.add('show');
+  R.innerHTML = `
+    <div class="rhead"><div><div class="tag k" style="display:inline-block;margin-bottom:14px">SET 03 완료</div><h2>꼭짓점 집중 훈련</h2></div><div class="pct">${Math.round(n / tot * 100)}%</div></div>
+    <div class="rq">${res.map((r, i) => `<div class="sq ${r.r === 'ok' ? 'ok' : r.r === 'bad' ? 'bad' : ''}">${r.r === 'ok' ? '✓' : r.r === 'bad' ? '✕' : i + 1}</div>`).join('')}</div>
+    <div class="rgrid" style="margin-top:26px">
+      <div class="rbox"><h4>기록</h4>
+        <div class="row"><span>정답</span><span class="m">${n} / ${tot}</span></div>
+        <div class="row"><span>최장 연속 정답</span><span class="m">${bestStreak}</span></div>
+        <div class="row"><span>사용한 힌트</span><span class="m">${res.reduce((a, r) => a + r.hints, 0)}</span></div>
+        <div class="row"><span>걸린 시간</span><span class="m">${pad(Math.floor(s / 60))}:${pad(s % 60)}</span></div></div>
+      <div class="rbox"><h4>내 실수 패턴</h4>
+        ${Object.keys(traps).length ? Object.entries(traps).map(([k, c]) => `<div class="row"><span>${k}</span><span class="m">${c}회</span></div>`).join('') : '<div class="row"><span>실수 없음</span><span>—</span></div>'}
+        <div style="font-size:13px;margin-top:10px;color:#666">같은 유형이 2회 이상이면 맞춤 세트가 만들어집니다.</div></div>
+      <div class="rbox y"><h4>복습 예약</h4>
+        <div class="row"><span>내일</span><span>틀린 문제 ${res.filter(r => r.r === 'bad').length}개</span></div>
+        <div class="row"><span>3일 뒤</span><span>같은 유형 변형</span></div>
+        <div class="row"><span>7일 뒤</span><span>섞어서 확인</span></div></div>
+    </div>
+    <div class="actions" style="margin-top:36px">
+      <button class="btn" onclick="location.reload()">처음부터 다시</button>
+      <button class="btn">틀린 문제만 다시</button>
+      <button class="btn go next">다음 세트 · 최대와 최소 →</button>
+    </div>`;
+  renderProg();
+}
+
+/* ================= 키보드 ================= */
+addEventListener('keydown', e => {
+  if (phase === 'done') return;
+  if (e.key === 'Enter') { e.preventDefault(); go(); return; }
+  if (e.target.tagName === 'INPUT') return;
+  const k = e.key.toLowerCase();
+  if (k === 'h') hint();
+  else if ('1234'.includes(k) && QS[idx].type === 'choice') pick(+k - 1);
+});
+
+show();
+</script>
+</body>
+</html>

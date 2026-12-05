@@ -9,6 +9,14 @@
 (function () {
   const ROMAN = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ', 'Ⅷ', 'Ⅸ', 'Ⅹ', 'Ⅺ', 'Ⅻ'];
   const KEY = 'mathbook.last';
+  const SEEN_KEY = 'mathbook.seen';   // 한 번이라도 연 장의 file 목록
+  const seen = (() => { try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]')); } catch (e) { return new Set(); } })();
+  const seenCls = file => seen.has(file) ? ' seen' : '';
+  function markSeen(file) {
+    if (seen.has(file)) return;
+    seen.add(file);
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seen])); } catch (e) { /* 저장 불가 환경 */ }
+  }
   const body = document.body;
   // 사이트 맨 위 주소 = 이 파일(assets/book.js)이 있는 곳에서 두 단계 위
   const me = document.currentScript && document.currentScript.src;
@@ -225,7 +233,7 @@
       const chs = v.chapters.map((c, i) => {
         const label = `${ROMAN[i]} ${esc(c.title)}`;
         const inner = isCur && cur.i === i ? `<span class="now">${label}</span>`
-          : c.file ? `<a href="${href(c.file)}">${label}</a>` : label;
+          : c.file ? `<a class="${seenCls(c.file).trim()}" href="${href(c.file)}">${label}</a>` : label;
         return `<span class="ci">${inner}</span>`;
       }).join(' ');
       let sub = '';
@@ -251,6 +259,7 @@
   function chapterPage() {
     const found = findCurrent();
     if (!found) return;
+    markSeen(found.vol.chapters[found.i].file);
     const vol = found.vol, vi = vol.vol, ci = found.i, ch = vol.chapters[ci];
     const cur = { vol, i: ci };
     document.title = `${ch.title} · 제${vi}권 ${ROMAN[ci]} · 수학의 길`;
@@ -301,7 +310,7 @@
       const same = x.vol === vol;
       const label = `${same ? '' : `제${x.vol.vol}권 `}${x.roman}. ${esc(x.ch.title)}`;
       const txt = dir < 0 ? `← ${label}` : `${label} →`;
-      return x.ch.file ? `<a class="${dir > 0 ? 'r' : ''}" href="${href(x.ch.file)}">${txt}</a>`
+      return x.ch.file ? `<a class="${dir > 0 ? 'r' : ''}${seenCls(x.ch.file)}" href="${href(x.ch.file)}">${txt}</a>`
         : `<span class="soon ${dir > 0 ? 'r' : ''}">${txt}<small>준비 중</small></span>`;
     };
     const foot = document.createElement('footer');
@@ -372,7 +381,7 @@
           <div class="cv-ch${c.file ? ' ready' : ''}${c.robot ? ' has-robot' : ''}">
             <div class="r">${ROMAN[i]}</div>
             <div>
-              <div class="t">${c.file ? `<a href="${href(c.file)}">${esc(c.title)}</a><span class="rd">읽기</span>` : esc(c.title)}</div>
+              <div class="t">${c.file ? `<a class="${seenCls(c.file).trim()}" href="${href(c.file)}">${esc(c.title)}</a><span class="rd">${seen.has(c.file) ? '본 장' : '읽기'}</span>` : esc(c.title)}</div>
               ${c.secs ? `<div class="s">${c.secs.map(x => `<span>${esc(x)}</span>`).join(' ')}</div>` : ''}
               ${c.robot ? `<div class="rb">${esc(c.robot)}</div>` : ''}
             </div>

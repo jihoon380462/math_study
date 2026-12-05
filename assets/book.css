@@ -267,3 +267,7 @@ details.ex .ans{margin:10px 0 0 52px; padding:10px 16px; background:var(--paper-
 .cv-ch .rb::before{content:"로봇 ▸ "; font-weight:700; letter-spacing:.05em}
 .cv-ch.ready .r{color:var(--accent)}
 body.robot-only .cv-ch:not(.has-robot){display:none}
+
+/* ---------- 이미 본 장: 같은 색, 알파만 낮춤 ---------- */
+.vol .ch a.seen, .cv-ch .t a.seen, .pagefoot a.seen{opacity:.55}
+.vol .ch a.seen:hover, .cv-ch .t a.seen:hover, .pagefoot a.seen:hover{opacity:1}

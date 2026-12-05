@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>기본 도형 · 제1권 Ⅵ · 수학의 길</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+<div class="wrap">
+
+  <section class="opener">
+    <div class="numeral"></div>
+    <div>
+      <div class="label"></div>
+      <h1>점과 선, 각,<br>그리고 합동</h1>
+      <p class="epigraph">두 직선이 만나면 각이 생기고, 만나지 않으면 평행이 된다.<br>이 장은 가장 단순한 도형들 사이의 관계를 정확한 말로 적고, 그 관계가 왜 성립하는지를 묻는다.</p>
+      <div class="objectives">
+        <div class="t">이 장의 목표</div>
+        <ol>
+          <li>직선·반직선·선분과 각을 기호로 정확히 나타내고, 맞꼭지각의 크기가 같은 이유를 설명할 수 있다.</li>
+          <li>점·직선·평면의 위치 관계를 구별하고, 공간에서 꼬인 위치에 있는 두 직선을 찾을 수 있다.</li>
+          <li>평행선에서 동위각과 엇각의 크기가 같음을 이용해 각의 크기를 구하고, 거꾸로 두 직선이 평행한지 판별할 수 있다.</li>
+          <li>눈금 없는 자와 컴퍼스로 기본 작도를 하고, 삼각형의 합동 조건이 왜 그 세 가지인지 설명할 수 있다.</li>
+        </ol>
+        <div class="t" style="margin-top:16px">먼저 알고 오면 좋은 것</div>
+        초등학교 수학의 각도 (각도기로 각 재기, 직각·예각·둔각, 삼각형의 세 각의 크기의 합이 180°) &nbsp;·&nbsp; 제1권 Ⅳ 일차방정식
+      </div>
+    </div>
+  </section>
+
+  <article class="text">
+
+    <!-- ===================== 6.1 ===================== -->
+    <h2 data-sec="6.1"><span class="no">6.1</span>점·선·면·각</h2>
+    <p>모든 도형은 <b>점, 선, 면</b>으로 이루어진다. 점은 위치만 있고 크기는 없다. 점이 움직인 자리는 선이 되고, 선이 움직인 자리는 면이 된다. 선에는 직선과 곡선이, 면에는 평면과 곡면이 있다.</p>
+    <p>선과 선, 또는 선과 면이 만나서 생기는 점을 <b>교점</b>, 면과 면이 만나서 생기는 선을 <b>교선</b>이라 한다. 평면으로만 둘러싸인 입체도형에서는 교점이 곧 꼭짓점이고 교선이 곧 모서리이다. 그래서 정육면체의 교점은 8개, 교선은 12개이다.</p>
+
+    <h3>직선, 반직선, 선분</h3>
+    <p>서로 다른 두 점 A, B를 지나는 직선은 <b>오직 하나</b> 있다. 이 직선을 <b>직선 AB</b>라 하고 \(\overleftrightarrow{AB}\) 로 나타낸다. 직선 AB 위에서 점 A에서 시작하여 점 B 쪽으로 끝없이 뻗은 부분을 <b>반직선 AB</b>(\(\overrightarrow{AB}\)), 점 A에서 점 B까지의 부분을 <b>선분 AB</b>(\(\overline{AB}\))라 한다.</p>
+    <figure>
+      <svg id="fig1"></svg>
+      <figcaption><b>그림 6.1</b>같은 두 점 A, B로 만든 세 도형. 회색 점선은 '끝없이 이어진다'는 뜻이다. 기호는 위에서부터 \(\overleftrightarrow{AB}\), \(\overrightarrow{AB}\), \(\overline{AB}\).</figcaption>
+    </figure>
+    <aside class="sn"><span class="tag">자주 하는 실수</span>\(\overrightarrow{AB}\) 와 \(\overrightarrow{BA}\) 는 <b>다른</b> 도형이다. 시작점도, 뻗어 가는 방향도 다르다. 반면 \(\overleftrightarrow{AB} = \overleftrightarrow{BA}\), \(\overline{AB} = \overline{BA}\) 이다.</aside>
+    <p>직선과 선분은 두 점의 순서를 바꾸어도 같은 도형이지만, 반직선은 '어디에서 시작해 어느 쪽으로 가는가'까지 정해야 하므로 순서가 중요하다. 기호에서 <b>앞 글자가 시작점</b>이다. 한 직선 위에 세 점 A, B, C가 이 순서로 있으면 \(\overrightarrow{AB}\) 와 \(\overrightarrow{AC}\) 는 시작점과 방향이 같으므로 같은 반직선이다.</p>
+
+    <h3>두 점 사이의 거리</h3>
+    <p>두 점 A, B를 잇는 선은 무수히 많지만, 그 가운데 길이가 가장 짧은 것은 선분 AB이다. 그래서 선분 AB의 길이를 <b>두 점 A, B 사이의 거리</b>라 한다. 기호 \(\overline{AB}\) 는 선분 자체를 가리키기도 하고 그 길이를 가리키기도 한다. 예를 들어 \(\overline{AB} = 5\,\mathrm{cm}\) 처럼 쓴다.</p>
+    <p>선분 AB 위의 점 M이 \(\overline{AM} = \overline{MB}\) 를 만족하면 점 M을 선분 AB의 <b>중점</b>이라 한다. 이때 \(\overline{AM} = \overline{MB} = \tfrac{1}{2}\overline{AB}\) 이다.</p>
+
+    <h3>각</h3>
+    <p>한 점 O에서 시작하는 두 반직선 OA, OB로 이루어진 도형을 <b>각 AOB</b>라 하고 \(\angle AOB\) 로 나타낸다. 점 O를 각의 꼭짓점, 두 반직선을 각의 변이라 한다. 꼭짓점의 글자는 언제나 가운데에 쓴다. \(\angle AOB\) 는 도형을 가리키기도 하고 그 크기를 가리키기도 한다.</p>
+    <aside class="sn"><b>왜 한 바퀴가 360°인가?</b><br>고대 바빌로니아에서 비롯된 관습이라고 흔히 설명한다. 360은 약수가 24개나 되어 2, 3, 4, 5, 6, 8, 9, 10, 12로 모두 나누어떨어지니 각을 쪼개기에 편하다. 제5권 Ⅲ장 「삼각함수」에서는 각을 길이의 비로 재는 호도법을 배운다.</aside>
+    <p>각의 크기는 꼭짓점 O를 중심으로 변 OA를 변 OB까지 돌린 <b>회전의 양</b>이다. 세 점 A, O, B가 한 직선 위에 있고 O가 A와 B 사이에 있으면 두 변이 정반대를 향하는데, 이때의 \(\angle AOB\) 를 <b>평각</b>이라 하며 그 크기는 \(180^\circ\) 이다. 평각의 절반인 \(90^\circ\) 를 <b>직각</b>이라 한다. 크기가 \(0^\circ\) 보다 크고 \(90^\circ\) 보다 작은 각은 <b>예각</b>, \(90^\circ\) 보다 크고 \(180^\circ\) 보다 작은 각은 <b>둔각</b>이다.</p>
+
+    <h3>맞꼭지각</h3>
+    <p>두 직선이 한 점에서 만나면 네 개의 각이 생긴다. 이 네 각을 두 직선의 <b>교각</b>이라 하고, 그 가운데 서로 마주 보는 두 각을 <b>맞꼭지각</b>이라 한다. 아래 그림에서 \(\angle AOC\) 와 \(\angle BOD\), \(\angle COB\) 와 \(\angle DOA\) 가 각각 맞꼭지각이다.</p>
+    <aside class="sn hint">← 붉은 숫자를 좌우로 끌어 보세요 →<br><span style="color:var(--ink-soft)">본문 속 붉은 점선 숫자는 모두 이렇게 바꿀 수 있다. 클릭한 뒤 ← → 키로도 바뀐다.</span></aside>
+    <p>직선 CD를 돌려 \(\angle AOC\) 의 크기를 <span class="scrub" data-var="ang" data-min="10" data-max="170" data-step="5"></span>° 로 바꾸어 보라. 네 각이 어떻게 달라지고, 무엇이 끝까지 변하지 않는지 지켜보라.</p>
+    <figure>
+      <svg id="fig2"></svg>
+      <figcaption><b>그림 6.2</b><span id="cap2"></span></figcaption>
+    </figure>
+    <p>직선을 어떻게 돌려도 마주 보는 두 각의 크기는 언제나 같았다. 이유는 평각에 있다.</p>
+    <div class="derive">
+      <span>\(\angle AOC\)</span><span>\(=\)</span><span>\(180^\circ - \angle COB\)</span><span class="n">A, O, B가 한 직선 위에 있다 (\(\angle AOB\) 는 평각)</span>
+      <span>\(\angle BOD\)</span><span>\(=\)</span><span>\(180^\circ - \angle COB\)</span><span class="n">C, O, D가 한 직선 위에 있다 (\(\angle COD\) 는 평각)</span>
+    </div>
+    <p>두 줄의 오른쪽이 똑같으므로 \(\angle AOC = \angle BOD\) 이다. 같은 각 \(\angle COB\) 를 \(180^\circ\) 에서 뺀 값이니 같을 수밖에 없다. 측정해서 확인한 것이 아니라 <b>어떤 경우에도</b> 성립함을 보인 것이다.</p>
+    <div class="def">
+      <div class="label">성질</div>
+      <p>맞꼭지각의 크기는 서로 같다. 또 이웃한 두 교각의 크기의 합은 \(180^\circ\) 이다.</p>
+    </div>
+    <p>예를 들어 두 직선이 만나서 생긴 한 각이 \(35^\circ\) 이면 나머지 세 각은 \(145^\circ,\ 35^\circ,\ 145^\circ\) 이다. 한 각만 알면 네 각을 모두 안다.</p>
+
+    <h3>수직과 수선</h3>
+    <p>두 직선 AB와 CD의 교각이 직각일 때, 두 직선은 서로 <b>직교한다</b> 또는 <b>수직이다</b>라고 하고 \(\overleftrightarrow{AB} \perp \overleftrightarrow{CD}\) 로 나타낸다. 이때 한 직선을 다른 직선의 <b>수선</b>이라 한다. 그림 6.2에서 각을 \(90^\circ\) 에 맞추면 네 각이 한꺼번에 직각이 된다. 맞꼭지각과 평각을 생각하면 한 각만 직각이어도 나머지가 모두 직각임을 알 수 있다.</p>
+    <p>선분 AB의 중점을 지나고 선분 AB에 수직인 직선을 선분 AB의 <b>수직이등분선</b>이라 한다. 또 직선 \(l\) 위에 있지 않은 점 P에서 \(l\)에 수선을 그어 만나는 점 H를 점 P에서 직선 \(l\)에 내린 <b>수선의 발</b>이라 한다.</p>
+    <aside class="sn"><span class="tag">로봇공학으로 가는 길</span>정해진 직선 경로를 따라 달리는 이동 로봇은 '지금 경로에서 얼마나 벗어났는가'를 끊임없이 잰다. 그 값이 바로 점(로봇)과 직선(경로) 사이의 거리다. 좌표로 계산하는 공식은 제4권 Ⅷ장 「도형의 방정식」에서 얻는다.</aside>
+    <p>점 P와 직선 \(l\) 위의 점 Q를 잇는 선분 가운데 가장 짧은 것은 어느 것일까? 수선의 발 H에서 Q까지의 거리를 <span class="scrub" data-var="q" data-min="-6" data-max="6" data-step="0.5"></span> 로 바꾸어 보라. \(\overline{PH} = 3\) 일 때 \(\overline{PQ}\) 의 길이는 약 <span class="num" id="pq3"></span> 이다.</p>
+    <figure>
+      <svg id="fig3"></svg>
+      <figcaption><b>그림 6.3</b><span id="cap3"></span></figcaption>
+    </figure>
+    <p>Q가 H에서 멀어질수록 \(\overline{PQ}\) 는 길어지고, Q가 H와 겹칠 때 가장 짧다. 그래서 \(\overline{PH}\) 의 길이를 <b>점 P와 직선 \(l\) 사이의 거리</b>라 한다. 이 사실은 제2권 Ⅷ장 「피타고라스 정리」의 \(\overline{PQ}^2 = \overline{PH}^2 + \overline{HQ}^2\) 로 바로 확인된다. \(\overline{HQ}\) 가 0이 아니면 오른쪽이 \(\overline{PH}^2\) 보다 커지기 때문이다.</p>
+
+    <!-- ===================== 6.2 ===================== -->
+    <h2 data-sec="6.2"><span class="no">6.2</span>위치 관계</h2>
+    <p>두 도형이 서로 어떻게 놓여 있는지를 <b>위치 관계</b>라 한다. 가장 단순한 것은 점과 직선이다. 점 A가 직선 \(l\) 위에 있으면 '직선 \(l\)이 점 A를 지난다'고도 말하고, 위에 있지 않으면 '점 A는 직선 \(l\) 밖에 있다'고 한다. 점과 평면의 관계도 마찬가지로 '평면 위에 있다'와 '평면 위에 있지 않다' 두 가지뿐이다.</p>
+
+    <h3>평면에서 두 직선</h3>
+    <p>한 평면 위에 있는 두 직선 \(l\), \(m\)의 위치 관계는 다음 셋 가운데 하나이다.</p>
+    <ul class="plain">
+      <li><b>한 점에서 만난다.</b> 6.1절의 교각과 맞꼭지각이 생기는 경우다.</li>
+      <li><b>평행하다.</b> 아무리 늘여도 만나지 않는다. \(l \parallel m\) 으로 나타낸다.</li>
+      <li><b>일치한다.</b> 두 직선이 완전히 포개어져 사실상 같은 직선이다.</li>
+    </ul>
+    <p>평면 위에서는 '만나지 않는다'와 '평행하다'가 같은 말이다. 그런데 공간으로 나가면 이 둘이 갈라진다.</p>
+
+    <h3>공간에서 두 직선 — 꼬인 위치</h3>
+    <p>교실 천장의 앞쪽 모서리와 바닥의 옆쪽 모서리를 떠올려 보자. 둘은 아무리 늘여도 만나지 않는다. 그렇다고 나란히 달리는 것도 아니다. 이처럼 공간에서 <b>만나지도 않고 평행하지도 않은</b> 두 직선을 <b>꼬인 위치</b>에 있다고 한다.</p>
+    <aside class="sn">꼬인 위치는 공간에서만 생긴다. 두 직선이 한 평면 위에 있으면 반드시 만나거나 평행하기 때문이다. 직선과 평면의 위치 관계는 제6권 Ⅸ장 「공간도형과 공간좌표」에서 더 깊이 다룬다.</aside>
+    <p>직육면체 ABCD-EFGH에서 확인해 보자. 기준이 되는 모서리를 <span class="scrub" data-var="e" data-min="1" data-max="12" data-step="1"></span>번 모서리, 곧 <span id="edge4"></span> 로 고르면 나머지 11개의 모서리는 다음과 같이 나뉜다.</p>
+    <figure>
+      <svg id="fig4"></svg>
+      <figcaption><b>그림 6.4</b><span id="cap4"></span></figcaption>
+    </figure>
+    <p>어느 모서리를 골라도 만나는 모서리 4개, 평행한 모서리 3개, 꼬인 위치의 모서리 4개로 나뉜다. 평행한 두 모서리는 언제나 한 면 위에 함께 놓이지만(예를 들어 \(\overline{AB}\) 와 \(\overline{DC}\) 는 면 ABCD 위에 있다), 꼬인 위치의 두 모서리를 함께 품는 평면은 없다. 정리하면 공간에서 두 직선의 위치 관계는 다음과 같다.</p>
+    <table class="sum">
+      <thead><tr><th></th><th>위치 관계</th><th>만나는가</th></tr></thead>
+      <tbody>
+        <tr><td>한 평면 위에 있다</td><td>한 점에서 만난다</td><td>한 점에서 만난다</td></tr>
+        <tr><td>한 평면 위에 있다</td><td>평행하다</td><td>만나지 않는다</td></tr>
+        <tr><td>한 평면 위에 있지 않다</td><td>꼬인 위치에 있다</td><td>만나지 않는다</td></tr>
+      </tbody>
+    </table>
+
+    <h3>직선과 평면, 두 평면</h3>
+    <p>공간에서 직선 \(l\)과 평면 P의 위치 관계는 셋이다. 직선이 평면에 <b>포함된다</b>, 한 점에서 <b>만난다</b>, 만나지 않는다(<b>평행하다</b>, \(l \parallel P\)). 그림 6.4의 직육면체에서 모서리 \(\overline{EF}\) 는 면 ABCD와 평행하고, 모서리 \(\overline{AE}\) 는 면 ABCD와 점 A에서 만난다.</p>
+    <aside class="sn"><b>'모든 직선'을 다 확인해야 할까?</b><br>그럴 필요는 없다. 점 H를 지나는 평면 위의 <b>서로 다른 두 직선</b>에 수직이기만 하면 나머지 모든 직선에도 수직이 됨이 알려져 있다. 그래서 기둥이 바닥에 수직인지는 두 방향에서만 재 보면 된다.</aside>
+    <p>직선 \(l\)이 평면 P와 점 H에서 만나고, 점 H를 지나는 평면 P 위의 모든 직선과 수직일 때 직선 \(l\)과 평면 P는 서로 <b>수직</b>이라 하고 \(l \perp P\) 로 나타낸다. 평면 밖의 점 A에서 평면에 수선을 그어 만나는 점 H를 수선의 발이라 하고, \(\overline{AH}\) 의 길이를 점 A와 평면 P 사이의 거리라 한다. 직육면체에서 모서리 \(\overline{AE}\) 는 밑면 EFGH에 수직이므로, 점 A와 밑면 사이의 거리는 \(\overline{AE}\) 의 길이, 곧 직육면체의 높이다.</p>
+    <p>두 평면의 위치 관계도 셋이다. 한 직선에서 <b>만난다</b>(이 직선이 교선이다), <b>평행하다</b>, <b>일치한다</b>. 직육면체의 윗면 ABCD와 밑면 EFGH는 평행하고, 윗면과 앞면 BFGC는 교선 \(\overleftrightarrow{BC}\) 에서 만난다.</p>
+
+    <!-- ===================== 6.3 ===================== -->
+    <h2 data-sec="6.3"><span class="no">6.3</span>평행선의 성질</h2>
+    <h3>동위각과 엇각</h3>
+    <p>한 평면 위의 두 직선 \(l\), \(m\)이 다른 한 직선 \(t\)와 만나면 교점마다 네 개씩, 모두 여덟 개의 각이 생긴다. 이 각들 사이에 이름을 붙여 둔다.</p>
+    <ul class="plain">
+      <li><b>동위각</b>: 두 교점에서 <b>같은 위치</b>에 있는 두 각. 그림 6.5에서 \(\angle a\)와 \(\angle e\), \(\angle b\)와 \(\angle f\), \(\angle c\)와 \(\angle g\), \(\angle d\)와 \(\angle h\)이다.</li>
+      <li><b>엇각</b>: 두 직선 \(l\), \(m\) <b>사이에</b> 있으면서 직선 \(t\)를 사이에 두고 <b>엇갈린</b> 두 각. \(\angle c\)와 \(\angle e\), \(\angle d\)와 \(\angle f\)이다.</li>
+    </ul>
+    <figure>
+      <svg id="fig5"></svg>
+      <figcaption><b>그림 6.5</b>직선 \(t\)가 두 직선 \(l\), \(m\)과 만나서 생기는 여덟 각. 같은 글자 위치(오른쪽 위, 왼쪽 위, 왼쪽 아래, 오른쪽 아래)에 있는 각끼리 동위각이다.</figcaption>
+    </figure>
+    <p>동위각과 엇각은 <b>위치</b>에 붙인 이름일 뿐, 크기가 같다는 뜻은 들어 있지 않다. 크기가 같아지는 것은 \(l\)과 \(m\)이 평행할 때다.</p>
+
+    <h3>평행선에서 동위각과 엇각</h3>
+    <p>직선 \(t\)가 \(l\)과 이루는 각 \(\angle a\)를 <span class="scrub" data-var="th" data-min="30" data-max="150" data-step="5"></span>°, 직선 \(m\)을 \(l\)과 평행한 위치에서 돌린 각을 <span class="scrub" data-var="tw" data-min="-20" data-max="20" data-step="1"></span>° 로 하자. 처음에는 0°, 곧 \(l \parallel m\) 이다. 지금 세 각의 크기는 \(\angle a =\) <span class="num" id="a6"></span>°, \(\angle c =\) <span class="num" id="c6"></span>°, \(\angle e =\) <span class="num" id="e6"></span>° 이다.</p>
+    <figure>
+      <svg id="fig6"></svg>
+      <figcaption><b>그림 6.6</b><span id="cap6"></span></figcaption>
+    </figure>
+    <aside class="sn"><b>증명하지 않고 받아들이는 성질</b><br>'평행선에서 동위각의 크기는 같다'는 더 기본적인 사실로부터 증명하지 않고 출발점으로 받아들인다. 유클리드는 『원론』에서 이와 같은 내용을 제5공준으로 두었다. 이 공준을 다른 것으로 바꾸면 휘어진 공간의 기하학, 곧 비유클리드 기하학이 생긴다는 사실이 19세기에 밝혀졌다.</aside>
+    <p>\(m\)을 돌리는 각을 0°로 두면 \(\angle a\)와 \(\angle e\)가 같다. \(\angle a\)의 크기를 어떻게 바꾸어도 마찬가지다. 직선 \(l\)을 직선 \(t\)를 따라 미끄러뜨려 \(m\)까지 옮긴다고 생각해 보라. 평행한 두 직선이므로 \(l\)은 방향이 조금도 바뀌지 않은 채 \(m\)에 그대로 포개어지고, 그동안 \(t\)와 이루는 각도 바뀌지 않는다. 그래서 동위각이 같다. 엇각이 같은 것은 여기에 6.1절의 맞꼭지각을 더하면 나온다.</p>
+    <div class="derive">
+      <span>\(\angle c\)</span><span>\(=\)</span><span>\(\angle a\)</span><span class="n">맞꼭지각</span>
+      <span></span><span>\(=\)</span><span>\(\angle e\)</span><span class="n">\(l \parallel m\) 일 때의 동위각</span>
+    </div>
+    <p>이번에는 \(m\)을 조금 돌려 보라. 그 순간 \(\angle a\)와 \(\angle e\)의 크기가 달라지고, 두 직선은 한쪽에서 만나게 된다. 게다가 두 동위각의 <b>차</b>가 정확히 \(m\)을 돌린 각, 곧 \(l\)과 \(m\)이 만나서 이루는 각과 같다. 동위각이 같다는 것은 '이 차가 0이다', 곧 두 직선이 만나지 않는다는 뜻이다. 그래서 이 성질은 거꾸로도 성립한다.</p>
+    <div class="def">
+      <div class="label">평행선의 성질</div>
+      <p>한 평면 위의 두 직선 \(l\), \(m\)이 다른 한 직선과 만날 때</p>
+      <ul class="plain">
+        <li>\(l \parallel m\) 이면 동위각의 크기가 같고, 엇각의 크기가 같다.</li>
+        <li>거꾸로, 동위각의 크기가 같거나 엇각의 크기가 같으면 \(l \parallel m\) 이다.</li>
+      </ul>
+    </div>
+    <p>뒤의 성질은 두 직선이 평행한지 <b>판별</b>하는 데 쓴다. 두 직선을 끝까지 늘여 볼 수는 없지만, 각 하나는 잴 수 있다. 목수가 각도자를 대어 두 나무판이 나란한지 확인하는 원리가 이것이다.</p>
+    <p>평행선에서는 \(t\)의 같은 쪽에 있는 두 안쪽 각의 합이 \(180^\circ\) 라는 사실도 따라 나온다. 그림 6.5에서 \(\angle d + \angle e\) 를 생각하면, \(\angle d = 180^\circ - \angle a\) (이웃한 교각)이고 \(\angle a = \angle e\) (동위각)이므로 \(\angle d + \angle e = 180^\circ\) 이다.</p>
+
+    <h3>평행선 사이의 꺾인 선</h3>
+    <p>두 평행선 \(l\), \(m\) 사이에 점 P가 있고, 그림 6.7처럼 꺾인 선 A–P–B가 \(l\), \(m\)과 각각 \(40^\circ\), \(35^\circ\) 를 이룬다. \(\angle APB = x\) 는 얼마일까?</p>
+    <figure>
+      <svg id="fig7"></svg>
+      <figcaption><b>그림 6.7</b>점 P를 지나고 \(l\)에 평행한 보조선 \(n\)을 그으면 \(\angle x\)가 엇각 두 개로 쪼개진다.</figcaption>
+    </figure>
+    <aside class="sn"><b>보조선</b><br>문제에 없는 선을 스스로 그어 넣어 이미 아는 성질을 쓸 수 있게 만드는 것. 도형 문제를 푸는 가장 강력한 기술이다. 무엇을 그을지는 '어떤 성질을 쓰고 싶은가'에서 거꾸로 정한다.</aside>
+    <p>지금 아는 것은 평행선의 성질뿐인데, 점 P에는 평행선이 지나가지 않는다. 그렇다면 하나 만들면 된다. P를 지나고 \(l\)에 평행한 직선 \(n\)을 그으면 \(n \parallel l\) 이고 \(n \parallel m\) 이다. 직선 AP를 \(l\)과 \(n\)을 자르는 직선으로 보면 위쪽 조각은 \(40^\circ\) 의 엇각이고, 직선 BP를 \(n\)과 \(m\)을 자르는 직선으로 보면 아래쪽 조각은 \(35^\circ\) 의 엇각이다. 따라서</p>
+    \[ x = 40^\circ + 35^\circ = 75^\circ \]
+    <p>이다. 꺾인 곳의 각은 양쪽 평행선과 이루는 각의 합이다.</p>
+
+    <aside class="sn"><span class="tag">미리 보기</span>아래 상자의 내용은 제1권 Ⅶ장 「평면도형과 입체도형」의 다각형에서 다시 쓴다. 지금 건너뛰어도 좋다.</aside>
+    <div class="further">
+      <div class="label">한 걸음 더 ①</div>
+      <h3>삼각형의 세 각의 합이 180°인 이유</h3>
+      <p>초등학교에서는 삼각형의 세 각을 오려 붙여 보고 \(180^\circ\) 임을 확인했다. 그런데 오려 붙이기는 그려 본 몇 개의 삼각형에서만 확인한 것이다. 평행선을 쓰면 <b>모든</b> 삼각형에서 성립함을 보일 수 있다.</p>
+      <figure>
+        <svg id="fig8"></svg>
+        <figcaption><b>그림 6.8</b>꼭짓점 A를 지나고 \(\overline{BC}\) 에 평행한 직선 DE를 긋는다. 같은 무늬의 각끼리 엇각이다.</figcaption>
+      </figure>
+      <p>\(\overleftrightarrow{DE} \parallel \overleftrightarrow{BC}\) 이므로 직선 AB를 자르는 직선으로 보면 \(\angle DAB = \angle B\) (엇각), 직선 AC로 보면 \(\angle EAC = \angle C\) (엇각)이다. 그런데 점 A에 모인 세 각 \(\angle DAB,\ \angle BAC,\ \angle EAC\) 는 평각 \(\angle DAE\) 를 이룬다. 따라서</p>
+      \[ \angle A + \angle B + \angle C = \angle BAC + \angle DAB + \angle EAC = 180^\circ \]
+      <p>이다. 삼각형의 모양이 어떻든 보조선은 언제나 그을 수 있으므로, 이 논증은 모든 삼각형에 대해 성립한다.</p>
+    </div>
+
+    <aside class="sn" style="margin-top:20px"><span class="tag">로봇공학으로 가는 길</span>로봇 팔에서 이웃한 두 링크가 이루는 각, 곧 <b>관절각</b>이 로봇의 자세를 정한다. 관절각들로부터 손끝의 위치와 방향을 구하는 계산이 제10권 Ⅳ장 「순기구학」이다. 아래 상자도 건너뛰어도 좋다.</aside>
+    <div class="further">
+      <div class="label">한 걸음 더 ②</div>
+      <h3>손끝을 늘 수평으로 — 평행사변형 링크</h3>
+      <p>막대 네 개를 핀으로 이어 사각형 ABCD를 만들되, 마주 보는 막대끼리 길이를 같게 한다(\(\overline{AB} = \overline{DC}\), \(\overline{AD} = \overline{BC}\)). 아랫변 AB를 바닥에 고정하고 막대 AD를 각 \(\varphi =\) <span class="scrub" data-var="phi" data-min="30" data-max="150" data-step="5"></span>° 로 돌려 보라.</p>
+      <figure>
+        <svg id="fig9"></svg>
+        <figcaption><b>그림 6.9</b>두 크랭크 AD, BC가 바닥과 이루는 각은 언제나 같고(동위각), 윗변 DC는 언제나 바닥과 평행하다. 그래서 윗변 끝의 받침에 올린 컵은 기울지 않는다.</figcaption>
+      </figure>
+      <p>마주 보는 변의 길이가 같은 사각형은 평행사변형이 된다(그 이유는 제2권 Ⅵ장 「도형의 성질」에서 증명한다). 그래서 \(\overleftrightarrow{AD} \parallel \overleftrightarrow{BC}\) 이고, 바닥을 자르는 직선으로 보면 두 크랭크가 바닥과 이루는 각은 동위각으로 같다. 또 \(\overleftrightarrow{DC} \parallel \overleftrightarrow{AB}\) 이므로 윗변은 크랭크를 아무리 돌려도 바닥과 평행하다. 물건을 집어 옮겨 쌓는 산업용 로봇 팔이나 스탠드 조명의 팔에 이런 평행사변형 링크가 들어가는 것은, 모터를 따로 달지 않고도 손끝의 방향을 일정하게 유지할 수 있기 때문이다.</p>
+    </div>
+
+    <!-- ===================== 6.4 ===================== -->
+    <h2 data-sec="6.4"><span class="no">6.4</span>작도와 합동</h2>
+    <h3>작도</h3>
+    <p>눈금 없는 자와 컴퍼스만 써서 도형을 그리는 것을 <b>작도</b>라 한다. 자는 두 점을 잇는 선분을 긋거나 선분을 늘이는 데에만 쓰고, 컴퍼스는 원을 그리거나 선분의 길이를 재어 다른 곳으로 옮기는 데 쓴다. 눈금으로 길이를 재거나 각도기로 각을 재는 것은 허용되지 않는다.</p>
+    <aside class="sn"><b>작도할 수 없는 것</b><br>고대 그리스 사람들은 '임의의 각을 삼등분하기', '주어진 원과 넓이가 같은 정사각형 그리기', '부피가 두 배인 정육면체 만들기'를 작도로 해내려 애썼다. 이 셋이 자와 컴퍼스만으로는 <b>불가능</b>하다는 사실은 19세기에야 증명되었다.</aside>
+    <p>눈금을 쓰지 않는 이유는 '눈대중'이 아니라 '논리'로 그리기 위해서다. 작도로 그린 도형은 왜 그렇게 되는지 설명할 수 있어야 한다. 가장 기본적인 작도 두 가지를 보자.</p>
+    <p><b>길이가 같은 선분의 작도.</b> \(\overline{AB}\) 와 길이가 같은 선분을 직선 \(l\) 위에 작도하려면, ① 직선 \(l\) 위에 점 P를 잡고 ② 컴퍼스로 \(\overline{AB}\) 의 길이를 잰 다음 ③ 점 P를 중심으로 반지름이 \(\overline{AB}\) 인 원을 그려 \(l\)과 만나는 점을 Q라 한다. 그러면 \(\overline{PQ} = \overline{AB}\) 이다.</p>
+    <p><b>크기가 같은 각의 작도.</b> \(\angle XOY\) 와 크기가 같은 각을 반직선 PQ를 한 변으로 하여 작도해 보자.</p>
+    <figure>
+      <svg id="fig10"></svg>
+      <figcaption><b>그림 6.10</b>① O를 중심으로 원을 그려 두 변과 만나는 점을 A, B라 한다. ② 같은 반지름으로 P를 중심으로 원을 그려 \(\overrightarrow{PQ}\) 와 만나는 점을 C라 한다. ③ \(\overline{AB}\) 의 길이를 재어 C를 중심으로 원을 그려 ②와 만나는 점을 D라 한다. ④ \(\overrightarrow{PD}\) 를 긋는다.</figcaption>
+    </figure>
+    <p>정말 \(\angle DPC = \angle XOY\) 일까? 각도기로 재어 확인하는 것은 작도의 정신이 아니다. 이 절의 끝에서 삼각형의 합동을 이용해 그 이유를 설명한다. 덧붙여, 이 작도를 이용하면 직선 밖의 한 점을 지나는 평행선도 작도할 수 있다. 그 점을 지나는 직선 하나를 긋고 6.3절의 <b>동위각</b>이 같아지도록 각을 옮겨 그리면 된다.</p>
+
+    <h3>삼각형의 작도</h3>
+    <p>세 점 A, B, C를 꼭짓점으로 하는 삼각형을 \(\triangle ABC\) 로 나타낸다. \(\angle A\)와 마주 보는 변 \(\overline{BC}\) 를 \(\angle A\)의 <b>대변</b>, \(\overline{BC}\) 와 마주 보는 \(\angle A\)를 \(\overline{BC}\) 의 <b>대각</b>이라 한다. 흔히 \(\angle A,\ \angle B,\ \angle C\) 의 대변의 길이를 각각 \(a,\ b,\ c\) 로 쓴다.</p>
+    <p>세 변의 길이가 주어지면 삼각형을 작도할 수 있다. 길이가 \(a\)인 \(\overline{BC}\) 를 먼저 긋고, B를 중심으로 반지름 \(c\)인 원, C를 중심으로 반지름 \(b\)인 원을 그려 두 원이 만나는 점을 A로 잡으면 된다. \(a =\) <span class="scrub" data-var="a" data-min="2" data-max="9" data-step="0.5"></span>, \(b =\) <span class="scrub" data-var="b" data-min="1" data-max="6" data-step="0.5"></span>, \(c =\) <span class="scrub" data-var="c" data-min="1" data-max="6" data-step="0.5"></span> 로 바꾸어 가며 언제 삼각형이 생기지 않는지 찾아보라.</p>
+    <figure>
+      <svg id="fig11"></svg>
+      <figcaption><b>그림 6.11</b><span id="cap11"></span></figcaption>
+    </figure>
+    <p>두 원이 만나지 않으면 삼각형은 생기지 않는다. 6.1절에서 두 점을 잇는 선 가운데 가장 짧은 것은 선분이라고 했다. 그러니 B에서 A를 거쳐 C로 가는 길 \(c + b\) 는 곧장 가는 길 \(a\)보다 길어야 하고, 같으면 A가 \(\overline{BC}\) 위에 납작하게 놓여 버린다. 세 변에 대해 모두 그래야 하지만, 실제로는 <b>가장 긴 변</b>만 확인하면 충분하다.</p>
+    <div class="def">
+      <div class="label">삼각형의 세 변의 길이 사이의 관계</div>
+      <p>세 길이로 삼각형을 만들 수 있으려면 (가장 긴 변의 길이) \(&lt;\) (나머지 두 변의 길이의 합) 이어야 한다.</p>
+    </div>
+    <p>예를 들어 3 cm, 4 cm, 6 cm 는 \(6 &lt; 3 + 4\) 이므로 삼각형이 되지만, 3 cm, 4 cm, 7 cm 는 \(7 = 3 + 4\) 이므로 되지 않는다.</p>
+
+    <h3>삼각형이 하나로 정해지는 조건</h3>
+    <p>그림 6.11에서 두 원은 \(\overline{BC}\) 의 위쪽과 아래쪽에서 한 번씩 만난다. 두 교점으로 만든 삼각형은 \(\overline{BC}\) 를 접는 선으로 접으면 꼭 포개어지므로 모양과 크기가 같다. 그러니 세 변의 길이가 정해지면 삼각형의 모양과 크기는 <b>하나로</b> 정해진다. 이런 조건이 세 가지 있다.</p>
+    <figure>
+      <svg id="fig12"></svg>
+      <figcaption><b>그림 6.12</b>삼각형을 하나로 정하는 세 조건. 표시한 변과 각만 주어져도 나머지가 모두 정해진다.</figcaption>
+    </figure>
+    <ul class="plain">
+      <li><b>세 변의 길이</b>가 주어질 때 (가장 긴 변의 길이가 나머지 두 변의 길이의 합보다 작아야 한다).</li>
+      <li><b>두 변의 길이와 그 끼인각의 크기</b>가 주어질 때. 끼인각 \(\angle B\)를 그리고 두 변 위에 길이를 옮기면 A와 C가 정해지고, \(\overline{AC}\) 를 이으면 끝이다.</li>
+      <li><b>한 변의 길이와 그 양 끝 각의 크기</b>가 주어질 때. \(\overline{BC}\) 의 양 끝에서 두 각을 그리면 두 반직선이 만나는 점 A가 하나로 정해진다(두 각의 크기의 합이 \(180^\circ\) 보다 작아야 한다).</li>
+    </ul>
+    <aside class="sn"><b>세 각만 주어지면?</b><br>모양은 정해지지만 크기는 정해지지 않는다. 사진을 확대한 것처럼 같은 모양의 큰 삼각형, 작은 삼각형이 무수히 많다. 이런 관계를 닮음이라 하며 제2권 Ⅶ장 「도형의 닮음」에서 다룬다.</aside>
+    <p>'두 변과 한 각'이라도 그 각이 두 변의 <b>끼인각이 아니면</b> 삼각형이 하나로 정해지지 않을 수 있다. 그림 6.13은 \(\overline{AB} = 5\), \(\overline{AC} = 3.2\), \(\angle B = 35^\circ\) 인 삼각형이 두 개 생기는 예이다. A를 중심으로 반지름 3.2인 원이 \(\angle B\)의 변과 두 번 만나기 때문이다.</p>
+    <figure>
+      <svg id="fig13"></svg>
+      <figcaption><b>그림 6.13</b>\(\triangle ABC_1\) 과 \(\triangle ABC_2\) 는 두 변의 길이와 \(\angle B\)가 같지만 모양이 다르다. \(\angle B\)는 두 변 \(\overline{AB}\), \(\overline{AC}\) 의 끼인각이 아니다.</figcaption>
+    </figure>
+
+    <h3>삼각형의 합동</h3>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>한 도형을 모양과 크기를 바꾸지 않고 옮겨서 다른 도형에 완전히 포갤 수 있을 때, 두 도형은 서로 <b>합동</b>이라 한다. \(\triangle ABC\) 와 \(\triangle DEF\) 가 합동이면 \(\triangle ABC \equiv \triangle DEF\) 로 나타낸다.</p>
+    </div>
+    <aside class="sn"><span class="tag">자주 하는 실수</span>\(\triangle ABC \equiv \triangle DEF\) 는 A와 D, B와 E, C와 F가 포개어진다는 뜻이다. 그러니 꼭짓점을 <b>대응하는 순서대로</b> 써야 한다. 포개어지는 점의 짝이 다른데 \(\triangle ABC \equiv \triangle EDF\) 처럼 쓰면 틀린 문장이 된다.</aside>
+    <p>포개어질 때 겹치는 꼭짓점, 변, 각을 서로 <b>대응한다</b>고 한다. 합동인 두 도형에서 대응변의 길이는 서로 같고, 대응각의 크기도 서로 같다.</p>
+    <p>두 삼각형이 합동인지 확인하려고 여섯 개(세 변, 세 각)를 모두 비교할 필요는 없다. 바로 앞에서 본 '삼각형이 하나로 정해지는 조건'이 같으면, 두 삼각형은 같은 재료로 만든 하나뿐인 삼각형이므로 포개어질 수밖에 없다. 그래서 합동 조건은 결정 조건과 똑같은 세 가지다.</p>
+    <div class="def">
+      <div class="label">삼각형의 합동 조건</div>
+      <p>두 삼각형은 다음 중 하나를 만족하면 합동이다.</p>
+      <ul class="plain">
+        <li>대응하는 세 변의 길이가 각각 같을 때 — <b>SSS 합동</b></li>
+        <li>대응하는 두 변의 길이가 각각 같고, 그 끼인각의 크기가 같을 때 — <b>SAS 합동</b></li>
+        <li>대응하는 한 변의 길이가 같고, 그 양 끝 각의 크기가 각각 같을 때 — <b>ASA 합동</b></li>
+      </ul>
+    </div>
+    <aside class="sn">S는 변(side), A는 각(angle)의 머리글자다. 직각삼각형에만 쓰는 합동 조건 두 가지는 제2권 Ⅵ장 「도형의 성질」에서 배운다.</aside>
+    <p><b>예: 크기가 같은 각의 작도가 옳은 이유.</b> 그림 6.10에서 \(\overline{OA} = \overline{PC}\) 이고 \(\overline{OB} = \overline{PD}\) 이다(②에서 ①과 같은 반지름을 썼다). 또 ③에서 \(\overline{AB}\) 의 길이를 그대로 옮겼으므로 \(\overline{AB} = \overline{CD}\) 이다. 세 쌍의 변이 같으므로</p>
+    \[ \triangle OAB \equiv \triangle PCD \quad (\text{SSS}) \]
+    <p>이고, 대응각 \(\angle AOB\) 와 \(\angle CPD\) 의 크기가 같다. 작도가 왜 맞는지를 각도기 없이 설명한 것이다. 이처럼 합동은 '이 두 각이 같다', '이 두 선분이 같다'를 증명하는 도구로 앞으로 계속 쓰인다.</p>
+
+    <!-- ===================== 정리 ===================== -->
+    <h2 data-sec="정리" id="summary"><span class="no">✦</span>정리</h2>
+    <table class="sum">
+      <thead><tr><th></th><th>핵심</th></tr></thead>
+      <tbody>
+        <tr><td>직선·반직선·선분</td><td>\(\overleftrightarrow{AB} = \overleftrightarrow{BA}\), \(\overline{AB} = \overline{BA}\) 이지만 \(\overrightarrow{AB} \neq \overrightarrow{BA}\). 두 점 사이의 거리는 선분의 길이.</td></tr>
+        <tr><td>각</td><td>예각 (\(0^\circ\)~\(90^\circ\) 사이), 직각 \(90^\circ\), 둔각 (\(90^\circ\)~\(180^\circ\) 사이), 평각 \(180^\circ\)</td></tr>
+        <tr><td>맞꼭지각</td><td>크기가 같다. 같은 각을 평각에서 뺀 나머지이기 때문이다.</td></tr>
+        <tr><td>수선</td><td>점 P와 직선 \(l\) 사이의 거리 = P에서 \(l\)에 내린 수선의 발 H까지의 거리 \(\overline{PH}\)</td></tr>
+        <tr><td>두 직선의 위치</td><td>한 평면 위: 한 점에서 만난다 · 평행 · 일치. 공간에서는 여기에 <b>꼬인 위치</b>가 더해진다.</td></tr>
+        <tr><td>평행선</td><td>\(l \parallel m\) \(\iff\) 동위각의 크기가 같다 \(\iff\) 엇각의 크기가 같다</td></tr>
+        <tr><td>작도</td><td>눈금 없는 자와 컴퍼스만 쓴다. 길이가 같은 선분, 크기가 같은 각, 삼각형을 작도할 수 있다.</td></tr>
+        <tr><td>삼각형</td><td>(가장 긴 변) \(&lt;\) (나머지 두 변의 합). 하나로 정해지는 조건 = 합동 조건: <b>SSS, SAS, ASA</b></td></tr>
+      </tbody>
+    </table>
+
+    <!-- ===================== 확인 ===================== -->
+    <h2 data-sec="확인" id="check"><span class="no">✎</span>스스로 확인</h2>
+    <details class="ex">
+      <summary><span class="k">1.</span><span>한 직선 위에 있지 않은 세 점 A, B, C 가운데 두 점을 골라 그을 수 있는 서로 다른 직선, 반직선, 선분의 개수를 각각 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">직선은 \(\overleftrightarrow{AB},\ \overleftrightarrow{BC},\ \overleftrightarrow{CA}\) 의 3개, 선분도 3개이다. 반직선은 시작점과 방향이 중요하므로 \(\overrightarrow{AB},\ \overrightarrow{BA},\ \overrightarrow{BC},\ \overrightarrow{CB},\ \overrightarrow{CA},\ \overrightarrow{AC}\) 의 6개이다.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">2.</span><span>시계가 3시 30분을 가리킬 때, 시침과 분침이 이루는 각 가운데 작은 쪽의 크기를 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">분침은 60분에 \(360^\circ\) 를 돌므로 1분에 \(6^\circ\), 시침은 12시간에 \(360^\circ\) 를 돌므로 1시간에 \(30^\circ\), 1분에 \(0.5^\circ\) 를 돈다. 12를 기준으로 분침은 \(30 \times 6^\circ = 180^\circ\), 시침은 \(3 \times 30^\circ + 30 \times 0.5^\circ = 105^\circ\) 의 위치에 있다. 따라서 두 바늘이 이루는 각은 \(180^\circ - 105^\circ = 75^\circ\) 이다. (시침도 30분 동안 \(15^\circ\) 움직였다는 점을 놓치기 쉽다.)</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">3.</span><span>두 직선이 한 점에서 만나서 생긴 맞꼭지각의 크기가 각각 \((3x + 10)^\circ\), \((x + 50)^\circ\) 이다. \(x\)의 값과 네 교각의 크기를 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">맞꼭지각의 크기는 같으므로 \(3x + 10 = x + 50\), \(2x = 40\), \(x = 20\). 이 두 각은 \(70^\circ\) 이고, 나머지 두 각은 이웃한 교각이므로 \(180^\circ - 70^\circ = 110^\circ\) 이다. 네 교각은 \(70^\circ,\ 110^\circ,\ 70^\circ,\ 110^\circ\).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">4.</span><span>그림 6.4의 직육면체에서 (1) 모서리 CG와 꼬인 위치에 있는 모서리, (2) 면 ABCD와 평행한 모서리, (3) 면 ABCD와 수직인 모서리를 모두 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">(1) CG와 만나는 모서리는 \(\overline{BC},\ \overline{CD},\ \overline{FG},\ \overline{GH}\), 평행한 모서리는 \(\overline{AE},\ \overline{BF},\ \overline{DH}\) 이다. 나머지 \(\overline{AB},\ \overline{AD},\ \overline{EF},\ \overline{EH}\) 가 꼬인 위치에 있다. (그림 6.4에서 11번 모서리를 골라 확인할 수 있다.)<br>(2) 밑면의 네 모서리 \(\overline{EF},\ \overline{FG},\ \overline{GH},\ \overline{HE}\).<br>(3) 옆 모서리 \(\overline{AE},\ \overline{BF},\ \overline{CG},\ \overline{DH}\).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">5.</span><span>두 직선 \(l\), \(m\)이 직선 \(t\)와 만나서 생긴 한 쌍의 동위각의 크기가 \((2x + 15)^\circ\), \((3x - 20)^\circ\) 이다. \(l \parallel m\) 일 때 \(x\)의 값과 이 동위각의 크기를 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">평행선에서 동위각의 크기는 같으므로 \(2x + 15 = 3x - 20\), \(x = 35\). 동위각의 크기는 \(2 \times 35 + 15 = 85^\circ\) (검산: \(3 \times 35 - 20 = 85\)).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">6.</span><span>다음 가운데 \(\triangle ABC\) 가 하나로 정해지는 것을 모두 고르시오.<br>① \(a = 3,\ b = 4,\ c = 8\)<br>② \(\overline{AB} = 5,\ \overline{BC} = 7,\ \angle B = 40^\circ\)<br>③ \(\overline{AB} = 7,\ \overline{BC} = 5,\ \angle A = 40^\circ\)<br>④ \(\angle A = 50^\circ,\ \angle B = 60^\circ,\ \angle C = 70^\circ\)<br>⑤ \(\overline{BC} = 6,\ \angle B = 30^\circ,\ \angle C = 100^\circ\)</span><span class="open">답 보기</span></summary>
+      <div class="ans">②, ⑤.<br>① 가장 긴 변 8이 \(3 + 4 = 7\) 보다 크므로 삼각형이 생기지 않는다.<br>② 두 변과 그 끼인각 \(\angle B\) — 하나로 정해진다.<br>③ \(\angle A\)는 두 변 \(\overline{AB}\), \(\overline{BC}\) 의 끼인각이 아니다. 실제로 이 조건을 만족하는 삼각형은 두 개 있다(그림 6.13과 같은 상황).<br>④ 세 각만으로는 크기가 정해지지 않는다.<br>⑤ 한 변과 양 끝 각이고 \(30^\circ + 100^\circ &lt; 180^\circ\) 이므로 하나로 정해진다.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">7.</span><span>두 선분 AB와 CD가 서로의 중점 M에서 만난다. \(\triangle AMC \equiv \triangle BMD\) 임을 보이고, 이를 이용해 \(\overleftrightarrow{AC} \parallel \overleftrightarrow{BD}\) 임을 설명하시오. <span class="lv">심화</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">M이 두 선분의 중점이므로 \(\overline{AM} = \overline{BM}\), \(\overline{CM} = \overline{DM}\) 이다. 또 \(\angle AMC\) 와 \(\angle BMD\) 는 맞꼭지각이므로 크기가 같다. 두 변과 그 끼인각이 같으므로 \(\triangle AMC \equiv \triangle BMD\) (SAS 합동).<br>따라서 대응각 \(\angle CAM = \angle DBM\) 이다. 직선 AB를 두 직선 AC, BD와 만나는 직선으로 보면, C와 D는 직선 AB의 서로 반대쪽에 있으므로 이 두 각은 엇각이다. 엇각의 크기가 같으므로 \(\overleftrightarrow{AC} \parallel \overleftrightarrow{BD}\) 이다.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">8.</span><span>\(\angle XOY\) 에서 O를 중심으로 원을 그려 두 변과 만나는 점을 P, Q라 하고, P와 Q를 중심으로 반지름이 같은 원을 각각 그려 각의 안쪽에서 만나는 점을 R이라 하자. 반직선 OR이 \(\angle XOY\) 를 이등분함을 설명하시오. <span class="lv">활용</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">\(\triangle POR\) 과 \(\triangle QOR\) 에서 \(\overline{OP} = \overline{OQ}\) (O를 중심으로 한 같은 원의 반지름), \(\overline{PR} = \overline{QR}\) (같은 반지름으로 그린 원), \(\overline{OR}\) 은 공통이다. 따라서 \(\triangle POR \equiv \triangle QOR\) (SSS 합동)이고, 대응각 \(\angle POR = \angle QOR\) 이다. 곧 \(\overrightarrow{OR}\) 은 \(\angle XOY\) 의 이등분선이다. 이것이 '각의 이등분선의 작도'이다.</div>
+    </details>
+  </article>
+</div>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/curriculum.js"></script>
+<script src="../assets/book.js"></script>
+<script>
+/* ============ 이 장의 그림 ============ */
+const B = Book;
+const M = s => katex.renderToString(s, { throwOnError: false });   // 문장 속 수식
+const $ = id => document.getElementById(id);
+const S = { ang: 60, q: 3, e: 1, th: 60, tw: 0, phi: 60, a: 7, b: 5, c: 4 };
+
+/* ---- 도형 그리기 도우미 (각은 도, 시계 반대 방향이 +) ---- */
+const R = Math.PI / 180;
+const f2 = v => v.toFixed(2);
+// 점 (x, y) 에서 deg 방향으로 r 픽셀 떨어진 픽셀 좌표
+const px = (F, x, y, deg, r) => [F.X(x) + r * Math.cos(deg * R), F.Y(y) - r * Math.sin(deg * R)];
+// 각 표시 호: 반지름 r 픽셀, a1 → a2
+function arc(C, F, x, y, r, a1, a2, cls = 'c-thin') {
+  const [x1, y1] = px(F, x, y, a1, r), [x2, y2] = px(F, x, y, a2, r);
+  C.raw(`<path class="${cls}" d="M${f2(x1)} ${f2(y1)} A${r} ${r} 0 ${a2 - a1 > 180 ? 1 : 0} 0 ${f2(x2)} ${f2(y2)}"/>`);
+}
+// 칠한 부채꼴
+function wedge(C, F, x, y, r, a1, a2) {
+  const [x1, y1] = px(F, x, y, a1, r), [x2, y2] = px(F, x, y, a2, r);
+  C.raw(`<path class="sq" style="stroke:none" d="M${f2(F.X(x))} ${f2(F.Y(y))}L${f2(x1)} ${f2(y1)}A${r} ${r} 0 ${a2 - a1 > 180 ? 1 : 0} 0 ${f2(x2)} ${f2(y2)}Z"/>`);
+}
+// 직각 표시: deg 방향과 deg+90 방향 사이
+function rightMark(C, F, x, y, deg, s = 11) {
+  const [x1, y1] = px(F, x, y, deg, s), [x3, y3] = px(F, x, y, deg + 90, s);
+  C.raw(`<path class="c-thin" d="M${f2(x1)} ${f2(y1)}L${f2(x1 + x3 - F.X(x))} ${f2(y1 + y3 - F.Y(y))}L${f2(x3)} ${f2(y3)}"/>`);
+}
+// 꼭짓점 (x, y) 에서 deg 방향으로 r 픽셀 떨어진 곳에 글자 (가운데 맞춤)
+function angLabel(F, x, y, deg, r, s, cls = '') {
+  F.text(x, y, s, { dx: r * Math.cos(deg * R), dy: -r * Math.sin(deg * R) + 5, anchor: 'middle', cls });
+}
+// 다각형
+function poly(C, F, pts, cls = 'shape') {
+  C.raw(`<path class="${cls}" d="${pts.map((p, i) => (i ? 'L' : 'M') + f2(F.X(p[0])) + ' ' + f2(F.Y(p[1]))).join('')}Z"/>`);
+}
+// 같은 길이 표시 (선분 가운데에 짧은 빗금 n개)
+function ticks(C, F, p, q, n) {
+  const x1 = F.X(p[0]), y1 = F.Y(p[1]), x2 = F.X(q[0]), y2 = F.Y(q[1]);
+  const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const o = (i - (n - 1) / 2) * 5, cx = (x1 + x2) / 2 + ux * o, cy = (y1 + y2) / 2 + uy * o;
+    d += `M${f2(cx - uy * 7)} ${f2(cy + ux * 7)}L${f2(cx + uy * 7)} ${f2(cy - ux * 7)}`;
+  }
+  C.raw(`<path class="c-ink" style="stroke-width:1.5" d="${d}"/>`);
+}
+// (x, y) 를 지나고 기울어진 각이 deg 인 직선을 그림 상자 끝에서 끝까지. 반환: 앞쪽 끝, 뒤쪽 끝
+function fullLine(F, x, y, deg, cls) {
+  const dx = Math.cos(deg * R), dy = Math.sin(deg * R);
+  let t0 = -1e9, t1 = 1e9;
+  [[dx, x, F.xmin, F.xmax], [dy, y, F.ymin, F.ymax]].forEach(([d, p, lo, hi]) => {
+    if (Math.abs(d) < 1e-9) return;
+    let u = (lo - p) / d, v = (hi - p) / d;
+    if (u > v) [u, v] = [v, u];
+    t0 = Math.max(t0, u); t1 = Math.min(t1, v);
+  });
+  F.line(x + t0 * dx, y + t0 * dy, x + t1 * dx, y + t1 * dy, cls);
+  return [[x + t1 * dx, y + t1 * dy], [x + t0 * dx, y + t0 * dy]];
+}
+// 꼭짓점에서 deg 방향으로 r 픽셀 떨어진 곳에서 바깥쪽으로 쓰는 글자
+function angText(F, x, y, deg, r, s, cls = '') {
+  const c = Math.cos(deg * R), sn = Math.sin(deg * R);
+  F.text(x, y, s, { dx: r * c, dy: -r * sn + (sn < -0.35 ? 13 : sn > 0.35 ? 0 : 5), anchor: c > 0.35 ? 'start' : c < -0.35 ? 'end' : 'middle', cls });
+}
+const clampR = (half, lo, hi, gap = 13) => Math.min(hi, Math.max(lo, gap / Math.sin(half * R)));
+
+/* 그림 6.1  직선 · 반직선 · 선분 */
+function fig1() {
+  const C = B.fig('fig1', { w: 640, h: 210 });
+  const F = C.panel({ x: [0, 16], y: [0, 5.25] });
+  [[4.3, '직선 AB', '양쪽으로 끝없이', 'line'], [2.65, '반직선 AB', 'A에서 B 쪽으로 끝없이', 'ray'], [1, '선분 AB', 'A에서 B까지', 'seg']].forEach(([y, name, note, k]) => {
+    F.text(0.3, y, name, { dy: 0, cls: 't-lg' });
+    F.text(0.3, y, note, { dy: 20, cls: 't-mut' });
+    if (k === 'line') F.line(5.2, y, 6.2, y, 'c-ref');
+    if (k !== 'seg') F.line(14.6, y, 15.7, y, 'c-ref');
+    F.line(k === 'line' ? 6.2 : 7.5, y, k === 'seg' ? 12 : 14.6, y, 'c-ink');
+    F.point(7.5, y, 'p-ink', 4); F.point(12, y, 'p-ink', 4);
+    F.text(7.5, y, 'A', { anchor: 'middle', dy: -12, cls: 't-lg' });
+    F.text(12, y, 'B', { anchor: 'middle', dy: -12, cls: 't-lg' });
+  });
+  C.done();
+}
+
+/* 그림 6.2  맞꼭지각 */
+function fig2() {
+  const a = S.ang, b = 180 - a;
+  const C = B.fig('fig2', { w: 640, h: 340 });
+  const F = C.panel({ x: [-8, 8], y: [-4.25, 4.25] });
+  wedge(C, F, 0, 0, 36, 0, a); wedge(C, F, 0, 0, 36, 180, 180 + a);
+  fullLine(F, 0, 0, 0, 'c-ink'); fullLine(F, 0, 0, a, 'c-ink');
+  if (a === 90) [0, 90, 180, 270].forEach(d => rightMark(C, F, 0, 0, d, 13));
+  else {
+    arc(C, F, 0, 0, 36, 0, a, 'arrow'); arc(C, F, 0, 0, 36, 180, 180 + a, 'arrow');
+    arc(C, F, 0, 0, 27, a, 180); arc(C, F, 0, 0, 27, 180 + a, 360);
+  }
+  const ra = clampR(a / 2, 58, 118), rb = clampR(b / 2, 52, 118);
+  angLabel(F, 0, 0, a / 2, ra, `${a}°`, 't-lg t-acc');
+  angLabel(F, 0, 0, 180 + a / 2, ra, `${a}°`, 't-lg t-acc');
+  angLabel(F, 0, 0, a + b / 2, rb, `${b}°`, 't-lg');
+  angLabel(F, 0, 0, 180 + a + b / 2, rb, `${b}°`, 't-lg');
+  F.point(0, 0, 'p-ink', 3.5);
+  const od = a > 90 ? 180 + a / 2 : 180 + a + b / 2, orr = a === 90 ? 24 : 16;   // 아래쪽의 큰 각 안, 호보다 안쪽에
+  F.text(0, 0, 'O', { dx: orr * Math.cos(od * R), dy: -orr * Math.sin(od * R) + 6, anchor: 'middle', cls: 't-lg' });
+  const P = [[6.6, 0, 'A', 0], [-6.6, 0, 'B', 180], [3.9 * Math.cos(a * R), 3.9 * Math.sin(a * R), 'C', a], [-3.9 * Math.cos(a * R), -3.9 * Math.sin(a * R), 'D', a + 180]];
+  P.forEach(([x, y, n, d], i) => {
+    F.point(x, y, 'p-ink', 3.5);
+    const off = i < 2 ? [0, 22] : [16 * Math.cos((d - 90) * R), -16 * Math.sin((d - 90) * R) + 5];
+    F.text(x, y, n, { dx: off[0], dy: off[1], anchor: 'middle', cls: 't-lg' });
+  });
+  C.done();
+  $('cap2').innerHTML = a === 90
+    ? `네 각이 모두 ${M('90^\\circ')} — 두 직선은 서로 수직이다 (${M('\\overleftrightarrow{AB} \\perp \\overleftrightarrow{CD}')}).`
+    : `${M(`\\angle AOC = \\angle BOD = ${a}^\\circ`)}, ${M(`\\angle COB = \\angle DOA = ${b}^\\circ`)}. 칠한 두 각이 맞꼭지각이고, 이웃한 두 각의 합은 언제나 ${M('180^\\circ')} 이다.`;
+}
+
+/* 그림 6.3  점과 직선 사이의 거리 */
+function fig3() {
+  const q = S.q, d = Math.hypot(3, q);
+  $('pq3').textContent = B.num(d);
+  const C = B.fig('fig3', { w: 640, h: 280 });
+  const F = C.panel({ x: [-8, 8], y: [-1.5, 5.5] });
+  F.line(-8, 0, 8, 0, 'c-ink');
+  F.text(7.8, 0, 'l', { anchor: 'end', dy: -10, cls: 't-lg' });
+  for (let k = -7; k <= 7; k++) if (k !== 0 && k !== q) F.line(0, 3, k, 0, 'c-ref');
+  F.line(0, 3, 0, 0, q === 0 ? 'c-main' : 'c-ink');
+  rightMark(C, F, 0, 0, q > 0 ? 90 : 0, 12);
+  if (q !== 0) F.line(0, 3, q, 0, 'c-main');
+  F.point(0, 3, 'p-ink', 4.5);
+  F.text(0, 3, 'P', { anchor: 'middle', dy: -12, cls: 't-lg' });
+  F.point(0, 0, 'p-ink', 4);
+  F.point(q, 0, 'p-acc', 5.5);
+  const side = q > 0 ? -1 : 1;     // PH 의 글자는 PQ 의 반대쪽
+  F.text(0, 1.5, q === 0 ? 'PQ = PH = 3' : 'PH = 3', { anchor: side < 0 ? 'end' : 'start', dx: side * 10, dy: 5 });
+  if (q === 0) F.text(0, 0, 'Q = H', { anchor: 'middle', dy: 24, cls: 't-acc' });
+  else {
+    F.text(0, 0, 'H', { anchor: 'middle', dy: 24, cls: 't-lg' });
+    F.text(q, 0, 'Q', { anchor: 'middle', dy: 24, cls: 't-lg t-acc' });
+    F.text(q / 2, 1.5, `PQ ≈ ${B.num(d)}`, { anchor: q > 0 ? 'start' : 'end', dx: q > 0 ? 12 : -12, dy: -4, cls: 't-acc' });
+  }
+  C.done();
+  $('cap3').innerHTML = q === 0
+    ? `Q가 수선의 발 H와 겹쳤다. 이때 ${M('\\overline{PQ}')} 가 가장 짧고, 그 길이 3이 점 P와 직선 ${M('l')} 사이의 거리다.`
+    : `${M('\\overline{HQ} = ' + B.texNum(Math.abs(q)))}, ${M('\\overline{PQ} \\approx ' + B.texNum(d))}. 회색 점선은 다른 위치의 Q로 그은 선분들이다. 어느 것도 ${M('\\overline{PH} = 3')} 보다 짧지 않다.`;
+}
+
+/* 그림 6.4  직육면체의 모서리 */
+const V3 = { A: [0, 3, 3], B: [0, 0, 3], C: [5, 0, 3], D: [5, 3, 3], E: [0, 3, 0], F: [0, 0, 0], G: [5, 0, 0], H: [5, 3, 0] };
+const EDGES = ['AB', 'BC', 'CD', 'DA', 'EF', 'FG', 'GH', 'HE', 'AE', 'BF', 'CG', 'DH'];
+const P2 = ([x, y, z]) => [x + 0.55 * y, z + 0.4 * y];   // 비스듬히 본 그림
+function edgeRel(e1, e2) {
+  if ([...e1].some(ch => e2.includes(ch))) return 'meet';
+  const v = e => V3[e[1]].map((t, i) => t - V3[e[0]][i]);
+  const [p, q] = [v(e1), v(e2)];
+  const cr = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+  return cr.every(t => Math.abs(t) < 1e-9) ? 'par' : 'skew';
+}
+function fig4() {
+  const sel = EDGES[S.e - 1];
+  const C = B.fig('fig4', { w: 640, h: 300 });
+  const F = C.panel({ x: [-0.95, 7.36], y: [-0.6, 4.8], box: [20, 20, 400, 260] });
+  const seg = (e, cls) => {
+    const [a, b] = [P2(V3[e[0]]), P2(V3[e[1]])];
+    const dash = e.includes('E') ? ' stroke-dasharray="6 5"' : '';
+    C.raw(`<line class="${cls}" x1="${f2(F.X(a[0]))}" y1="${f2(F.Y(a[1]))}" x2="${f2(F.X(b[0]))}" y2="${f2(F.Y(b[1]))}"${dash}/>`);
+  };
+  const groups = { meet: [], par: [], skew: [] };
+  EDGES.forEach(e => { if (e !== sel) groups[edgeRel(sel, e)].push(e); });
+  EDGES.forEach(e => seg(e, 'c-thin'));
+  groups.par.forEach(e => seg(e, 'arrow'));
+  groups.skew.forEach(e => seg(e, 'c-ink'));
+  seg(sel, 'c-main');
+  [sel[0], sel[1]].forEach(v => { const p = P2(V3[v]); F.point(p[0], p[1], 'p-acc', 5); });
+  const off = { A: [-8, -9, 'end'], B: [-10, 4, 'end'], C: [-8, 18, 'end'], D: [8, -8, 'start'], E: [9, -7, 'start'], F: [-10, 14, 'end'], G: [8, 16, 'start'], H: [10, 8, 'start'] };
+  Object.keys(V3).forEach(v => { const p = P2(V3[v]); F.text(p[0], p[1], v, { dx: off[v][0], dy: off[v][1], anchor: off[v][2], cls: 't-lg' }); });
+  // 범례
+  const lg = [['c-main', '고른 모서리'], ['arrow', '평행한 모서리'], ['c-ink', '꼬인 위치의 모서리'], ['c-thin', '만나는 모서리 (붉은 점에서)']];
+  lg.forEach(([cls, t], i) => {
+    const y = 70 + i * 40;
+    C.raw(`<line class="${cls}" x1="446" y1="${y}" x2="480" y2="${y}"/><text x="490" y="${y + 5}">${B.svgMath(t)}</text>`);
+  });
+  C.raw(`<text x="446" y="${70 + 4 * 40}" class="t-mut">${B.svgMath('점선은 보이지 않는 모서리')}</text>`);
+  C.done();
+  const L = arr => arr.map(e => M(`\\overline{${e}}`)).join(', ');
+  $('edge4').innerHTML = M(`\\overline{${sel}}`);
+  $('cap4').innerHTML = `${M(`\\overline{${sel}}`)} 와 만나는 모서리: ${L(groups.meet)}. 평행한 모서리: ${L(groups.par)}. 꼬인 위치의 모서리: ${L(groups.skew)}.`;
+}
+
+/* 그림 6.5, 6.6 의 공통 틀: l 은 y = 1.5, t 는 P 에서 기울기 th, m 은 Q 에서 tw 만큼 돌아감 */
+function transversal(th) {
+  const k = 1.5 * Math.cos(th * R) / Math.sin(th * R);
+  return { P: [k, 1.5], Q: [-k, -1.5] };
+}
+
+/* 그림 6.5  여덟 개의 각 (고정) */
+function fig5() {
+  const th = 62, { P, Q } = transversal(th);
+  const C = B.fig('fig5', { w: 640, h: 300 });
+  const F = C.panel({ x: [-8, 8], y: [-3.75, 3.75] });
+  F.line(-8, 1.5, 8, 1.5, 'c-ink'); F.line(-8, -1.5, 8, -1.5, 'c-ink');
+  fullLine(F, P[0], P[1], th, 'c-ink');
+  F.text(7.8, 1.5, 'l', { anchor: 'end', dy: -10, cls: 't-lg' });
+  F.text(7.8, -1.5, 'm', { anchor: 'end', dy: -10, cls: 't-lg' });
+  F.text(P[0] + 2.25 / Math.tan(th * R), 3.75, 't', { dx: 12, dy: 18, cls: 't-lg' });
+  const mids = [th / 2, (th + 180) / 2, 180 + th / 2, (180 + th + 360) / 2];
+  [[P, 'abcd'], [Q, 'efgh']].forEach(([O, names]) => {
+    F.point(O[0], O[1], 'p-ink', 3);
+    mids.forEach((m, i) => {
+      const inner = (O === P && i >= 2) || (O === Q && i < 2);
+      angLabel(F, O[0], O[1], m, 30, names[i], 't-lg' + (inner ? ' t-acc' : ''));
+    });
+  });
+  F.text(-7.8, 0, '두 직선 사이(안쪽)의 각은 붉은 글자', { dy: 5, cls: 't-mut' });
+  C.done();
+}
+
+/* 그림 6.6  평행선과 동위각 · 엇각 */
+function fig6() {
+  const { th, tw } = S, { P, Q } = transversal(th);
+  const aa = th, ee = th - tw;
+  $('a6').textContent = B.num(aa); $('c6').textContent = B.num(aa); $('e6').textContent = B.num(ee);
+  const C = B.fig('fig6', { w: 640, h: 360 });
+  const F = C.panel({ x: [-8, 8], y: [-4.5, 4.5] });
+  wedge(C, F, P[0], P[1], 34, 0, th);
+  wedge(C, F, P[0], P[1], 34, 180, 180 + th);
+  wedge(C, F, Q[0], Q[1], 34, tw, th);
+  F.line(-8, 1.5, 8, 1.5, 'c-ink');
+  const [mEnd] = fullLine(F, Q[0], Q[1], tw, tw === 0 ? 'c-ink' : 'c-main');
+  fullLine(F, P[0], P[1], th, 'c-thin');
+  arc(C, F, P[0], P[1], 34, 0, th, 'arrow');
+  arc(C, F, P[0], P[1], 34, 180, 180 + th, 'c-ink');
+  arc(C, F, Q[0], Q[1], 34, tw, th, 'arrow');
+  arc(C, F, Q[0], Q[1], 29, tw, th, 'c-ink');
+  angLabel(F, P[0], P[1], th / 2, clampR(th / 2, 48, 120, 9), 'a', 't-lg t-acc');
+  angLabel(F, P[0], P[1], 180 + th / 2, clampR(th / 2, 48, 120, 9), 'c', 't-lg');
+  angLabel(F, Q[0], Q[1], (tw + th) / 2, clampR((th - tw) / 2, 48, 120, 9), 'e', 't-lg t-acc');
+  F.point(P[0], P[1], 'p-ink', 3.5); F.point(Q[0], Q[1], 'p-ink', 3.5);
+  const pm = (180 + th + 360) / 2;                                   // P: 오른쪽 아래 각의 안
+  angLabel(F, P[0], P[1], pm, clampR((180 - th) / 2, 18, 44, 10), 'P', 't-lg');
+  const [g1, g2] = th - tw > 180 - th + tw ? [180 + tw, 180 + th] : [180 + th, 360 + tw];   // Q: 아래쪽 두 각 중 넓은 쪽
+  angLabel(F, Q[0], Q[1], (g1 + g2) / 2, clampR((g2 - g1) / 2, 18, 44, 10), 'Q', 't-lg');
+  F.text(tw >= 0 ? -7.8 : 7.8, 1.5, 'l', { anchor: tw >= 0 ? 'start' : 'end', dy: -10, cls: 't-lg' });
+  F.text(mEnd[0], mEnd[1], 'm', { anchor: 'end', dx: -6, dy: tw > 0 ? 18 : -10, cls: 't-lg' + (tw === 0 ? '' : ' t-acc') });
+  if (tw !== 0) {
+    F.line(-8, -1.5, 8, -1.5, 'c-ref');
+    const xr = Q[0] + 3 / Math.tan(tw * R);
+    if (Math.abs(xr) < 7.6) {
+      F.point(xr, 1.5, 'p-ring', 5.5);
+      F.text(xr, 1.5, `${Math.abs(tw)}°`, { anchor: 'middle', dy: -12, cls: 't-acc' });
+    }
+  }
+  C.done();
+  let cap;
+  const vals = `${M(`\\angle a = ${aa}^\\circ,\\ \\angle c = ${aa}^\\circ,\\ \\angle e = ${ee}^\\circ`)}. `;
+  if (tw === 0) cap = `${M('l \\parallel m')} — 동위각 ${M('\\angle a')}와 ${M('\\angle e')}, 엇각 ${M('\\angle c')}와 ${M('\\angle e')}가 모두 ${M(th + '^\\circ')}로 같다.`;
+  else {
+    const xr = Q[0] + 3 / Math.tan(tw * R), seen = Math.abs(xr) < 7.6;
+    const big = tw > 0 ? `${M('\\angle a - \\angle e')}` : `${M('\\angle e - \\angle a')}`;
+    cap = `${M('l')}과 ${M('m')}이 평행하지 않다 (회색 점선이 평행한 위치). 동위각이 같지 않고 ${big} ${M('= ' + Math.abs(tw) + '^\\circ')} 이다. 두 직선은 ${tw > 0 ? '오른쪽' : '왼쪽'}${seen ? '의 붉은 고리' : ' 그림 밖'}에서 만나며, 거기서 이루는 각이 바로 ${M(Math.abs(tw) + '^\\circ')} 이다.`;
+  }
+  $('cap6').innerHTML = vals + cap;
+}
+
+/* 그림 6.7  꺾인 선과 보조선 (고정) */
+function fig7() {
+  const A = [-3, 2], Pp = [-3 + 2 / Math.tan(40 * R), 0], Bp = [Pp[0] - 2 / Math.tan(35 * R), -2];
+  const C = B.fig('fig7', { w: 640, h: 260 });
+  const F = C.panel({ x: [-6, 6], y: [-2.4375, 2.4375] });
+  F.line(-6, 2, 6, 2, 'c-ink'); F.line(-6, -2, 6, -2, 'c-ink');
+  F.line(-6, 0, 6, 0, 'guide');
+  F.line(A[0], A[1], Pp[0], Pp[1], 'c-main'); F.line(Pp[0], Pp[1], Bp[0], Bp[1], 'c-main');
+  arc(C, F, A[0], A[1], 34, -40, 0, 'c-ink');
+  angLabel(F, A[0], A[1], -20, 56, '40°', 't-lg');
+  arc(C, F, Bp[0], Bp[1], 34, 0, 35, 'c-ink'); arc(C, F, Bp[0], Bp[1], 29, 0, 35, 'c-ink');
+  angLabel(F, Bp[0], Bp[1], 17.5, 58, '35°', 't-lg');
+  arc(C, F, Pp[0], Pp[1], 34, 140, 180, 'c-ink');
+  angLabel(F, Pp[0], Pp[1], 160, 58, '40°', 't-acc');
+  arc(C, F, Pp[0], Pp[1], 34, 180, 215, 'c-ink'); arc(C, F, Pp[0], Pp[1], 29, 180, 215, 'c-ink');
+  angLabel(F, Pp[0], Pp[1], 197.5, 58, '35°', 't-acc');
+  arc(C, F, Pp[0], Pp[1], 15, 140, 215, 'arrow');
+  F.text(Pp[0], Pp[1], 'x', { dx: 10, dy: 5, cls: 't-lg t-acc' });
+  [[A, 'A', -10, -8], [Pp, 'P', 0, 0], [Bp, 'B', -10, 18]].forEach(([p, n, dx, dy]) => {
+    F.point(p[0], p[1], 'p-ink', 3.5);
+    if (n !== 'P') F.text(p[0], p[1], n, { dx, dy, anchor: 'end', cls: 't-lg' });
+  });
+  F.text(Pp[0], Pp[1], 'P', { dx: 26, dy: -6, cls: 't-lg' });
+  F.text(5.8, 2, 'l', { anchor: 'end', dy: -10, cls: 't-lg' });
+  F.text(5.8, -2, 'm', { anchor: 'end', dy: -10, cls: 't-lg' });
+  F.text(5.8, 0, 'n', { anchor: 'end', dy: -10, cls: 't-lg t-acc' });
+  C.done();
+}
+
+/* 그림 6.8  삼각형의 세 각의 합 (고정) */
+function fig8() {
+  const Bv = [-4, -1.5], Cv = [3.5, -1.5], Av = [-0.8, 1.8];
+  const ang = (p, q) => Math.atan2(q[1] - p[1], q[0] - p[0]) / R;
+  const C = B.fig('fig8', { w: 584, h: 250 });
+  const F = C.panel({ x: [-6, 6], y: [-2.4, 2.7366] });
+  poly(C, F, [Av, Bv, Cv]);
+  F.line(-5.6, Av[1], 5.6, Av[1], 'c-main');
+  const aB = ang(Bv, Av), aC = ang(Cv, Av);           // B 에서 A 쪽, C 에서 A 쪽 방향
+  arc(C, F, Bv[0], Bv[1], 38, 0, aB, 'c-ink');
+  arc(C, F, Cv[0], Cv[1], 38, aC, 180, 'c-ink'); arc(C, F, Cv[0], Cv[1], 33, aC, 180, 'c-ink');
+  arc(C, F, Av[0], Av[1], 38, 180, aB + 180, 'c-ink');                       // ∠DAB
+  arc(C, F, Av[0], Av[1], 38, aC + 180, 360, 'c-ink'); arc(C, F, Av[0], Av[1], 33, aC + 180, 360, 'c-ink');   // ∠EAC
+  arc(C, F, Av[0], Av[1], 22, aB + 180, aC + 180, 'arrow');                 // ∠BAC
+  [[Av, 'A', 0, -12, 'middle'], [Bv, 'B', -8, 16, 'end'], [Cv, 'C', 8, 16, 'start']].forEach(([p, n, dx, dy, an]) => {
+    F.point(p[0], p[1], 'p-ink', 3.5); F.text(p[0], p[1], n, { dx, dy, anchor: an, cls: 't-lg' });
+  });
+  F.text(-5.6, Av[1], 'D', { dy: -10, cls: 't-lg' });
+  F.text(5.6, Av[1], 'E', { anchor: 'end', dy: -10, cls: 't-lg' });
+  C.done();
+}
+
+/* 그림 6.9  평행사변형 링크 */
+function fig9() {
+  const f = S.phi, L = 3, g = 2.4, cx = L * Math.cos(f * R), cy = L * Math.sin(f * R);
+  const A = [0, 0], Bp = [g, 0], D = [cx, cy], Cc = [g + cx, cy], T = [g + cx + 1.3, cy];
+  const C = B.fig('fig9', { w: 584, h: 300 });
+  const F = C.panel({ x: [-3.6, 8.08], y: [-1.1, 4.9] });
+  // 바닥
+  F.line(-1, -0.25, g + 1, -0.25, 'c-ink');
+  let h = '';
+  for (let x = -0.9; x < g + 1; x += 0.35) h += `M${f2(F.X(x))} ${f2(F.Y(-0.25))}l-8 10`;
+  C.raw(`<path class="c-thin" d="${h}"/>`);
+  [A, Bp].forEach(p => C.raw(`<path class="c-thin" d="M${f2(F.X(p[0]))} ${f2(F.Y(p[1]))}L${f2(F.X(p[0] - 0.22))} ${f2(F.Y(-0.25))}L${f2(F.X(p[0] + 0.22))} ${f2(F.Y(-0.25))}Z"/>`));
+  F.line(A[0], A[1], Bp[0], Bp[1], 'c-ref');
+  F.line(0, 0, 1.2, 0, 'guide'); F.line(g, 0, g + 1.2, 0, 'guide');
+  wedge(C, F, A[0], A[1], 30, 0, f); wedge(C, F, Bp[0], Bp[1], 30, 0, f);
+  arc(C, F, A[0], A[1], 30, 0, f, 'arrow'); arc(C, F, Bp[0], Bp[1], 30, 0, f, 'arrow');
+  F.line(A[0], A[1], D[0], D[1], 'c-ink'); F.line(Bp[0], Bp[1], Cc[0], Cc[1], 'c-ink');
+  F.line(D[0], D[1], T[0], T[1], 'c-main');
+  // 받침과 그 위에 올린 컵
+  F.line(T[0], T[1], T[0], T[1] + 0.35, 'c-ink');
+  F.line(T[0] - 0.6, T[1] + 0.35, T[0] + 0.6, T[1] + 0.35, 'c-ink');
+  poly(C, F, [[T[0] - 0.3, T[1] + 0.35], [T[0] - 0.38, T[1] + 1.15], [T[0] + 0.38, T[1] + 1.15], [T[0] + 0.3, T[1] + 0.35]]);
+  [A, Bp, D, Cc].forEach(p => F.point(p[0], p[1], 'p-ring', 4.5));
+  const lr = clampR(f / 2, 46, 80);
+  angLabel(F, A[0], A[1], f / 2, lr, `${f}°`, 't-acc');
+  angLabel(F, Bp[0], Bp[1], f / 2, lr, `${f}°`, 't-acc');
+  F.text(A[0], A[1], 'A', { anchor: 'middle', dy: 40, cls: 't-lg' });
+  F.text(Bp[0], Bp[1], 'B', { anchor: 'middle', dy: 40, cls: 't-lg' });
+  F.text(D[0], D[1], 'D', { dx: -8, dy: -10, anchor: 'end', cls: 't-lg' });
+  F.text(Cc[0], Cc[1], 'C', { dx: 0, dy: -12, anchor: 'middle', cls: 't-lg' });
+  C.done();
+}
+
+/* 그림 6.10  크기가 같은 각의 작도 (고정) */
+function fig10() {
+  const C = B.fig('fig10', { w: 640, h: 250 });
+  const box = x0 => C.panel({ x: [-0.5, 6.5], y: [-0.6, 4.9517], box: [x0, 10, 290, 230] });
+  const L = box(10), Rt = box(340), r = 3, k = 2 * r * Math.sin(25 * R);
+  const ptB = [r * Math.cos(50 * R), r * Math.sin(50 * R)];
+  // 왼쪽: 주어진 각
+  L.line(0, 0, 6.2, 0, 'c-ink'); L.line(0, 0, 5.5 * Math.cos(50 * R), 5.5 * Math.sin(50 * R), 'c-ink');
+  arc(C, L, 0, 0, r * 290 / 7, -6, 58, 'guide');
+  arc(C, L, 0, 0, 18, 0, 50, 'c-ink');
+  L.line(r, 0, ptB[0], ptB[1], 'c-ref');
+  [[0, 0, 'O', -8, 18, 'end'], [r, 0, 'A', 4, 18, 'start'], [ptB[0], ptB[1], 'B', -8, -6, 'end']].forEach(([x, y, n, dx, dy, an]) => {
+    L.point(x, y, 'p-ink', 3.5); L.text(x, y, n, { dx, dy, anchor: an, cls: 't-lg' });
+  });
+  L.text(6.2, 0, 'X', { dx: -2, dy: 20, anchor: 'end', cls: 't-lg' });
+  L.text(5.5 * Math.cos(50 * R), 5.5 * Math.sin(50 * R), 'Y', { dx: 10, dy: 4, cls: 't-lg' });
+  L.text(r * Math.cos(28 * R), r * Math.sin(28 * R), '①', { dx: 10, dy: 0, cls: 't-acc' });
+  // 오른쪽: 옮겨 그린 각
+  Rt.line(0, 0, 6.2, 0, 'c-ink');
+  arc(C, Rt, 0, 0, r * 290 / 7, -6, 62, 'guide');
+  const aD = Math.atan2(ptB[1], ptB[0] - r) / R;
+  arc(C, Rt, r, 0, k * 290 / 7, aD - 22, aD + 22, 'guide');
+  Rt.line(0, 0, 5.5 * Math.cos(50 * R), 5.5 * Math.sin(50 * R), 'c-main');
+  arc(C, Rt, 0, 0, 18, 0, 50, 'arrow');
+  Rt.line(r, 0, ptB[0], ptB[1], 'c-ref');
+  [[0, 0, 'P', -8, 18, 'end'], [r, 0, 'C', 4, 18, 'start'], [ptB[0], ptB[1], 'D', -8, -6, 'end']].forEach(([x, y, n, dx, dy, an]) => {
+    Rt.point(x, y, 'p-ink', 3.5); Rt.text(x, y, n, { dx, dy, anchor: an, cls: 't-lg' });
+  });
+  Rt.text(6.2, 0, 'Q', { dx: -2, dy: 20, anchor: 'end', cls: 't-lg' });
+  Rt.text(r * Math.cos(15 * R), r * Math.sin(15 * R), '②', { dx: 10, dy: 0, cls: 't-acc' });
+  Rt.text(r + k * Math.cos((aD - 18) * R), k * Math.sin((aD - 18) * R), '③', { dx: 8, dy: 2, cls: 't-acc' });
+  Rt.text(5.5 * Math.cos(50 * R), 5.5 * Math.sin(50 * R), '④', { dx: 10, dy: 4, cls: 't-acc' });
+  C.done();
+}
+
+/* 그림 6.11  세 변으로 삼각형 작도 */
+function fig11() {
+  const { a, b, c } = S;
+  const C = B.fig('fig11', { w: 640, h: 408 });
+  const F = C.panel({ x: [-5, 11.5], y: [-4, 6.51875] });
+  const s = 640 / 16.5;                        // 1 만큼의 픽셀 수
+  C.raw(`<clipPath id="clip11"><rect x="0" y="0" width="640" height="408"/></clipPath>`);
+  C.raw(`<g clip-path="url(#clip11)"><circle class="c-ref" cx="${f2(F.X(0))}" cy="${f2(F.Y(0))}" r="${f2(c * s)}"/><circle class="c-ref" cx="${f2(F.X(a))}" cy="${f2(F.Y(0))}" r="${f2(b * s)}"/></g>`);
+  const xA = (a * a + c * c - b * b) / (2 * a), h2 = c * c - xA * xA;
+  const ok = h2 > 1e-9, touch = Math.abs(h2) <= 1e-9;
+  const Bv = [0, 0], Cv = [a, 0];
+  if (ok) {
+    const hA = Math.sqrt(h2), Av = [xA, hA];
+    if (-hA > -3.75) { poly(C, F, [Bv, Cv, [xA, -hA]], 'c-ref'); F.point(xA, -hA, 'p-open', 4.5); }
+    poly(C, F, [Bv, Cv, Av]);
+    F.point(xA, hA, 'p-acc', 5.5);
+    F.text(xA, hA, 'A', { anchor: 'middle', dy: -12, cls: 't-lg t-acc' });
+    // 변 길이 글자: 삼각형 바깥쪽으로
+    const G = [(xA + a) / 3, hA / 3];
+    [[Bv, Av, `c = ${B.num(c)}`], [Cv, Av, `b = ${B.num(b)}`]].forEach(([p, q, t]) => {
+      const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+      let nx = -(q[1] - p[1]), ny = q[0] - p[0];
+      const nl = Math.hypot(nx, ny); nx /= nl; ny /= nl;
+      if (nx * (mx - G[0]) + ny * (my - G[1]) < 0) { nx = -nx; ny = -ny; }
+      F.text(mx, my, t, { dx: nx * 16, dy: -ny * 16 + 5, anchor: nx > 0.3 ? 'start' : nx < -0.3 ? 'end' : 'middle' });
+    });
+  } else if (touch) {
+    F.point(xA, 0, 'p-ring', 6);
+  }
+  F.line(0, 0, a, 0, 'c-ink');
+  F.point(0, 0, 'p-ink', 4); F.point(a, 0, 'p-ink', 4);
+  F.text(0, 0, 'B', { dx: -8, dy: 18, anchor: 'end', cls: 't-lg' });
+  F.text(a, 0, 'C', { dx: 8, dy: 18, cls: 't-lg' });
+  F.text(a / 2, 0, `a = ${B.num(a)}`, { anchor: 'middle', dy: 20 });
+  C.done();
+  const sides = [['a', a], ['b', b], ['c', c]].sort((u, v) => v[1] - u[1]);
+  const [big, o1, o2] = sides, sum = o1[1] + o2[1];
+  const rel = `가장 긴 변 ${M(`${big[0]} = ${B.texNum(big[1])}`)} 와 나머지 두 변의 합 ${M(`${o1[0]} + ${o2[0]} = ${B.texNum(sum)}`)} 을 비교하면`;
+  $('cap11').innerHTML = ok
+    ? `${rel} ${M(`${B.texNum(big[1])} < ${B.texNum(sum)}`)} 이므로 두 원이 두 점에서 만나 삼각형이 생긴다. 아래쪽 교점${ok && Math.sqrt(h2) < 3.75 ? '(빈 원)' : ''}으로 만든 삼각형은 ${M('\\overline{BC}')} 를 접는 선으로 하여 접어 포갠 모양이다.`
+    : touch
+      ? `${rel} ${M(`${B.texNum(big[1])} = ${B.texNum(sum)}`)} 이다. 두 원이 한 점에서 만나지만 그 점이 ${M('\\overleftrightarrow{BC}')} 위에 있어 삼각형이 납작해진다.`
+      : `${rel} ${M(`${B.texNum(big[1])} > ${B.texNum(sum)}`)} 이므로 두 원이 만나지 않는다. 삼각형을 만들 수 없다.`;
+}
+
+/* 그림 6.12  삼각형이 하나로 정해지는 세 조건 (고정) */
+function fig12() {
+  const C = B.fig('fig12', { w: 640, h: 230 });
+  const Bv = [0, 0], Cv = [4, 0], Av = [1.2, 2.6];
+  const aB = Math.atan2(Av[1], Av[0]) / R, aC = Math.atan2(Av[1], Av[0] - 4) / R;
+  [['SSS', 'sss'], ['SAS', 'sas'], ['ASA', 'asa']].forEach(([name, k], i) => {
+    const F = C.panel({ x: [-0.6, 4.6], y: [-0.6, 3.7789], box: [10 + i * 212, 10, 190, 160] });
+    poly(C, F, [Av, Bv, Cv]);
+    const hl = (p, q, n) => { F.line(p[0], p[1], q[0], q[1], 'c-main'); ticks(C, F, p, q, n); };
+    if (k === 'sss') { hl(Bv, Cv, 1); hl(Cv, Av, 2); hl(Av, Bv, 3); }
+    if (k === 'sas') { hl(Bv, Cv, 1); hl(Av, Bv, 3); wedge(C, F, 0, 0, 26, 0, aB); arc(C, F, 0, 0, 26, 0, aB, 'arrow'); }
+    if (k === 'asa') {
+      hl(Bv, Cv, 1);
+      wedge(C, F, 0, 0, 26, 0, aB); arc(C, F, 0, 0, 26, 0, aB, 'arrow');
+      wedge(C, F, 4, 0, 26, aC, 180); arc(C, F, 4, 0, 26, aC, 180, 'arrow'); arc(C, F, 4, 0, 21, aC, 180, 'arrow');
+    }
+    [[Av, 'A', 0, -10, 'middle'], [Bv, 'B', -6, 16, 'end'], [Cv, 'C', 6, 16, 'start']].forEach(([p, n, dx, dy, an]) => F.text(p[0], p[1], n, { dx, dy, anchor: an, cls: 't-lg' }));
+    const sub = { sss: '세 변', sas: '두 변과 그 끼인각', asa: '한 변과 그 양 끝 각' }[k];
+    C.raw(`<text x="${105 + i * 212}" y="200" text-anchor="middle" class="t-lg">${name}</text><text x="${105 + i * 212}" y="222" text-anchor="middle" class="t-mut">${B.svgMath(sub)}</text>`);
+  });
+  C.done();
+}
+
+/* 그림 6.13  두 변과 끼이지 않은 각 (고정) */
+function fig13() {
+  const C = B.fig('fig13', { w: 640, h: 260 });
+  const F = C.panel({ x: [-1, 9], y: [-0.6, 3.4625] });
+  const Av = [5 * Math.cos(35 * R), 5 * Math.sin(35 * R)], d = Math.sqrt(3.2 * 3.2 - Av[1] * Av[1]);
+  const C1 = [Av[0] - d, 0], C2 = [Av[0] + d, 0];
+  poly(C, F, [[0, 0], C2, Av]);
+  poly(C, F, [[0, 0], C1, Av], 'shape');
+  F.line(0, 0, 8.6, 0, 'c-ink');
+  F.line(0, 0, Av[0], Av[1], 'c-ink');
+  const aa = a => Math.atan2(-Av[1], a[0] - Av[0]) / R + 360;
+  arc(C, F, Av[0], Av[1], 3.2 * 64, aa(C1) - 12, aa(C2) + 12, 'guide');
+  F.line(Av[0], Av[1], C1[0], C1[1], 'c-main'); F.line(Av[0], Av[1], C2[0], C2[1], 'c-main');
+  arc(C, F, 0, 0, 34, 0, 35, 'arrow');
+  angLabel(F, 0, 0, 17.5, 56, '35°', 't-acc');
+  F.text(Av[0] / 2, Av[1] / 2, '5', { dx: -10, dy: -4, anchor: 'end', cls: 't-lg' });
+  F.text((Av[0] + C1[0]) / 2, Av[1] / 2, '3.2', { dx: -8, anchor: 'end', cls: 't-acc' });
+  F.text((Av[0] + C2[0]) / 2, Av[1] / 2, '3.2', { dx: 8, cls: 't-acc' });
+  [[[0, 0], 'B', -8, 18, 'end'], [Av, 'A', 0, -12, 'middle'], [C1, 'C₁', 0, 22, 'middle'], [C2, 'C₂', 0, 22, 'middle']].forEach(([p, n, dx, dy, an]) => {
+    F.point(p[0], p[1], 'p-ink', 3.5);
+    F.text(p[0], p[1], n, { dx, dy, anchor: an, cls: 't-lg' });
+  });
+  C.done();
+}
+
+fig1(); fig5(); fig7(); fig8(); fig10(); fig12(); fig13();
+B.live(S, () => { fig2(); fig3(); fig4(); fig6(); fig9(); fig11(); });
+</script>
+</body>
+</html>

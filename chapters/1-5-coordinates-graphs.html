@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>좌표평면과 그래프 · 제1권 Ⅴ · 수학의 길</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+<div class="wrap">
+
+  <section class="opener">
+    <div class="numeral"></div>
+    <div>
+      <div class="label"></div>
+      <h1>좌표평면과<br>그래프</h1>
+      <p class="epigraph">바둑판 위의 돌, 극장의 좌석, 거실을 돌아다니는 로봇 청소기.<br>평면 위의 위치를 말하려면 수가 두 개 필요하다. 이 장은 두 수로 점을 찍고, 점들이 그리는 그림을 읽는 법에 관한 이야기다.</p>
+      <div class="objectives">
+        <div class="t">이 장의 목표</div>
+        <ol>
+          <li>순서쌍과 좌표의 뜻을 알고, 좌표평면 위에 점을 나타낼 수 있다.</li>
+          <li>점이 속한 사분면과 좌표의 부호 사이의 관계를 설명할 수 있다.</li>
+          <li>상황을 나타낸 그래프를 읽고, 그래프의 모양이 무엇을 뜻하는지 해석할 수 있다.</li>
+          <li>정비례·반비례 관계를 식 \(y = ax\), \(y = \dfrac{a}{x}\) 로 나타내고, 그 그래프의 성질을 이유와 함께 설명할 수 있다.</li>
+        </ol>
+        <div class="t" style="margin-top:16px">먼저 알고 오면 좋은 것</div>
+        제1권 Ⅱ 정수와 유리수 (수직선, 부호) &nbsp;·&nbsp; 제1권 Ⅲ 문자와 식
+      </div>
+    </div>
+  </section>
+
+  <article class="text">
+
+    <!-- ===================== 5.1 ===================== -->
+    <h2 data-sec="5.1"><span class="no">5.1</span>순서쌍과 좌표</h2>
+    <p>제1권 Ⅱ장에서 수를 수직선 위의 점으로 나타냈다. 거꾸로, 수직선 위의 점 하나를 고르면 그 점에 대응하는 수가 하나 정해진다. 이 수를 그 점의 <b>좌표</b>라 하고, 점 P의 좌표가 \(a\)일 때 기호로 \(\mathrm{P}(a)\) 와 같이 쓴다. 예를 들어 원점에서 왼쪽으로 3만큼 떨어진 점은 \(\mathrm{P}(-3)\) 이다.</p>
+    <p>그런데 평면 위의 위치는 수 하나로 정할 수 없다. 극장 좌석이 'F열 7번'처럼 두 가지 정보로 정해지듯이, 평면 위의 점은 <b>가로 방향으로 얼마, 세로 방향으로 얼마</b>라는 두 수가 있어야 정해진다.</p>
+
+    <aside class="sn"><span class="tag">자주 하는 실수</span>\((2,\ 3)\) 과 \((3,\ 2)\) 는 다른 순서쌍이다. 두 수가 같아도 순서가 다르면 다른 점을 가리킨다. 이름에 '순서'가 들어간 이유가 이것이다.</aside>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>두 수 \(a\), \(b\)의 순서를 정하여 \((a,\ b)\) 와 같이 짝 지어 나타낸 것을 <b>순서쌍</b>이라 한다.</p>
+      <p>두 수직선을 원점 O에서 서로 수직으로 만나도록 그릴 때, 가로의 수직선을 <b>\(x\)축</b>, 세로의 수직선을 <b>\(y\)축</b>이라 하고, 두 축을 통틀어 <b>좌표축</b>, 두 축이 만나는 점 O를 <b>원점</b>이라 한다. 좌표축이 그려진 평면을 <b>좌표평면</b>이라 한다.</p>
+    </div>
+    <p>좌표평면 위의 점 P에서 \(x\)축, \(y\)축에 각각 수선을 그어 만나는 점이 나타내는 수가 \(a\), \(b\)이면, 순서쌍 \((a,\ b)\) 를 점 P의 <b>좌표</b>라 하고 \(\mathrm{P}(a,\ b)\) 로 쓴다. 이때 \(a\)를 점 P의 <b>\(x\)좌표</b>, \(b\)를 <b>\(y\)좌표</b>라 한다. 원점의 좌표는 \(\mathrm{O}(0,\ 0)\) 이다.</p>
+    <p>거꾸로, 순서쌍 \((a,\ b)\) 가 주어지면 '\(x\)축 위의 \(a\)에서 세운 수직선'과 '\(y\)축 위의 \(b\)에서 그은 수평선'이 만나는 점이 꼭 하나 있다. 그래서 <b>평면 위의 점과 순서쌍은 하나씩 빠짐없이 짝이 맞는다.</b> 이것이 좌표평면의 힘이다. 점에 관한 질문을 수에 관한 질문으로 바꿀 수 있게 된다.</p>
+
+    <aside class="sn hint">← 붉은 숫자를 좌우로 끌어 보세요 →<br><span style="color:var(--ink-soft)">본문 속 붉은 점선 숫자는 모두 이렇게 바꿀 수 있다. 클릭한 뒤 ← → 키로도 바뀐다.</span></aside>
+    <p>아래 그림에서 점 \(\mathrm{P}\)의 \(x\)좌표를 <span class="scrub" data-var="pa" data-min="-7" data-max="7" data-step="1"></span>, \(y\)좌표를 <span class="scrub" data-var="pb" data-min="-4" data-max="4" data-step="1"></span> 로 바꾸어 보라. 점에서 두 축으로 내린 붉은 점선의 발이 곧 두 좌표다.</p>
+    <figure>
+      <svg id="fig1"></svg>
+      <figcaption><b>그림 5.1</b><span id="cap1"></span></figcaption>
+    </figure>
+
+    <h3>사분면</h3>
+    <p>좌표축은 좌표평면을 네 부분으로 나눈다. 오른쪽 위부터 시곗바늘이 도는 반대 방향으로 차례로 <b>제1사분면, 제2사분면, 제3사분면, 제4사분면</b>이라 한다. 어느 사분면에 있는지는 두 좌표의 <b>부호</b>만 보면 알 수 있다. 오른쪽은 \(x\)좌표가 양수, 왼쪽은 음수이고, 위쪽은 \(y\)좌표가 양수, 아래쪽은 음수이기 때문이다.</p>
+    <table class="sum">
+      <thead><tr><th></th><th>제1사분면</th><th>제2사분면</th><th>제3사분면</th><th>제4사분면</th></tr></thead>
+      <tbody>
+        <tr><td>\(x\)좌표의 부호</td><td>\(+\)</td><td>\(-\)</td><td>\(-\)</td><td>\(+\)</td></tr>
+        <tr><td>\(y\)좌표의 부호</td><td>\(+\)</td><td>\(+\)</td><td>\(-\)</td><td>\(-\)</td></tr>
+      </tbody>
+    </table>
+    <aside class="sn"><b>축 위의 점은 어디에 속할까?</b><br>\((4,\ 0)\) 이나 \((0,\ -2)\) 처럼 좌표축 위에 있는 점은 <b>어느 사분면에도 속하지 않는다</b>. 사분면은 축으로 나뉜 '안쪽'만을 가리킨다. 그림 5.1에서 좌표 하나를 0으로 만들어 확인해 보라.</aside>
+    <p>예를 들어 \((-3,\ 5)\) 는 \(x\)좌표가 음수, \(y\)좌표가 양수이므로 제2사분면 위의 점이다. 문자로 된 문제도 같은 방법으로 푼다. 점 \((a,\ b)\) 가 제4사분면 위에 있으면 \(a &gt; 0\), \(b &lt; 0\) 이므로, 점 \((b,\ a)\) 는 \(x\)좌표가 음수이고 \(y\)좌표가 양수여서 제2사분면 위에 있다.</p>
+
+    <h3>대칭인 점</h3>
+    <p>그림 5.1의 흰 점 세 개는 점 P를 좌표축이나 원점에 대하여 대칭이동한 점이다. 종이를 \(x\)축을 따라 접으면 점 P는 \(x\)축 반대편으로 같은 거리만큼 옮겨진다. 이때 좌우 위치(\(x\)좌표)는 그대로이고 위아래(\(y\)좌표)의 부호만 바뀐다.</p>
+    <ul class="plain">
+      <li>\(x\)축에 대하여 대칭인 점: \((a,\ -b)\) — \(y\)좌표의 부호만 바뀐다.</li>
+      <li>\(y\)축에 대하여 대칭인 점: \((-a,\ b)\) — \(x\)좌표의 부호만 바뀐다.</li>
+      <li>원점에 대하여 대칭인 점: \((-a,\ -b)\) — 두 좌표의 부호가 모두 바뀐다.</li>
+    </ul>
+    <p>원점에 대한 대칭은 \(x\)축 대칭을 한 뒤 다시 \(y\)축 대칭을 한 것과 같다. 부호가 한 번씩, 두 번 바뀌기 때문이다.</p>
+
+    <aside class="sn"><span class="tag">역사</span>좌표로 도형을 다루는 방법은 17세기 프랑스의 데카르트(R. Descartes)와 페르마(P. de Fermat)가 거의 같은 무렵 따로 생각해 냈다. 그래서 지금도 이런 좌표를 '데카르트 좌표'라고 부른다. 천장의 파리를 보다가 떠올렸다는 이야기는 전해지는 일화일 뿐이다.</aside>
+    <aside class="sn"><span class="tag">로봇공학으로 가는 길</span>충전기가 있는 곳을 원점, 벽을 따라 두 축을 잡으면 거실을 다니는 로봇 청소기의 위치는 \((3,\ 2)\) 같은 순서쌍 하나로 적힌다(단위 m). 로봇이 바라보는 방향까지 넣으면 \((x,\ y,\ \theta)\) 세 수가 필요하고, 이것이 제10권 Ⅺ장 「이동 로봇의 기구학」의 출발점이다. 위치를 숫자로 나타내는 모든 일이 여기서 시작한다.</aside>
+    <p>좌표평면은 위치를 숫자로 바꾸는 장치다. 지도 앱의 위도와 경도, 모니터 화면의 픽셀 위치, 체스판의 'e4', 그리고 로봇이 자기 위치를 기억하는 방식이 모두 같은 생각에서 나왔다. 위치가 숫자가 되면 '얼마나 떨어져 있나', '어느 쪽에 있나' 같은 질문을 계산으로 답할 수 있다.</p>
+
+    <aside class="sn"><span class="tag">미리 보기</span>이 상자는 제4권 Ⅷ장 「도형의 방정식」의 평행이동과 제10권 Ⅱ장 「강체 변환」을 미리 맛본다. 지금 건너뛰어도 좋다.</aside>
+    <div class="further">
+      <div class="label">한 걸음 더</div>
+      <h3>좌표는 원점을 어디에 두느냐에 따라 달라진다</h3>
+      <p>방의 한쪽 구석을 원점으로 잡으면 탁자 위 컵의 좌표는 <span class="num" id="cupW"></span> 이다. 그런데 로봇은 <b>자기 몸을 원점</b>으로 삼아 세상을 본다. 로봇이 방 좌표로 \((\)<span class="scrub" data-var="rx" data-min="1" data-max="5" data-step="0.5"></span>\(,\ \)<span class="scrub" data-var="ry" data-min="1" data-max="3" data-step="0.5"></span>\()\) 에 있고 방의 축과 같은 방향을 보고 있다면, 로봇이 보는 컵의 좌표는 <span class="num" id="cupR"></span> 이다.</p>
+      <figure>
+        <svg id="fig2"></svg>
+        <figcaption><b>그림 5.2</b>검은 축은 방의 좌표축, 붉은 축 \(x'\), \(y'\)은 로봇에 붙은 좌표축이다. 같은 컵이 두 좌표축에서 다른 순서쌍으로 적힌다.</figcaption>
+      </figure>
+      <p>로봇을 옮겨 보면 규칙이 보인다. 로봇 기준 좌표는 <b>방 기준 좌표에서 로봇의 좌표를 뺀 것</b>이다. 컵까지 가려면 로봇 기준으로 \(x'\) 방향으로 <span class="num" id="cupR2"></span> m, \(y'\) 방향으로 <span class="num" id="cupR3"></span> m만 가면 된다. 로봇이 몸을 돌리기까지 하면 계산이 조금 더 복잡해지는데, 그것을 정리한 것이 제10권 Ⅱ장의 강체 변환이다.</p>
+    </div>
+
+    <!-- ===================== 5.2 ===================== -->
+    <h2 data-sec="5.2"><span class="no">5.2</span>그래프 읽기</h2>
+    <p>시간, 거리, 온도처럼 여러 가지로 변하는 값을 나타내는 문자 \(x\), \(y\)를 <b>변수</b>라 한다. 두 변수 사이의 관계를 만족하는 순서쌍 \((x,\ y)\) 를 좌표로 하는 점을 좌표평면 위에 모두 나타낸 것을 그 관계의 <b>그래프</b>라 한다. 그래프는 몇 개의 점일 수도 있고, 직선이나 곡선일 수도 있다.</p>
+    <p>그래프는 표보다 많은 것을 한눈에 보여 준다. 언제 빨라지고 언제 멈추는지, 어디가 가장 높은지 같은 <b>변화의 모양</b>이 그림으로 드러나기 때문이다. 직선 통로를 오가는 로봇의 기록을 읽어 보자.</p>
+
+    <p>아래 그래프는 로봇이 출발한 뒤 \(x\)초가 지났을 때 출발점으로부터의 거리 \(y\) m를 나타낸 것이다. 시간을 <span class="scrub" data-var="t" data-min="0" data-max="14" data-step="0.5"></span>초로 바꾸어 보라. 이때 로봇은 출발점에서 <span class="num" id="d3"></span> m 떨어져 있고, <span id="st3"></span></p>
+    <figure>
+      <svg id="fig3"></svg>
+      <figcaption><b>그림 5.3</b>위는 통로 위의 로봇, 아래는 시간 \(x\)(초)에 따른 출발점으로부터의 거리 \(y\)(m)의 그래프. 붉은 선분이 지금 로봇이 있는 구간이다.</figcaption>
+    </figure>
+    <aside class="sn"><span class="tag">자주 하는 실수</span>그래프의 '산' 모양을 보고 로봇이 언덕을 올라갔다가 내려왔다고 읽으면 안 된다. 로봇은 평평한 직선 통로 위에만 있었다. 그래프는 로봇이 다닌 <b>길의 그림이 아니라</b>, 시간과 거리의 <b>관계의 그림</b>이다.</aside>
+    <p>그래프에서 다음을 읽을 수 있다.</p>
+    <ul class="plain">
+      <li>0초부터 4초까지 거리가 0 m에서 8 m로 늘었다. 4초 동안 8 m, 곧 1초에 2 m씩 멀어졌다.</li>
+      <li>4초부터 6초까지는 그래프가 <b>수평</b>이다. 시간이 흘러도 거리가 8 m 그대로이므로 로봇은 멈춰 있었다.</li>
+      <li>6초부터 10초까지 4초 동안 4 m, 곧 1초에 1 m씩 멀어졌다. 처음보다 그래프가 <b>덜 가파르다</b>.</li>
+      <li>10초부터 14초까지 거리가 12 m에서 0 m로 줄었다. 4초 동안 12 m, 1초에 3 m씩 출발점으로 되돌아왔다. 네 구간 가운데 가장 가파르다.</li>
+    </ul>
+    <aside class="sn"><span class="tag">로봇공학으로 가는 길</span>로봇 바퀴에 달린 회전 센서(엔코더)의 기록이 바로 이런 그래프가 된다. 그래프가 가파른 정도로 속력을 읽는 일은 제2권 Ⅴ장 「일차함수」의 <b>기울기</b>가 되고, 제5권 Ⅶ장 「미분」에서 '위치를 미분하면 속도'라는 문장으로 정리된다.</aside>
+    <p>왜 가파를수록 빠를까? 그래프에서 오른쪽으로 1칸(1초) 갈 때 위나 아래로 몇 칸 움직이는지가 곧 1초 동안 거리가 변한 양이기 때문이다. 같은 1초 동안 많이 변할수록 선은 가파르게 서고, 전혀 변하지 않으면 수평으로 눕는다. 정리하면 이렇다.</p>
+    <table class="sum">
+      <thead><tr><th>그래프의 모양</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td>오른쪽 위로 향함</td><td>시간이 지날수록 \(y\)가 커진다 — 출발점에서 멀어진다</td></tr>
+        <tr><td>수평</td><td>\(y\)가 변하지 않는다 — 멈춰 있다</td></tr>
+        <tr><td>오른쪽 아래로 향함</td><td>시간이 지날수록 \(y\)가 작아진다 — 출발점으로 가까워진다</td></tr>
+        <tr><td>더 가파름</td><td>같은 시간 동안 \(y\)가 더 많이 변한다 — 더 빠르다</td></tr>
+      </tbody>
+    </table>
+    <p>주의할 점이 하나 있다. 14초 뒤 로봇은 출발점에 돌아와 있으므로 출발점으로부터의 거리는 0 m이지만, 로봇이 실제로 움직인 거리는 \(8 + 4 + 12 = 24\) (m)이다. 그래프의 세로축이 <b>무엇을</b> 나타내는지 먼저 확인하는 습관이 그래프 읽기의 첫걸음이다.</p>
+
+    <h3>모양으로 상황 읽기 — 물 채우기</h3>
+    <p>그래프가 직선이 아니라 휘어 있으면 무슨 뜻일까? 모양이 다른 세 그릇에 같은 빠르기로 물을 넣을 때, 시간에 따른 물의 높이를 그려 보자.</p>
+    <figure>
+      <svg id="fig4"></svg>
+      <figcaption><b>그림 5.4</b>같은 빠르기로 물을 넣을 때 시간에 따른 물의 높이. 세 그릇은 높이가 같고 가득 차는 데 걸리는 시간도 같다.</figcaption>
+    </figure>
+    <p>(가)는 폭이 일정하므로 같은 시간에 늘 같은 높이만큼 차오른다. 그래프는 직선이다. (나)는 아래가 넓고 위로 갈수록 좁다. 처음에는 넓은 바닥을 채우느라 높이가 천천히 오르다가, 위로 갈수록 같은 양의 물로도 높이가 빨리 오른다. 그래서 그래프가 점점 <b>가파르게</b> 휜다. (다)는 그 반대로, 처음에는 빨리 오르다가 점점 <b>완만해진다</b>.</p>
+    <p>이처럼 그래프가 점점 가팔라지면 변화가 점점 빨라지는 것이고, 점점 완만해지면 변화가 점점 느려지는 것이다. 5.4절의 반비례 그래프가 바로 이렇게 휘어 있는 그래프다.</p>
+
+    <!-- ===================== 5.3 ===================== -->
+    <h2 data-sec="5.3"><span class="no">5.3</span>정비례</h2>
+    <p>로봇이 1초에 2 m씩 일정하게 나아갈 때, \(x\)초 동안 간 거리를 \(y\) m라 하자.</p>
+    <table class="sum">
+      <thead><tr><th>\(x\) (초)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>\(\cdots\)</th></tr></thead>
+      <tbody><tr><td>\(y\) (m)</td><td>2</td><td>4</td><td>6</td><td>8</td><td>\(\cdots\)</td></tr></tbody>
+    </table>
+    <p>\(x\)가 2배, 3배, 4배가 되면 \(y\)도 2배, 3배, 4배가 된다. 그리고 어느 칸에서나 \(\dfrac{y}{x} = 2\) 로 일정하므로 \(y = 2x\) 라고 쓸 수 있다.</p>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>두 변수 \(x\), \(y\)에서 \(x\)가 2배, 3배, 4배, \(\cdots\)로 변함에 따라 \(y\)도 2배, 3배, 4배, \(\cdots\)로 변하는 관계가 있으면 <b>\(y\)는 \(x\)에 정비례한다</b>고 한다. 이때 관계식은</p>
+      \[ y = ax \qquad (a \neq 0) \tag{5.1} \]
+      <p>꼴이다. \(x \neq 0\) 일 때 \(\dfrac{y}{x}\) 의 값은 항상 \(a\)로 일정하다.</p>
+    </div>
+    <aside class="sn"><b>왜 \(y = ax\) 이면 정비례인가?</b><br>\(x\)를 \(k\)배 하면 \(y = a(kx) = k(ax)\), 곧 \(y\)도 \(k\)배가 된다. 곱셈의 결합법칙과 교환법칙 한 줄이 정의 전체를 설명한다.</aside>
+    <p>\(a\)는 음수일 수도 있다. 지면에서 1 km 올라갈 때마다 기온이 약 6 °C씩 내려간다면, \(x\) km 올라갔을 때의 기온 변화 \(y\) °C는 \(y = -6x\) 이다. \(x\)가 2배가 되면 내려가는 정도도 2배가 되므로 이것도 정비례이다.</p>
+
+    <h3>정비례 관계의 그래프</h3>
+    <p>\(y = 2x\) 에서 \(x\)의 값이 \(-2,\ -1,\ 0,\ 1,\ 2\) 뿐이면 그래프는 점 5개다. \(x\)의 값을 0.5 간격으로 늘리면 점이 촘촘해지고, \(x\)의 값의 범위가 <b>수 전체</b>이면 점들이 빈틈없이 이어져 원점을 지나는 직선이 된다.</p>
+    <figure>
+      <svg id="fig5"></svg>
+      <figcaption><b>그림 5.5</b>\(y = 2x\) 의 그래프. \(x\)의 값이 많아질수록 점이 촘촘해지다가, \(x\)의 값이 수 전체일 때 직선이 된다.</figcaption>
+    </figure>
+    <p>이제 \(y =\) <span class="scrub" data-var="a" data-min="-4" data-max="4" data-step="0.25" data-nonzero></span>\(x\) 의 그래프를 보자. \(a\)를 바꾸어 가며 그래프가 지나는 사분면과 기울어진 정도를 살펴보라.</p>
+    <figure>
+      <svg id="fig6"></svg>
+      <figcaption><b>그림 5.6</b><span id="cap6"></span></figcaption>
+    </figure>
+    <aside class="sn"><b>왜 직선인가?</b><br>그래프 위의 점에서 오른쪽으로 1만큼 가면 \(y\)는 언제나 똑같이 \(a\)만큼 변한다. 어디서나 같은 비율로 오르내리니 꺾이거나 휠 곳이 없다. 정확한 증명은 제2권 Ⅶ장 「도형의 닮음」의 닮은 삼각형으로 할 수 있다.</aside>
+    <p>원점에서 오른쪽으로 1만큼 가면 \(y\)는 \(a\)만큼 변한다. 그림의 작은 직각삼각형이 이것을 보여 준다. 그러므로 그래프는 반드시 점 \((1,\ a)\) 를 지난다. 여러 \(a\)를 넣어 보았다면 다음을 확인했을 것이다.</p>
+    <div class="def">
+      <div class="label">정리</div>
+      <p>\(x\)의 값의 범위가 수 전체일 때, 정비례 관계 \(y = ax \ (a \neq 0)\) 의 그래프는 <b>원점을 지나는 직선</b>이다.</p>
+      <ul class="plain">
+        <li>\(a &gt; 0\)이면 제1사분면과 제3사분면을 지나고, 오른쪽 위로 향한다. \(x\)의 값이 증가하면 \(y\)의 값도 증가한다.</li>
+        <li>\(a &lt; 0\)이면 제2사분면과 제4사분면을 지나고, 오른쪽 아래로 향한다. \(x\)의 값이 증가하면 \(y\)의 값은 감소한다.</li>
+        <li>\(|a|\)가 클수록 그래프는 \(y\)축에 가깝다.</li>
+      </ul>
+    </div>
+    <p>왜 \(a\)의 부호가 사분면을 정할까? \(a &gt; 0\)이면 \(x\)와 \(y = ax\)의 부호가 같다. 부호가 같은 점은 \((+,\ +)\) 인 제1사분면이나 \((-,\ -)\) 인 제3사분면에만 있다. \(a &lt; 0\)이면 부호가 반대이므로 제2·4사분면에 있다.</p>
+    <p>그래프가 원점을 지나는 직선이라는 것을 알면, 원점이 아닌 점 하나만 알아도 식을 구할 수 있다. 예를 들어 정비례 관계의 그래프가 점 \((-2,\ 6)\) 을 지나면 \(6 = a \times (-2)\) 에서 \(a = -3\), 곧 \(y = -3x\) 이다.</p>
+
+    <!-- ===================== 5.4 ===================== -->
+    <h2 data-sec="5.4"><span class="no">5.4</span>반비례</h2>
+    <p>맞물려 도는 두 톱니바퀴를 생각하자. 모터에 달린 톱니바퀴 A는 톱니가 12개이고 1초에 10바퀴 돈다. 그러면 1초 동안 맞물려 지나가는 톱니는 \(12 \times 10 = 120\) 개이다. 맞물린 톱니바퀴 B도 1초에 톱니 120개만큼 돌아야 하므로, B의 톱니 수를 \(x\)개, 1초 동안 B가 도는 횟수를 \(y\)바퀴라 하면 \(xy = 120\) 이다.</p>
+    <table class="sum">
+      <thead><tr><th>\(x\) (개)</th><th>12</th><th>24</th><th>36</th><th>48</th><th>60</th></tr></thead>
+      <tbody><tr><td>\(y\) (바퀴)</td><td>10</td><td>5</td><td>\(\dfrac{10}{3}\)</td><td>\(\dfrac{5}{2}\)</td><td>2</td></tr></tbody>
+    </table>
+    <aside class="sn"><span class="tag">로봇 관절 속의 반비례</span>로봇 관절의 모터는 빠르게 돌지만 힘이 약하다. 그래서 톱니가 많은 바퀴를 맞물려 회전을 느리게 하는 대신 돌리는 힘을 키운다. 이런 장치를 <b>감속기</b>라 한다.</aside>
+    <p>\(x\)가 12에서 24, 36, 48로 2배, 3배, 4배가 되면 \(y\)는 10에서 5, \(\dfrac{10}{3}\), \(\dfrac{5}{2}\) 로 \(\dfrac{1}{2}\)배, \(\dfrac{1}{3}\)배, \(\dfrac{1}{4}\)배가 된다. 곱 \(xy\)는 언제나 120이다.</p>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>두 변수 \(x\), \(y\)에서 \(x\)가 2배, 3배, 4배, \(\cdots\)로 변함에 따라 \(y\)는 \(\dfrac{1}{2}\)배, \(\dfrac{1}{3}\)배, \(\dfrac{1}{4}\)배, \(\cdots\)로 변하는 관계가 있으면 <b>\(y\)는 \(x\)에 반비례한다</b>고 한다. 이때 관계식은</p>
+      \[ y = \frac{a}{x} \qquad (a \neq 0) \tag{5.2} \]
+      <p>꼴이다. 곱 \(xy\)의 값은 항상 \(a\)로 일정하다.</p>
+    </div>
+    <aside class="sn"><span class="tag">자주 하는 실수</span>'\(x\)가 커질 때 \(y\)가 작아지면 반비례'가 아니다. \(y = 10 - x\) 는 \(x\)가 커지면 \(y\)가 작아지지만 \(x\)가 2배일 때 \(y\)가 \(\tfrac12\)배가 되지 않는다. 반비례인지는 <b>곱 \(xy\)가 일정한지</b>로 판단한다.</aside>
+    <p>정비례에서 일정한 것은 몫 \(\dfrac{y}{x}\), 반비례에서 일정한 것은 곱 \(xy\)이다. \(x\)를 \(k\)배 하면 \(y = \dfrac{a}{kx} = \dfrac{1}{k} \cdot \dfrac{a}{x}\) 이므로 \(y\)는 \(\dfrac{1}{k}\)배가 된다. 식 (5.2)에서 \(x = 0\)은 넣을 수 없다는 점도 기억하자. 0으로는 나눌 수 없기 때문이다.</p>
+
+    <h3>반비례 관계의 그래프</h3>
+    <p>\(y = \dfrac{6}{x}\) 에서 몇 개의 \(x\)값에 대한 \(y\)값을 구해 보자.</p>
+    <table class="sum">
+      <thead><tr><th>\(x\)</th><th>\(-6\)</th><th>\(-3\)</th><th>\(-2\)</th><th>\(-1\)</th><th>1</th><th>2</th><th>3</th><th>6</th></tr></thead>
+      <tbody><tr><td>\(y\)</td><td>\(-1\)</td><td>\(-2\)</td><td>\(-3\)</td><td>\(-6\)</td><td>6</td><td>3</td><td>2</td><td>1</td></tr></tbody>
+    </table>
+    <p>이 점들을 찍고 \(x\)의 값을 점점 촘촘히 늘려 가면, 점들은 직선이 아니라 두 갈래의 매끄러운 곡선을 이룬다. 아래 그림에서 \(y = \dfrac{a}{x}\) 의 \(a\)를 <span class="scrub" data-var="k" data-min="-12" data-max="12" data-step="1" data-nonzero></span> 로, 곡선 위의 점의 \(x\)좌표를 <span class="scrub" data-var="u" data-min="-7.5" data-max="7.5" data-step="0.5" data-nonzero></span> 로 바꾸어 보라. 이 점의 \(y\)좌표는 <span class="num" id="y7"></span>, 두 좌표의 곱은 <span class="num" id="xy7"></span> 이다.</p>
+    <figure>
+      <svg id="fig7"></svg>
+      <figcaption><b>그림 5.7</b><span id="cap7"></span></figcaption>
+    </figure>
+    <aside class="sn"><b>직사각형의 넓이가 늘 같은 이유</b><br>원점과 곡선 위의 점 \((x,\ y)\) 를 마주 보는 꼭짓점으로 하는 직사각형의 가로는 \(|x|\), 세로는 \(|y|\)이므로 넓이는 \(|xy| = |a|\) 이다. 점이 어디로 움직이든 넓이는 변하지 않는다.</aside>
+    <p>점을 움직여 보면 직사각형의 모양은 달라져도 넓이는 언제나 \(|a|\)로 같다. 점이 오른쪽으로 멀리 갈수록 직사각형은 가로로 길고 납작해지므로 곡선은 \(x\)축에 한없이 가까워진다. 반대로 \(y\)축 쪽으로 다가가면 직사각형이 세로로 길어지므로 곡선은 \(y\)축에 한없이 가까워진다.</p>
+    <div class="def">
+      <div class="label">정리</div>
+      <p>\(x \neq 0\)인 수 전체에 대하여, 반비례 관계 \(y = \dfrac{a}{x} \ (a \neq 0)\) 의 그래프는 <b>좌표축에 한없이 가까워지는 한 쌍의 매끄러운 곡선</b>이다.</p>
+      <ul class="plain">
+        <li>\(a &gt; 0\)이면 제1사분면과 제3사분면에 있고, 각 사분면에서 \(x\)의 값이 증가하면 \(y\)의 값은 감소한다.</li>
+        <li>\(a &lt; 0\)이면 제2사분면과 제4사분면에 있고, 각 사분면에서 \(x\)의 값이 증가하면 \(y\)의 값도 증가한다.</li>
+        <li>\(|a|\)가 클수록 그래프는 원점에서 멀어진다.</li>
+      </ul>
+    </div>
+    <p>각 성질에는 이유가 있다. 그래프가 <b>좌표축과 만나지 않는</b> 까닭은, \(x = 0\)은 넣을 수 없고 \(y = 0\)이 되려면 \(xy = 0\)이어야 하는데 \(xy = a \neq 0\) 이기 때문이다. 사분면은 정비례와 같은 방법으로 정해진다. \(a &gt; 0\)이면 \(xy &gt; 0\), 곧 \(x\)와 \(y\)의 부호가 같으므로 제1·3사분면에 있다. \(|a|\)가 클수록 원점에서 멀어지는 것은 그림 5.7의 직사각형 넓이 \(|a|\)가 커지기 때문이다.</p>
+    <aside class="sn">이 곡선의 이름은 <b>쌍곡선</b>이다. 제4권 Ⅹ장 「함수와 그래프」에서 \(y = \dfrac{a}{x - p} + q\) 꼴의 유리함수로, 제6권 Ⅶ장 「이차곡선」에서 원뿔을 자른 단면으로 다시 만난다.</aside>
+    <p>\(a &lt; 0\)일 때 '\(x\)가 증가하면 \(y\)도 증가'한다는 것이 어색해 보일 수 있다. \(y = -\dfrac{6}{x}\) 에서 \(x = 1, 2, 3\) 이면 \(y = -6, -3, -2\) 이다. 음수가 0에 가까워지고 있으니 \(y\)는 실제로 커지고 있다. 다만 이것은 같은 사분면 안에서의 이야기다. \(x = -1\)에서 \(x = 1\)로 건너뛰면 \(y\)는 \(6\)에서 \(-6\)으로 오히려 작아진다.</p>
+    <p>정비례 관계와 마찬가지로, 그래프 위의 점 하나를 알면 식을 구할 수 있다. 반비례 관계의 그래프가 점 \((4,\ -3)\) 을 지나면 \(a = xy = 4 \times (-3) = -12\), 곧 \(y = -\dfrac{12}{x}\) 이다.</p>
+
+    <!-- ===================== 정리 ===================== -->
+    <h2 data-sec="정리" id="summary"><span class="no">✦</span>정리</h2>
+    <table class="sum">
+      <thead><tr><th></th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td>순서쌍과 좌표</td><td>점 P의 좌표 \((a,\ b)\): \(x\)좌표 \(a\), \(y\)좌표 \(b\). 평면 위의 점과 순서쌍은 하나씩 짝이 맞는다.</td></tr>
+        <tr><td>사분면</td><td>제1 \((+,\ +)\), 제2 \((-,\ +)\), 제3 \((-,\ -)\), 제4 \((+,\ -)\). 좌표축 위의 점은 어느 사분면에도 속하지 않는다.</td></tr>
+        <tr><td>대칭인 점</td><td>\(x\)축 대칭 \((a,\ -b)\), \(y\)축 대칭 \((-a,\ b)\), 원점 대칭 \((-a,\ -b)\)</td></tr>
+        <tr><td>그래프 읽기</td><td>오른쪽 위로 — 증가, 수평 — 변화 없음, 오른쪽 아래로 — 감소. 가파를수록 빠르게 변한다.</td></tr>
+      </tbody>
+    </table>
+    <table class="sum">
+      <thead><tr><th></th><th>정비례 \(y = ax\)</th><th>반비례 \(y = \dfrac{a}{x}\)</th></tr></thead>
+      <tbody>
+        <tr><td>일정한 값</td><td>\(\dfrac{y}{x} = a\)</td><td>\(xy = a\)</td></tr>
+        <tr><td>\(x\)가 \(k\)배</td><td>\(y\)도 \(k\)배</td><td>\(y\)는 \(\dfrac{1}{k}\)배</td></tr>
+        <tr><td>그래프</td><td>원점을 지나는 직선</td><td>좌표축에 한없이 가까워지는 한 쌍의 곡선</td></tr>
+        <tr><td>\(a &gt; 0\)</td><td>제1·3사분면, \(x\) 증가 → \(y\) 증가</td><td>제1·3사분면, 각 사분면에서 \(x\) 증가 → \(y\) 감소</td></tr>
+        <tr><td>\(a &lt; 0\)</td><td>제2·4사분면, \(x\) 증가 → \(y\) 감소</td><td>제2·4사분면, 각 사분면에서 \(x\) 증가 → \(y\) 증가</td></tr>
+        <tr><td>\(|a|\)가 클수록</td><td>\(y\)축에 가깝다</td><td>원점에서 멀다</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ===================== 확인 ===================== -->
+    <h2 data-sec="확인" id="check"><span class="no">✎</span>스스로 확인</h2>
+    <details class="ex">
+      <summary><span class="k">1.</span><span>다음 점은 제몇 사분면 위의 점인지 말하시오. 어느 사분면에도 속하지 않으면 그렇다고 답하시오.<br>\(\mathrm{A}(-3,\ 5)\), \(\mathrm{B}(4,\ 0)\), \(\mathrm{C}(2,\ -1)\), \(\mathrm{D}(0,\ -2)\), \(\mathrm{E}(-1,\ -6)\)</span><span class="open">답 보기</span></summary>
+      <div class="ans">A: \((-,\ +)\) 이므로 제2사분면. B: \(x\)축 위의 점이므로 어느 사분면에도 속하지 않는다. C: \((+,\ -)\) 이므로 제4사분면. D: \(y\)축 위의 점이므로 어느 사분면에도 속하지 않는다. E: \((-,\ -)\) 이므로 제3사분면.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">2.</span><span>점 \((a,\ b)\) 가 제2사분면 위의 점일 때, 다음 점은 제몇 사분면 위의 점인지 구하시오.<br>(1) \((b,\ a)\) &nbsp;&nbsp; (2) \((ab,\ b - a)\)</span><span class="open">답 보기</span></summary>
+      <div class="ans">제2사분면이므로 \(a &lt; 0\), \(b &gt; 0\).<br>(1) \(x\)좌표 \(b &gt; 0\), \(y\)좌표 \(a &lt; 0\) 이므로 제4사분면.<br>(2) \(ab\)는 음수와 양수의 곱이므로 \(ab &lt; 0\). \(b - a = b + (-a)\) 는 양수와 양수의 합이므로 \(b - a &gt; 0\). 따라서 제2사분면.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">3.</span><span>점 \(\mathrm{P}(3,\ -2)\) 와 \(x\)축에 대하여 대칭인 점을 Q, 원점에 대하여 대칭인 점을 R라 할 때, 두 점의 좌표를 구하고 삼각형 PQR의 넓이를 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">\(\mathrm{Q}(3,\ 2)\), \(\mathrm{R}(-3,\ 2)\).<br>P와 Q는 \(x\)좌표가 같으므로 선분 PQ는 세로이고 길이는 \(2 - (-2) = 4\). Q와 R은 \(y\)좌표가 같으므로 선분 QR은 가로이고 길이는 \(3 - (-3) = 6\). 따라서 삼각형 PQR은 Q에서 직각인 직각삼각형이고, 넓이는 \(\dfrac{1}{2} \times 6 \times 4 = 12\).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">4.</span><span>그림 5.3의 로봇에 대하여 답하시오.<br>(1) 출발한 지 7초 뒤 출발점으로부터의 거리 &nbsp; (2) 출발점으로부터의 거리가 6 m인 때 &nbsp; (3) 14초 동안 로봇이 실제로 움직인 거리</span><span class="open">답 보기</span></summary>
+      <div class="ans">(1) 6초에 8 m에 있었고 6초부터는 1초에 1 m씩 멀어지므로 \(8 + 1 = 9\) (m).<br>(2) 0~4초 구간에서는 1초에 2 m씩 멀어지므로 3초일 때 6 m. 4~10초 구간에서는 거리가 8 m 이상이다. 10~14초 구간에서는 12 m에서 1초에 3 m씩 가까워지므로 \(12 - 6 = 6\) (m)만큼 가까워지는 데 2초, 곧 12초일 때 6 m. 답은 <b>3초와 12초</b>.<br>(3) \(8 + 0 + 4 + 12 = 24\) (m). 그래프가 나타내는 '출발점으로부터의 거리'(14초에 0 m)와 다르다.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">5.</span><span>\(y\)가 \(x\)에 정비례하고 \(x = -4\)일 때 \(y = 6\)이다. (1) \(x\)와 \(y\) 사이의 관계식을 구하고 (2) \(x = 6\)일 때 \(y\)의 값을 구하시오. (3) 이 그래프는 어느 사분면을 지나는가?</span><span class="open">답 보기</span></summary>
+      <div class="ans">(1) \(y = ax\) 에 대입하면 \(6 = -4a\), \(a = -\dfrac{3}{2}\). 따라서 \(y = -\dfrac{3}{2}x\).<br>(2) \(y = -\dfrac{3}{2} \times 6 = -9\).<br>(3) \(a &lt; 0\) 이므로 제2사분면과 제4사분면. (확인: \((-4,\ 6)\) 은 제2사분면, \((6,\ -9)\) 는 제4사분면 위의 점이다.)</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">6.</span><span>반비례 관계 \(y = \dfrac{a}{x}\) 의 그래프가 점 \((3,\ -4)\) 를 지난다. 이 그래프가 점 \((k,\ 2)\) 도 지날 때, \(a\)와 \(k\)의 값을 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">\(a = xy = 3 \times (-4) = -12\). 점 \((k,\ 2)\) 에서도 \(xy = -12\) 이어야 하므로 \(2k = -12\), \(k = -6\).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">7.</span><span>정비례 관계 \(y = ax\) 의 그래프와 반비례 관계 \(y = \dfrac{b}{x}\) 의 그래프가 점 \((2,\ 6)\) 에서 만난다. \(a\), \(b\)의 값을 구하고, 두 그래프가 만나는 다른 한 점을 구하시오. <span class="lv">한 걸음 더</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">\(6 = 2a\) 에서 \(a = 3\), \(b = 2 \times 6 = 12\).<br>두 그래프는 모두 원점에 대하여 대칭이다. \((x,\ y)\) 가 \(y = 3x\) 위에 있으면 \((-x,\ -y)\) 도 \(-y = 3(-x)\) 를 만족하고, \(y = \dfrac{12}{x}\) 위에 있으면 \((-x)(-y) = xy = 12\) 도 성립하기 때문이다. 따라서 \((2,\ 6)\) 과 원점에 대하여 대칭인 점 \((-2,\ -6)\) 에서도 만난다. (확인: \(3 \times (-2) = -6\), \(\dfrac{12}{-2} = -6\).)</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">8.</span><span>로봇의 모터에 달린 톱니바퀴 A는 톱니가 20개이고 1분에 90바퀴 돈다. A와 맞물린 톱니바퀴 B의 톱니 수를 \(x\)개, B가 1분에 도는 횟수를 \(y\)바퀴라 하자. (1) \(x\)와 \(y\) 사이의 관계식을 구하시오. (2) B의 톱니가 60개일 때 B는 1분에 몇 바퀴 도는가? (3) B와 같은 축에 둘레가 0.5 m인 바퀴가 달려 있다면, 이 로봇은 1분에 몇 m를 가는가? <span class="lv">활용</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">(1) 1분 동안 맞물려 지나가는 톱니 수는 \(20 \times 90 = 1800\) 으로 A와 B가 같으므로 \(xy = 1800\), 곧 \(y = \dfrac{1800}{x}\). (반비례)<br>(2) \(y = \dfrac{1800}{60} = 30\) (바퀴).<br>(3) 바퀴가 한 바퀴 돌 때 0.5 m 가므로 \(y\)바퀴 돌면 \(0.5y\) m 간다(정비례). \(0.5 \times 30 = 15\) (m).</div>
+    </details>
+  </article>
+</div>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/curriculum.js"></script>
+<script src="../assets/book.js"></script>
+<script>
+/* ============ 이 장의 그림 ============ */
+const B = Book;
+const M = s => katex.renderToString(s, { throwOnError: false });   // 문장 속 수식
+const S = { pa: 3, pb: 2, rx: 2, ry: 1, t: 3, a: 2, k: 6, u: 2 };
+const WASH = 'fill:rgba(181,54,27,.07);stroke:none';
+const sgn = v => v > 0 ? 1 : -1;
+// 사분면 칠하기 (qx, qy 는 ±1)
+function shadeQ(C, F, qx, qy) {
+  const x1 = F.X(0), x2 = F.X(qx > 0 ? F.xmax : F.xmin), y1 = F.Y(0), y2 = F.Y(qy > 0 ? F.ymax : F.ymin);
+  C.raw(`<rect x="${Math.min(x1, x2)}" y="${Math.min(y1, y2)}" width="${Math.abs(x2 - x1)}" height="${Math.abs(y2 - y1)}" style="${WASH}"/>`);
+}
+// 단위가 붙은 글자: 기울임 없이 명조로
+function plain(C, F, x, y, s, o = {}) {
+  C.raw(`<text x="${F.X(x) + (o.dx || 0)}" y="${F.Y(y) + (o.dy || 0)}" text-anchor="${o.anchor || 'start'}" class="t-ko ${o.cls || ''}">${s}</text>`);
+}
+const qName = (x, y) => x > 0 ? (y > 0 ? 1 : 4) : (y > 0 ? 2 : 3);
+
+/* 그림 5.1  점의 좌표와 사분면 */
+function fig1() {
+  const a = S.pa, b = S.pb;
+  const C = B.fig('fig1', { w: 640, h: 480 });
+  const F = C.panel({ x: [-8, 8], y: [-6, 6] });
+  if (a !== 0 && b !== 0) shadeQ(C, F, sgn(a), sgn(b));
+  F.axes({ every: 1 });
+  [[1, 1, '제1사분면', '(+, +)'], [-1, 1, '제2사분면', '(−, +)'], [-1, -1, '제3사분면', '(−, −)'], [1, -1, '제4사분면', '(+, −)']].forEach(([qx, qy, n, s]) => {
+    const on = a !== 0 && b !== 0 && sgn(a) === qx && sgn(b) === qy;
+    const cls = on ? 't-acc' : 't-mut';
+    const yy = qy > 0 ? 5.35 : -4.95;
+    F.text(qx * 6.4, yy, n, { anchor: 'middle', cls });
+    plain(C, F, qx * 6.4, yy, s, { anchor: 'middle', dy: 17, cls });
+  });
+  // 대칭인 점
+  const lab = (x, y, s, cls) => {
+    const right = x > 0 ? x < 5 : x <= -5;
+    F.text(x, y, s, { anchor: right ? 'start' : 'end', dx: right ? 9 : -9, dy: y >= 0 ? -9 : 19, cls });
+  };
+  const pts = [[a, -b], [-a, b], [-a, -b]];
+  const seen = new Set([`${a},${b}`]);
+  pts.forEach(([x, y]) => {
+    if (seen.has(`${x},${y}`)) return;
+    seen.add(`${x},${y}`);
+    F.point(x, y, 'p-open', 4);
+    lab(x, y, `(${B.num(x)}, ${B.num(y)})`, 't-mut');
+  });
+  // 점 P
+  if (a !== 0) F.line(a, b, a, 0, 'guide');
+  if (b !== 0) F.line(a, b, 0, b, 'guide');
+  if (a !== 0) F.point(a, 0, 'p-ring', 3.5);
+  if (b !== 0) F.point(0, b, 'p-ring', 3.5);
+  F.point(a, b, 'p-acc', 5.5);
+  lab(a, b, `P(${B.num(a)}, ${B.num(b)})`, 't-lg t-acc');
+  C.done();
+  let where;
+  if (a === 0 && b === 0) where = `점 P는 원점 ${M('\\mathrm{O}(0,\\ 0)')} 이다. 어느 사분면에도 속하지 않는다.`;
+  else if (b === 0) where = `${M('y')}좌표가 0이므로 점 P는 ${M('x')}축 위에 있다. 어느 사분면에도 속하지 않는다.`;
+  else if (a === 0) where = `${M('x')}좌표가 0이므로 점 P는 ${M('y')}축 위에 있다. 어느 사분면에도 속하지 않는다.`;
+  else {
+    const q = qName(a, b);
+    where = `${M('x')}좌표가 ${a > 0 ? '양수' : '음수'}, ${M('y')}좌표가 ${b > 0 ? '양수' : '음수'}이므로 점 P는 <b>제${q}사분면</b> 위에 있다.`;
+  }
+  document.getElementById('cap1').innerHTML =
+    `${M(`\\mathrm{P}(${B.texNum(a)},\\ ${B.texNum(b)})`)}. ${where} 흰 점은 P와 ${M('x')}축, ${M('y')}축, 원점에 대하여 대칭인 점이다.`;
+}
+
+/* 그림 5.2  방의 좌표축과 로봇의 좌표축 */
+function fig2() {
+  const { rx, ry } = S, cx = 7, cy = 5;
+  document.getElementById('cupW').innerHTML = M(`(${cx},\\ ${cy})`);
+  document.getElementById('cupR').innerHTML = M(`(${B.texNum(cx - rx)},\\ ${B.texNum(cy - ry)})`);
+  document.getElementById('cupR2').textContent = B.num(cx - rx);
+  document.getElementById('cupR3').textContent = B.num(cy - ry);
+  const C = B.fig('fig2', { w: 584, h: 350 });
+  const F = C.panel({ x: [0, 10], y: [0, 6], box: [34, 8, 530, 318] });
+  F.axes({ step: 1, every: 1 });
+  // 방 기준 안내선
+  F.line(cx, cy, cx, 0, 'guide-ink');
+  F.line(cx, cy, 0, cy, 'guide-ink');
+  // 로봇의 좌표축
+  F.line(rx, ry, 9.7, ry, 'arrow', true);
+  F.line(rx, ry, rx, 5.8, 'arrow', true);
+  for (let i = 1; rx + i < 9.6; i++) F.line(rx + i, ry - 0.06, rx + i, ry + 0.06, 'arrow');
+  for (let i = 1; ry + i < 5.7; i++) F.line(rx - 0.06, ry + i, rx + 0.06, ry + i, 'arrow');
+  F.text(9.7, ry, "x'", { anchor: 'end', dx: -2, dy: -10, cls: 't-lg t-acc' });
+  F.text(rx, 5.8, "y'", { dx: 10, dy: 8, cls: 't-lg t-acc' });
+  // 로봇 기준 안내선과 값
+  F.line(cx, cy, cx, ry, 'guide');
+  F.line(cx, cy, rx, cy, 'guide');
+  F.text((cx + rx) / 2, ry, B.num(cx - rx), { anchor: 'middle', dy: 18, cls: 't-acc' });
+  F.text(rx, (cy + ry) / 2, B.num(cy - ry), { anchor: 'end', dx: -8, dy: 4, cls: 't-acc' });
+  // 로봇
+  C.raw(`<circle class="shape" cx="${F.X(rx)}" cy="${F.Y(ry)}" r="15"/>`);
+  C.raw(`<circle class="p-acc" cx="${F.X(rx)}" cy="${F.Y(ry)}" r="3"/>`);
+  F.text(rx, ry, `로봇 (${B.num(rx)}, ${B.num(ry)})`, { dx: 20, dy: rx > 4.4 ? -22 : 32, cls: 't-ko' });
+  // 컵
+  F.point(cx, cy, 'p-ink', 6);
+  F.text(cx, cy, '컵', { dx: 10, dy: -10, cls: 't-lg' });
+  C.done();
+}
+
+/* 그림 5.3  로봇의 시간-거리 그래프 */
+const SEG = [[0, 0], [4, 8], [6, 8], [10, 12], [14, 0]];
+function dist(t) {
+  for (let i = 0; i < SEG.length - 1; i++) {
+    const [t0, d0] = SEG[i], [t1, d1] = SEG[i + 1];
+    if (t <= t1) return d0 + (d1 - d0) * (t - t0) / (t1 - t0);
+  }
+  return 0;
+}
+function fig3() {
+  const t = S.t, d = dist(t);
+  let si = SEG.findIndex((p, i) => i < SEG.length - 1 && t >= p[0] && t < SEG[i + 1][0]);
+  const msg = [
+    '출발점에서 멀어지는 중이다. 1초에 2 m씩 멀어진다.',
+    '멈춰 있다. 시간이 흘러도 거리는 8 m 그대로다.',
+    '다시 멀어지는 중이다. 이번에는 1초에 1 m씩, 처음보다 느리다.',
+    '출발점으로 되돌아오는 중이다. 1초에 3 m씩 가까워진다.',
+  ];
+  document.getElementById('d3').textContent = B.num(d);
+  document.getElementById('st3').textContent = t === 0 ? '막 출발하려는 참이다.' : si < 0 ? '출발점으로 돌아와 멈췄다.' : msg[si];
+  const C = B.fig('fig3', { w: 640, h: 420 });
+  // 통로
+  const T = C.panel({ x: [0, 15], y: [0, 1], box: [40, 4, 560, 64] });
+  T.line(0, 0.3, 12.8, 0.3, 'c-thin');
+  for (let m = 0; m <= 12; m += 2) {
+    T.line(m, 0.22, m, 0.38, 'c-thin');
+    T.text(m, 0.3, B.num(m), { anchor: 'middle', dy: 20, cls: 't-mut' });
+  }
+  plain(C, T, 13.1, 0.3, '(m)', { dy: 4, cls: 't-mut' });
+  plain(C, T, 0, 0.3, '출발점', { anchor: 'middle', dy: -26, cls: 't-mut' });
+  const v = si < 0 ? 0 : (SEG[si + 1][1] - SEG[si][1]) / (SEG[si + 1][0] - SEG[si][0]);
+  if (v !== 0 && t > 0) T.line(d, 0.92, d + Math.sign(v) * 1.1, 0.92, 'arrow', true);
+  C.raw(`<circle class="p-acc" cx="${T.X(d)}" cy="${T.Y(0.3)}" r="9"/>`);
+  // 그래프
+  const G = C.panel({ x: [0, 15], y: [0, 14], box: [40, 104, 560, 296] });
+  G.axes({ step: 1, every: 2 });
+  for (let i = 0; i < SEG.length - 1; i++) {
+    G.line(SEG[i][0], SEG[i][1], SEG[i + 1][0], SEG[i + 1][1], i === si ? 'c-main' : 'c-ink');
+  }
+  const note = [[2, 4, '1초에 2 m', 'end', -10, -4], [5, 8, '멈춤', 'middle', 0, 22], [8, 10, '1초에 1 m', 'end', -10, -6], [12, 6, '1초에 3 m', 'end', -12, 18]];
+  note.forEach(([x, y, s, an, dx, dy], i) => plain(C, G, x, y, s, { anchor: an, dx, dy, cls: i === si ? 't-acc' : 't-mut' }));
+  G.vline(t, 'guide');
+  G.line(0, d, t, d, 'guide');
+  G.point(t, d, 'p-acc', 5.5);
+  // 이름표는 선분과 겹치지 않는 쪽에: 오르는 구간은 오른쪽 아래, 나머지는 오른쪽 위
+  G.text(t, d, `(${B.num(t)}, ${B.num(d)})`, { dx: 10, dy: v > 0 && t > 0 ? 20 : d < 1.6 && t > 0 ? -26 : -10, cls: 't-lg t-acc' });
+  C.done();
+}
+
+/* 그림 5.4  그릇의 모양과 물의 높이 */
+function fig4() {
+  const C = B.fig('fig4', { w: 640, h: 330 });
+  const ves = [
+    { n: '(가)', w: h => 1.2, h: t => t / 1.2 },
+    { n: '(나)', w: h => 1.8 - 0.6 * h, h: t => (1.8 - Math.sqrt(Math.max(0, 3.24 - 1.2 * t))) / 0.6 },
+    { n: '(다)', w: h => 0.6 + 0.6 * h, h: t => (-0.6 + Math.sqrt(0.36 + 1.2 * t)) / 0.6 },
+  ];
+  ves.forEach((v, i) => {
+    const cx = 107 + i * 213;
+    const V = C.panel({ x: [-1.1, 1.1], y: [0, 2.2], box: [cx - 55, 6, 110, 110] });
+    const hw0 = v.w(0) / 2, hw2 = v.w(2) / 2, hw1 = v.w(1) / 2;
+    C.raw(`<path class="sq" style="stroke:none" d="M${V.X(-hw0)} ${V.Y(0)} L${V.X(hw0)} ${V.Y(0)} L${V.X(hw1)} ${V.Y(1)} L${V.X(-hw1)} ${V.Y(1)} Z"/>`);
+    C.raw(`<path class="c-ink" d="M${V.X(-hw2)} ${V.Y(2)} L${V.X(-hw0)} ${V.Y(0)} L${V.X(hw0)} ${V.Y(0)} L${V.X(hw2)} ${V.Y(2)}"/>`);
+    const G = C.panel({ x: [0, 2.7], y: [0, 2.35], box: [cx - 78, 140, 166, 150] });
+    G.axes({ grid: false, xticks: [], yticks: [], xlabel: '시간', ylabel: '높이' });
+    G.curve(v.h, 'c-main', 0, 2.4, 200);
+    G.text(1.35, 0, v.n, { anchor: 'middle', dy: 30, cls: 't-lg' });
+  });
+  C.done();
+}
+
+/* 그림 5.5  점에서 직선으로 */
+function fig5() {
+  const C = B.fig('fig5', { w: 640, h: 270 });
+  const sets = [
+    { n: '−2, −1, 0, 1, 2', xs: [-2, -1, 0, 1, 2] },
+    { n: '−2부터 0.5 간격', xs: [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2] },
+    { n: '수 전체', xs: null },
+  ];
+  sets.forEach((s, i) => {
+    const F = C.panel({ x: [-3, 3], y: [-6, 6], box: [14 + i * 216, 8, 190, 228] });
+    F.axes({ grid: false, xticks: [-2, -1, 1, 2], yticks: [-4, -2, 2, 4] });
+    if (s.xs) s.xs.forEach(x => F.point(x, 2 * x, 'p-acc', 3.6));
+    else F.curve(x => 2 * x, 'c-main');
+    F.text(0, -6, `x의 값: ${s.n}`, { anchor: 'middle', dy: 24 });
+  });
+  C.done();
+}
+
+/* 그림 5.6  y = ax */
+function fig6() {
+  const a = S.a;
+  const C = B.fig('fig6', { w: 640, h: 400 });
+  const F = C.panel({ x: [-8, 8], y: [-5, 5] });
+  shadeQ(C, F, 1, sgn(a)); shadeQ(C, F, -1, -sgn(a));
+  F.axes({ every: 2 });
+  F.curve(x => x, 'c-ref');
+  F.text(4.6, 4.6, 'y = x', { dx: 6, dy: 4, cls: 't-mut' });
+  F.curve(x => a * x, 'c-main');
+  // 오른쪽으로 1, 위아래로 a
+  F.line(0, 0, 1, 0, 'c-ink');
+  F.line(1, 0, 1, a, 'res');
+  F.text(0.5, 0, '1', { anchor: 'middle', dy: a > 0 ? 17 : -7 });
+  const small = Math.abs(a) < 0.75;
+  if (!small) F.text(1, a / 2, B.num(a), { anchor: 'end', dx: -5, dy: 5, cls: 't-acc' });
+  F.point(0, 0, 'p-ink', 3.5);
+  F.point(1, a, 'p-acc', 5);
+  F.text(1, a, `(1, ${B.num(a)})`, { dx: 10, dy: (a > 0) !== small ? 18 : -10, cls: 't-acc' });
+  const lx = Math.min(7.4, 4.4 / Math.abs(a)), far = lx > 6;
+  F.text(lx, a * lx, `y = ${B.num(a)}x`.replace('y = 1x', 'y = x').replace('y = −1x', 'y = −x'),
+    { anchor: far ? 'end' : 'start', dx: far ? 0 : 10, dy: far ? (a > 0 ? -12 : 24) : 4, cls: 't-lg t-acc' });
+  C.done();
+  const ab = Math.abs(a);
+  const cmp = ab === 1 ? `${M('|a| = 1')}이므로 ${M('y = x')} 또는 ${M('y = -x')} 와 같은 정도로 기울어져 있다`
+    : ab > 1 ? `${M('|a| > 1')}이므로 ${M('y = x')}보다 ${M('y')}축에 가깝다` : `${M('|a| < 1')}이므로 ${M('y = x')}보다 ${M('x')}축에 가깝다`;
+  document.getElementById('cap6').innerHTML = `${M(`y = ${B.texCoef(a)}x`)} — ${a > 0 ? '제1·3사분면을 지나고 오른쪽 위로 향한다' : '제2·4사분면을 지나고 오른쪽 아래로 향한다'}. ${cmp}. 점선은 ${M('y = x')}.`;
+}
+
+/* 그림 5.7  y = a/x */
+function fig7() {
+  const a = S.k, u = S.u, yv = a / u;
+  const exact = Math.abs(yv * 100 - Math.round(yv * 100)) < 1e-9;
+  const yTex = exact ? B.texNum(yv) : `\\dfrac{${a}}{${B.texNum(u)}} \\approx ${B.texNum(yv)}`;
+  document.getElementById('y7').innerHTML = M(`y = ${yTex}`);
+  document.getElementById('xy7').innerHTML = M(`xy = ${B.texNum(u)} \\times ${exact ? (yv < 0 ? `(${B.texNum(yv)})` : B.texNum(yv)) : `\\dfrac{${a}}{${B.texNum(u)}}`} = ${a}`);
+  const C = B.fig('fig7', { w: 640, h: 400 });
+  const F = C.panel({ x: [-8, 8], y: [-5, 5] });
+  F.axes({ every: 2 });
+  const yc = Math.max(-5, Math.min(5, yv)), inside = Math.abs(yv) <= 5;   // 점이 그림 밖이면 직사각형은 가장자리에서 자른다
+  F.rect(0, 0, u, yc, 'sq');
+  const eps = Math.abs(a) / 12;
+  F.curve(x => a / x, 'c-main', F.xmin, -eps);
+  F.curve(x => a / x, 'c-main', eps, F.xmax);
+  F.line(u, yc, u, 0, 'guide');
+  if (inside) F.line(u, yv, 0, yv, 'guide');
+  if (Math.abs(u) >= 1.5 && Math.abs(yc) >= 0.9) F.text(u / 2, yc / 2, `넓이 ${Math.abs(a)}`, { anchor: 'middle', dy: 5, cls: 't-acc' });
+  const right = u > 0 ? u < 4.5 : u <= -4.5;
+  const pl = `(${B.num(u)}, ${B.num(yv)})`;
+  if (inside) {
+    F.point(u, yv, 'p-acc', 5.5);
+    F.text(u, yv, pl, { anchor: right ? 'start' : 'end', dx: right ? 10 : -10, dy: yv > 0 ? -10 : 20, cls: 't-lg t-acc' });
+  } else {
+    F.line(u, yc * 0.84, u, yc * 0.97, 'arrow', true);   // 점이 있는 쪽을 가리키는 화살표
+  }
+  // 곡선 이름표: 원점에서 먼 쪽 끝
+  const lx = 7.6 * (a > 0 ? 1 : -1), ly = a / lx;
+  F.text(lx, ly, `y = ${B.num(a)}/x`, { anchor: a > 0 ? 'end' : 'start', dx: 0, dy: -12, cls: 't-acc' });
+  C.done();
+  const off = inside ? '' : ` 지금 점 ${M(`(${B.texNum(u)},\\ ${B.texNum(yv)})`)}은 그림의 ${yv > 0 ? '위' : '아래'}쪽 밖에 있다(화살표).`;
+  document.getElementById('cap7').innerHTML = `${M(`y = ${a < 0 ? '-' : ''}\\dfrac{${Math.abs(a)}}{x}`)} — ${a > 0 ? '제1·3사분면' : '제2·4사분면'}에 있는 한 쌍의 곡선. 원점과 곡선 위의 점을 마주 보는 꼭짓점으로 하는 직사각형의 넓이는 점의 위치와 관계없이 ${M(`|a| = ${Math.abs(a)}`)} 이다.${off}`;
+}
+
+B.live(S, () => { fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); fig7(); });
+</script>
+</body>
+</html>

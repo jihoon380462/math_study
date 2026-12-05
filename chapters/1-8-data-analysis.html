@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>자료의 정리와 해석 · 제1권 Ⅷ · 수학의 길</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+<div class="wrap">
+
+  <section class="opener">
+    <div class="numeral"></div>
+    <div>
+      <div class="label"></div>
+      <h1>자료의 정리와<br>해석</h1>
+      <p class="epigraph">같은 벽까지의 거리를 열 번 재면 열 개의 서로 다른 숫자가 나온다.<br>이 장은 숫자 더미에서 대표 하나를 고르고, 흩어진 모양을 그림으로 읽는 법에 관한 이야기다.</p>
+      <div class="objectives">
+        <div class="t">이 장의 목표</div>
+        <ol>
+          <li>평균, 중앙값, 최빈값을 구하고, 자료에 알맞은 대푯값을 고를 수 있다.</li>
+          <li>줄기와 잎 그림과 도수분포표로 자료를 정리할 수 있다.</li>
+          <li>히스토그램과 도수분포다각형을 그리고 분포의 모양을 읽을 수 있다.</li>
+          <li>상대도수를 이용해 크기가 다른 두 집단을 비교할 수 있다.</li>
+        </ol>
+        <div class="t" style="margin-top:16px">먼저 알고 오면 좋은 것</div>
+        초등학교 수학의 평균, 막대그래프와 꺾은선그래프, 비율과 백분율 &nbsp;·&nbsp; 제1권 Ⅱ 정수와 유리수 (소수와 분수의 계산)
+      </div>
+    </div>
+  </section>
+
+  <article class="text">
+
+    <!-- ===================== 8.1 ===================== -->
+    <h2 data-sec="8.1"><span class="no">8.1</span>대푯값</h2>
+    <p>로봇 앞에 벽이 있다. 로봇의 거리 센서로 벽까지의 거리를 열 번 재었더니 다음과 같은 값이 나왔다(단위는 cm).</p>
+    <p style="text-align:center">\(48,\ 52,\ 44,\ 50,\ 56,\ 46,\ 54,\ 59,\ 41,\ 50\)</p>
+    <aside class="sn"><b>변량</b><br>자료를 이루는 하나하나의 값을 <b>변량</b>이라 한다. 위 자료에는 변량이 10개 있다.</aside>
+    <p>벽은 움직이지 않았는데 값이 매번 다르다. 로봇에 단 값싼 초음파 거리 센서는 소리나 빛이 벽에 맞고 돌아오는 시간을 재는데, 그 시간이 매번 아주 조금씩 흔들리기 때문이다. 그렇다면 로봇은 "벽까지 몇 cm"라고 판단해야 할까? 열 개의 값을 대표하는 수 하나가 필요하다. 이처럼 자료 전체의 특징을 하나의 수로 나타낸 값을 <b>대푯값</b>이라 한다. 대표적인 것이 평균, 중앙값, 최빈값의 세 가지다.</p>
+
+    <h3>평균</h3>
+    <div class="def">
+      <div class="label">정의</div>
+      <p><b>평균</b> &nbsp;=&nbsp; (변량의 총합) ÷ (변량의 개수)</p>
+    </div>
+    <p>위 자료의 평균은</p>
+    \[ \frac{48 + 52 + 44 + 50 + 56 + 46 + 54 + 59 + 41 + 50}{10} = \frac{500}{10} = 50 \]
+    <p>이므로 50 cm이다. 평균은 '모두 똑같이 나누어 가지면 하나에 얼마씩인가'를 묻는 값이다. 총합 500 cm를 열 개의 측정값이 똑같이 나눠 가지면 하나에 50 cm씩이 된다.</p>
+
+    <h3>중앙값</h3>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>자료를 작은 값부터 크기순으로 늘어놓을 때 한가운데에 오는 값을 <b>중앙값</b>이라 한다. 변량이 \(n\)개일 때</p>
+      <ul class="plain">
+        <li>\(n\)이 홀수이면 \(\dfrac{n + 1}{2}\)번째 값이 중앙값이다.</li>
+        <li>\(n\)이 짝수이면 \(\dfrac{n}{2}\)번째 값과 \(\left(\dfrac{n}{2} + 1\right)\)번째 값의 평균이 중앙값이다.</li>
+      </ul>
+    </div>
+    <aside class="sn"><span class="tag">자주 하는 실수</span>중앙값은 <b>크기순으로 늘어놓은 다음</b> 가운데를 찾는다. 측정한 순서 그대로의 가운데(5번째, 6번째)인 56과 46을 고르면 틀린다.</aside>
+    <p>예를 들어 \(3,\ 8,\ 5,\ 1,\ 9\) 를 크기순으로 늘어놓으면 \(1,\ 3,\ 5,\ 8,\ 9\) 이고, 변량이 5개이므로 3번째 값 5가 중앙값이다. 센서 자료는 변량이 10개로 짝수다. 크기순으로 늘어놓으면</p>
+    \[ 41,\ 44,\ 46,\ 48,\ \underline{50},\ \underline{50},\ 52,\ 54,\ 56,\ 59 \]
+    <p>이고, 한가운데 자리가 하나가 아니라 5번째와 6번째 두 개다. 그래서 두 값의 평균 \(\dfrac{50 + 50}{2} = 50\) 을 중앙값으로 정한다. 이렇게 정하면 중앙값보다 작은 쪽과 큰 쪽에 변량이 똑같이 5개씩 놓인다.</p>
+
+    <h3>최빈값</h3>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>자료에서 가장 많이 나타나는 값을 <b>최빈값</b>이라 한다.</p>
+    </div>
+    <p>센서 자료에서 50은 두 번, 나머지는 한 번씩 나오므로 최빈값은 50이다. 가장 많이 나타나는 값이 여럿이면 최빈값도 여러 개이고, 모든 값이 같은 횟수만큼 나타나면 최빈값은 없다고 한다. 최빈값은 수가 아닌 자료에도 쓸 수 있다는 장점이 있다. "우리 반 학생들이 가장 좋아하는 운동 종목"은 평균이나 중앙값으로는 답할 수 없지만 최빈값으로는 답할 수 있다.</p>
+
+    <h3>튀는 값 하나가 들어오면</h3>
+    <aside class="sn hint">← 붉은 숫자를 좌우로 끌어 보세요 →<br><span style="color:var(--ink-soft)">본문 속 붉은 점선 숫자는 모두 이렇게 바꿀 수 있다. 클릭한 뒤 ← → 키로도 바뀐다.</span></aside>
+    <p>지금까지는 세 대푯값이 모두 50으로 같았다. 그런데 센서는 가끔 엉뚱한 값을 낸다. 소리가 벽이 아닌 다른 물체에 맞고 늦게 돌아오면 실제보다 훨씬 먼 값이 찍힌다. 마지막 열 번째 값을 <span class="scrub" data-var="x" data-min="30" data-max="110" data-step="1"></span> cm로 바꾸어 보자. 그러면 평균은 <span class="num" id="mean1"></span> cm, 중앙값은 <span class="num" id="med1"></span> cm이고, 최빈값은 <span id="mode1"></span>. 특히 이 값을 100 cm 근처까지 끌어 올려 보라.</p>
+    <figure>
+      <svg id="fig1"></svg>
+      <figcaption><b>그림 8.1</b><span id="cap1"></span></figcaption>
+    </figure>
+    <p>값을 움직여 보았다면 두 대푯값의 성격이 전혀 다르다는 것을 느꼈을 것이다.</p>
+    <ul class="plain">
+      <li><b>평균은 크게 움직인다.</b> 평균은 \((450 + x) \div 10\) 이므로, 열 번째 값이 50에서 110으로 60만큼 튀면 평균은 그 \(\dfrac{1}{10}\)인 6만큼 올라 56이 된다. 튄 값이 만든 60 cm를 열 개의 값이 나누어 떠안기 때문이다. 벽은 그대로인데 로봇은 벽이 6 cm나 멀어졌다고 판단하게 된다.</li>
+      <li><b>중앙값은 거의 움직이지 않는다.</b> 열 번째 값을 어떻게 바꾸어도 중앙값은 49와 51 사이에 머문다. 중앙값은 값들의 <b>순서</b>만 보기 때문이다. 열 번째 값이 52보다 크기만 하면, 60이든 110이든 그 값은 오른쪽 끝 쪽에 설 뿐이고 가운데 두 자리(50과 52)는 그대로다.</li>
+      <li><b>최빈값은 쉽게 바뀐다.</b> 열 번째 값을 44로 바꾸면 최빈값이 갑자기 44가 된다. 이 자료처럼 값이 대부분 한 번씩만 나오는 경우에는 최빈값이 자료를 잘 대표하지 못한다.</li>
+    </ul>
+    <aside class="sn"><span class="tag">로봇공학으로 가는 길</span>실제 로봇은 최근 몇 개의 측정값을 모아 그 <b>중앙값</b>을 쓰는 경우가 많다. 이를 <b>중앙값 필터</b>라 한다. 가끔 튀는 엉뚱한 값을 쉽게 걸러 내기 때문이다. 값이 얼마나 흩어져 있는지를 재는 분산과 표준편차는 제3권 Ⅶ장 「통계」에서 배우는데, 그것이 곧 센서 잡음의 크기를 나타내는 수다.</aside>
+    <p>이렇게 극단적인 값에 쉽게 흔들리지 않는 성질 덕분에, 자료에 극단적인 값이 섞여 있을 때는 평균보다 중앙값이 자료를 더 잘 대표한다. 마을 사람들의 소득을 말할 때 평균보다 중앙값을 자주 쓰는 것도 같은 이유다. 아주 큰 소득을 가진 몇 사람 때문에 평균이 대부분의 사람보다 훨씬 높게 나올 수 있다. 반대로 극단적인 값이 없다면 모든 변량을 빠짐없이 계산에 넣는 평균이 가장 널리 쓰인다.</p>
+
+    <h3>평균은 균형점이다</h3>
+    <p>그림 8.1의 아래쪽 삼각형은 평균의 자리를 가리킨다. 점들이 놓인 막대를 이 삼각형 위에 올려놓으면 막대는 기울지 않고 균형을 이룬다. 왜 그런지 숫자로 확인해 보자. 열 번째 값이 50일 때 각 변량에서 평균 50을 빼서 작은 것부터 늘어놓으면</p>
+    \[ -9,\ -6,\ -4,\ -2,\ 0,\ 0,\ 2,\ 4,\ 6,\ 9 \]
+    <aside class="sn">변량에서 평균을 뺀 값을 <b>편차</b>라 한다. 편차의 합이 언제나 0이라는 사실은 제3권 Ⅶ장 「통계」에서 분산을 정의할 때 다시 쓰인다.</aside>
+    <p>이고, 이 수들을 모두 더하면 0이다. 평균보다 작은 쪽이 모자란 양과 큰 쪽이 넘치는 양이 정확히 같다는 뜻이다. 이것은 우연이 아니다. 변량이 \(n\)개이면 (평균) \(\times\, n\) = (총합) 이므로, 모든 변량에서 평균을 하나씩 빼면 총합에서 총합을 빼는 셈이 되어 항상 0이 된다. 열 번째 값을 바꾸어도 마찬가지다. 그림 8.1에서 값을 바꿀 때 삼각형이 늘 점들의 '무게중심'으로 따라가는 것은 이 때문이다.</p>
+
+    <aside class="sn"><span class="tag">교과 범위를 조금 넘음</span>이 상자는 중앙값이 왜 '가운데'여야 하는지를 다른 방향에서 본다. 지금 건너뛰어도 좋다.</aside>
+    <div class="further">
+      <div class="label">한 걸음 더 ①</div>
+      <h3>중앙값은 무엇을 가장 작게 하는가</h3>
+      <p>곧은 길 위의 1 km, 2 km, 3 km, 8 km, 16 km 지점에 집이 한 채씩 있다. 이 길 위에 가게를 하나 내는데, 다섯 집에서 가게까지의 거리의 합이 가장 작게 하고 싶다. 어디가 좋을까?</p>
+      <p>평균은 \((1 + 2 + 3 + 8 + 16) \div 5 = 6\), 중앙값은 3이다. 6 km 지점에 가게를 내면 거리의 합은 \(5 + 4 + 3 + 2 + 10 = 24\) 이고, 3 km 지점에 내면 \(2 + 1 + 0 + 5 + 13 = 21\) 이다. 중앙값 쪽이 더 작다.</p>
+      <p>이유는 이렇다. 가게를 오른쪽으로 1 km 옮기면 가게 오른쪽에 있는 집들은 모두 1 km씩 가까워지고, 왼쪽에 있는 집들은 모두 1 km씩 멀어진다. 그러므로 오른쪽 집이 더 많으면 오른쪽으로 옮기는 것이 이득이고, 왼쪽 집이 더 많으면 왼쪽으로 옮기는 것이 이득이다. 더 이상 어느 쪽으로 옮겨도 이득이 없는 곳은 양쪽의 집 수가 같아지는 곳, 곧 <b>중앙값</b>이다.</p>
+      <p>한편 거리 대신 <b>거리의 제곱</b>의 합을 가장 작게 하는 곳은 평균이다. 이것은 제3권 Ⅳ장 「이차함수」에서 꼭짓점을 찾는 방법으로 확인할 수 있다. 어느 대푯값을 쓰느냐는 결국 '얼마나 벗어났는가'를 어떻게 재느냐의 선택이다.</p>
+    </div>
+
+    <!-- ===================== 8.2 ===================== -->
+    <h2 data-sec="8.2"><span class="no">8.2</span>줄기와 잎 그림과 도수분포표</h2>
+    <p>대푯값은 자료를 수 하나로 줄인다. 편리하지만 많은 것을 버린다. 값들이 한곳에 몰려 있는지, 넓게 퍼져 있는지, 어느 쪽으로 치우쳐 있는지는 대푯값만으로는 알 수 없다. 이번에는 자료 전체가 어떻게 <b>분포</b>하는지 한눈에 보이도록 정리해 보자.</p>
+    <p>로봇 동아리 학생 30명이 각자 만든 라인트레이서 로봇으로 같은 트랙을 한 바퀴 돌았다. 걸린 시간(초)은 다음과 같다.</p>
+    <figure>
+      <svg id="fig2"></svg>
+      <figcaption><b>그림 8.2</b>라인트레이서 로봇 30대가 트랙 한 바퀴를 도는 데 걸린 시간(초). 기록한 순서 그대로다.</figcaption>
+    </figure>
+    <p>이대로는 가장 빠른 기록이 몇 초인지, 20초대가 많은지 30초대가 많은지 알기 어렵다. 숫자를 하나하나 훑어야 한다.</p>
+
+    <h3>줄기와 잎 그림</h3>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>변량을 <b>줄기</b>와 <b>잎</b>으로 나누어, 줄기는 세로로 쓰고 같은 줄기를 가진 잎을 그 오른쪽에 가로로 늘어놓은 그림을 <b>줄기와 잎 그림</b>이라 한다. 두 자리 수라면 보통 십의 자리 숫자가 줄기, 일의 자리 숫자가 잎이 된다.</p>
+    </div>
+    <p>28초는 줄기 2, 잎 8이고, 35초는 줄기 3, 잎 5이다. 그림 8.2의 30개 값을 모두 이렇게 나누어 적고, 각 줄의 잎을 작은 수부터 정리하면 다음 그림이 된다.</p>
+    <figure>
+      <svg id="fig3"></svg>
+      <figcaption><b>그림 8.3</b>그림 8.2의 자료를 줄기와 잎 그림으로 나타낸 것. 오른쪽 괄호 안의 수는 각 줄의 잎의 개수다.</figcaption>
+    </figure>
+    <aside class="sn"><span class="tag">자주 하는 실수</span>같은 값이 두 번 나오면 잎도 두 번 쓴다. 그림 8.3에서 잎 5, 8 (25초, 28초)과 1, 4 (31초, 34초)가 두 번씩 적힌 것을 확인하라. 하나만 쓰면 변량의 개수가 줄어든다.</aside>
+    <p>그림 8.3을 보면 그림 8.2에서 보이지 않던 것이 한눈에 보인다.</p>
+    <ul class="plain">
+      <li>가장 빠른 기록은 12초, 가장 느린 기록은 47초이다.</li>
+      <li>20초대와 30초대에 각각 11대씩, 모두 22대가 몰려 있다.</li>
+      <li>잎이 늘어선 길이가 곧 막대의 길이처럼 보여서, 가운데가 길고 양 끝이 짧은 모양을 읽을 수 있다.</li>
+    </ul>
+    <p>줄기와 잎 그림의 가장 큰 장점은 <b>원래의 값이 하나도 사라지지 않는다</b>는 점이다. 그림에서 모든 값을 그대로 되살릴 수 있고, 잎이 크기순으로 놓여 있으므로 중앙값도 바로 찾을 수 있다. 30개 중 15번째와 16번째 값은 줄기 2의 마지막 잎 29초와 줄기 3의 첫 잎 30초이므로 중앙값은 \((29 + 30) \div 2 = 29.5\)초이다.</p>
+
+    <h3>도수분포표</h3>
+    <p>변량이 수백, 수천 개가 되면 줄기와 잎 그림도 너무 길어진다. 그럴 때는 값을 일정한 구간으로 나누고 각 구간에 몇 개가 들어가는지만 센다.</p>
+    <div class="def">
+      <div class="label">정의</div>
+      <ul class="plain">
+        <li>변량을 일정한 간격으로 나눈 구간을 <b>계급</b>, 구간의 너비를 <b>계급의 크기</b>라 한다.</li>
+        <li>각 계급에 속하는 변량의 개수를 그 계급의 <b>도수</b>라 한다.</li>
+        <li>자료를 몇 개의 계급으로 나누고 각 계급의 도수를 조사하여 나타낸 표를 <b>도수분포표</b>라 한다.</li>
+      </ul>
+    </div>
+    <aside class="sn"><b>경계에 걸린 값은 어디로?</b><br>계급은 '15 이상 20 미만'처럼 왼쪽 끝은 넣고 오른쪽 끝은 뺀다. 그래서 15초는 '10 이상 15 미만'이 아니라 '15 이상 20 미만'에 들어간다. 이렇게 정해 두어야 모든 변량이 정확히 한 계급에만 들어간다.</aside>
+    <p>라인트레이서 자료를 10초부터 5초 간격으로 나누어 보자. 계급의 크기는 5초이다.</p>
+    <table class="sum">
+      <thead><tr><th>시간(초)</th><th>그 계급에 속하는 변량</th><th>도수(대)</th></tr></thead>
+      <tbody>
+        <tr><td>10 이상 ~ 15 미만</td><td>12</td><td>1</td></tr>
+        <tr><td>15 ~ 20</td><td>15, 18, 19</td><td>3</td></tr>
+        <tr><td>20 ~ 25</td><td>21, 22, 23, 24</td><td>4</td></tr>
+        <tr><td>25 ~ 30</td><td>25, 25, 26, 27, 28, 28, 29</td><td>7</td></tr>
+        <tr><td>30 ~ 35</td><td>30, 31, 31, 32, 33, 34, 34</td><td>7</td></tr>
+        <tr><td>35 ~ 40</td><td>35, 36, 37, 38</td><td>4</td></tr>
+        <tr><td>40 ~ 45</td><td>40, 42, 44</td><td>3</td></tr>
+        <tr><td>45 ~ 50</td><td>47</td><td>1</td></tr>
+        <tr><td>합계</td><td></td><td>30</td></tr>
+      </tbody>
+    </table>
+    <p>실제 도수분포표에는 가운데 열 없이 계급과 도수만 적는다. 여기서는 세는 과정을 보이려고 넣었다. 마지막에 도수를 모두 더해 변량의 개수 30과 같은지 확인하는 습관을 들이자. 빠뜨리거나 두 번 센 값을 찾아내는 가장 쉬운 방법이다.</p>
+    <p>도수분포표를 만드는 순서를 정리하면 다음과 같다.</p>
+    <ul class="plain">
+      <li>가장 작은 변량과 가장 큰 변량을 찾는다. (12초와 47초)</li>
+      <li>그 사이를 다 덮도록 계급의 크기와 첫 계급의 시작을 정한다. (10초부터 5초씩)</li>
+      <li>각 계급에 속하는 변량의 개수를 세어 도수를 적는다.</li>
+    </ul>
+    <p>도수분포표는 줄기와 잎 그림과 달리 <b>원래 값을 잃는다</b>. 표만 보고는 '25 이상 30 미만'인 7대가 정확히 몇 초였는지 알 수 없다. 대신 자료가 아무리 많아도 표의 크기는 계급의 개수만큼으로 줄어들고, 분포의 모양을 보기에는 오히려 더 좋다. 무엇을 버리고 무엇을 얻는지 아는 것이 자료를 정리하는 일의 핵심이다.</p>
+
+    <!-- ===================== 8.3 ===================== -->
+    <h2 data-sec="8.3"><span class="no">8.3</span>히스토그램과 도수분포다각형</h2>
+    <p>도수분포표의 숫자를 그림으로 바꾸면 분포의 모양이 눈에 들어온다.</p>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>가로축에 계급을, 세로축에 도수를 잡고, 각 계급의 크기를 가로로, 도수를 세로로 하는 직사각형을 차례로 그린 그래프를 <b>히스토그램</b>이라 한다.</p>
+    </div>
+    <aside class="sn"><b>막대그래프와 무엇이 다른가?</b><br>막대그래프의 막대는 '사과, 배, 귤'처럼 따로 떨어진 항목을 나타내므로 사이에 틈이 있다. 히스토그램의 가로축은 시간처럼 끊김 없이 이어지는 수직선이고, 한 계급이 끝나는 곳에서 바로 다음 계급이 시작되므로 직사각형 사이에 틈이 없다.</aside>
+    <p>히스토그램에서 모든 직사각형의 가로 길이는 계급의 크기로 같다. 그러므로 각 직사각형의 <b>넓이는 그 계급의 도수에 정비례</b>한다. 도수가 두 배인 계급은 직사각형의 넓이도 두 배다. 우리 눈은 높이보다 넓이(면적)로 양을 느끼므로, 히스토그램은 어느 계급에 자료가 얼마나 몰려 있는지를 정직하게 보여 준다.</p>
+
+    <h3>도수분포다각형</h3>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>히스토그램에서 다음과 같이 그린 꺾은선 그래프를 <b>도수분포다각형</b>이라 한다.</p>
+      <ul class="plain">
+        <li>각 직사각형의 윗변의 중앙에 점을 찍는다.</li>
+        <li>양 끝에 도수가 0인 계급이 하나씩 더 있는 것으로 생각하여, 그 중앙(가로축 위)에도 점을 찍는다.</li>
+        <li>이 점들을 차례로 선분으로 잇는다.</li>
+      </ul>
+    </div>
+    <p>아래 그림은 8.2절의 라인트레이서 기록 30개로 그린 히스토그램(옅은 직사각형)과 도수분포다각형(붉은 꺾은선)이다. 계급의 크기를 <span class="scrub" data-var="h" data-min="1" data-max="10" data-step="1"></span>초로 하면 계급은 모두 <span class="num" id="nc4"></span>개이고, 도수가 가장 큰 계급은 <span id="top4"></span>이다. 계급의 크기를 1초부터 10초까지 바꾸어 보라.</p>
+    <figure>
+      <svg id="fig4"></svg>
+      <figcaption><b>그림 8.4</b><span id="cap4"></span></figcaption>
+    </figure>
+    <aside class="sn"><b>계급은 몇 개가 알맞은가?</b><br>정해진 답은 없지만 보통 계급의 개수가 5개에서 15개 사이가 되도록 계급의 크기를 정한다. 자료가 많을수록 계급을 더 잘게 나눌 수 있다.</aside>
+    <p>계급의 크기에 따라 같은 자료가 전혀 다른 그림이 된다.</p>
+    <ul class="plain">
+      <li><b>너무 작으면</b>(1초) 계급이 38개나 되고 대부분의 도수가 0이나 1이다. 그래프가 들쭉날쭉해서 오히려 모양이 보이지 않는다. 정리하기 전의 자료와 별로 다르지 않다.</li>
+      <li><b>너무 크면</b>(10초) 계급이 4개뿐이다. 모양이 너무 뭉뚱그려져서, 기록이 30초 근처에 몰려 있다는 것 말고는 알 수 있는 것이 거의 없다.</li>
+      <li><b>적당하면</b>(4~6초) 가운데가 높고 양쪽으로 갈수록 낮아지는 산 모양이 뚜렷하게 드러난다. 대부분의 로봇이 25~35초에 돌고, 아주 빠르거나 아주 느린 로봇은 드물다.</li>
+    </ul>
+    <p>도수분포다각형은 히스토그램의 윤곽을 선으로 나타낸 것이어서 히스토그램을 지워도 모양을 그대로 전한다. 특히 두 집단의 분포를 한 그림에 겹쳐 비교할 때는 직사각형보다 꺾은선이 훨씬 보기 좋다. 8.4절에서 그렇게 쓴다.</p>
+
+    <h3>넓이가 같다</h3>
+    <p>그림 8.4에서 직사각형 넓이의 합은 (계급의 크기) \(\times\) (도수의 총합) 이다. 직사각형마다 넓이가 (계급의 크기) \(\times\) (도수) 이므로 모두 더하면 (계급의 크기)를 도수의 총합에 곱한 것이 되기 때문이다. 놀랍게도 <b>도수분포다각형과 가로축으로 둘러싸인 부분의 넓이도 이것과 같다.</b></p>
+    <figure>
+      <svg id="fig5"></svg>
+      <figcaption><b>그림 8.5</b>이웃한 두 직사각형과 그 위를 지나는 도수분포다각형의 한 선분. 붉은 삼각형은 다각형이 히스토그램 바깥으로 더 차지하는 부분이고, 점선 삼각형은 히스토그램 안에서 다각형이 덜 차지하는 부분이다.</figcaption>
+    </figure>
+    <aside class="sn">두 삼각형은 모두 직각삼각형이고, 직각을 낀 두 변의 길이가 각각 같다. 그러므로 제1권 Ⅵ장 「기본 도형」에서 배운 삼각형의 합동 조건 가운데 SAS 합동이다.</aside>
+    <p>그림 8.5처럼 다각형의 선분은 두 직사각형의 경계를 지나면서 한쪽에서는 히스토그램 바깥의 삼각형을 <b>더하고</b>, 다른 쪽에서는 히스토그램 안의 삼각형을 <b>뺀다</b>. 두 삼각형은 경계선 위의 한 점(붉은 테두리 점)을 중심으로 마주 보고 있으며, 밑변은 둘 다 계급의 크기의 절반, 높이는 둘 다 이웃한 두 도수의 차의 절반이다. 그러니 두 삼각형은 합동이고, 더한 넓이와 뺀 넓이가 정확히 같다. 이 일이 모든 경계에서, 그리고 도수가 0인 양 끝 계급에서도 똑같이 일어나므로 전체 넓이는 변하지 않는다.</p>
+
+    <aside class="sn"><span class="tag">교과 범위를 조금 넘음</span>도수분포표만 남아 있을 때 평균을 어림하는 방법이다. 지금 건너뛰어도 좋다.</aside>
+    <div class="further">
+      <div class="label">한 걸음 더 ②</div>
+      <h3>도수분포표로 평균 어림하기</h3>
+      <p>도수분포표에는 원래 값이 없으므로 평균을 정확히 구할 수 없다. 그래서 각 계급에 속한 변량이 모두 그 계급의 가운데 값이라고 보고 어림한다. 5초 간격의 표에서 가운데 값은 12.5, 17.5, …, 47.5이므로</p>
+      \[ \begin{aligned} &(12.5 \times 1 + 17.5 \times 3 + 22.5 \times 4 + 27.5 \times 7 \\ &\quad + 32.5 \times 7 + 37.5 \times 4 + 42.5 \times 3 + 47.5 \times 1) \div 30 \\ &= 900 \div 30 = 30 \end{aligned} \]
+      <p>이다. 원래 30개 값으로 구한 진짜 평균은 \(886 \div 30 \approx 29.5\)초이므로 꽤 가깝다. 한 계급 안에서 가운데보다 작은 값과 큰 값이 서로의 오차를 어느 정도 메워 주기 때문이다. 계급의 가운데 값을 <b>계급값</b>이라 부르기도 한다.</p>
+    </div>
+
+    <!-- ===================== 8.4 ===================== -->
+    <h2 data-sec="8.4"><span class="no">8.4</span>상대도수</h2>
+    <p>1반 학생 25명과 1학년 전체 학생 200명이 1분 동안 줄넘기를 한 횟수를 조사했다. "줄넘기를 100회 이상 한 학생"은 어느 쪽에 더 많다고 해야 할까? 1반은 15명, 1학년 전체는 100명이다. 사람 수로는 1학년 전체가 훨씬 많다. 하지만 1학년 전체는 애초에 사람이 여덟 배나 많으니 이런 비교는 공정하지 않다. 사람 수가 다른 두 집단을 비교하려면 사람 수 대신 <b>전체 가운데 얼마만큼인가</b>를 비교해야 한다.</p>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>도수분포표에서 도수의 총합에 대한 각 계급의 도수의 비율을 그 계급의 <b>상대도수</b>라 한다.</p>
+      <p style="text-align:center">(어떤 계급의 상대도수) &nbsp;=&nbsp; (그 계급의 도수) ÷ (도수의 총합)</p>
+    </div>
+    <p>1반에서 100회 이상 120회 미만인 학생은 8명이므로 이 계급의 상대도수는 \(8 \div 25 = 0.32\) 이다. 1반 학생의 32 %가 이 계급에 있다는 뜻이다. 두 집단의 도수분포표에 상대도수를 함께 적으면 다음과 같다. 1학년 전체의 학생 수를 <span class="scrub" data-var="n" data-min="100" data-max="400" data-step="20"></span>명으로 바꾸어 보라. 학생들의 기록이 지금과 같은 비율로 분포한다고 할 때, 도수 열은 모두 따라 변하지만 상대도수 열은 그대로다.</p>
+    <table class="sum">
+      <thead><tr><th>횟수(회)</th><th>1반 도수</th><th>1반 상대도수</th><th>1학년 도수</th><th>1학년 상대도수</th></tr></thead>
+      <tbody>
+        <tr><td>40 이상 ~ 60 미만</td><td>1</td><td>0.04</td><td id="bc0"></td><td>0.05</td></tr>
+        <tr><td>60 ~ 80</td><td>3</td><td>0.12</td><td id="bc1"></td><td>0.15</td></tr>
+        <tr><td>80 ~ 100</td><td>6</td><td>0.24</td><td id="bc2"></td><td>0.30</td></tr>
+        <tr><td>100 ~ 120</td><td>8</td><td>0.32</td><td id="bc3"></td><td>0.25</td></tr>
+        <tr><td>120 ~ 140</td><td>5</td><td>0.20</td><td id="bc4"></td><td>0.15</td></tr>
+        <tr><td>140 ~ 160</td><td>2</td><td>0.08</td><td id="bc5"></td><td>0.10</td></tr>
+        <tr><td>합계</td><td>25</td><td>1</td><td id="bct"></td><td>1</td></tr>
+      </tbody>
+    </table>
+    <p>상대도수에는 다음과 같은 성질이 있다. 모두 정의에서 바로 나온다.</p>
+    <ul class="plain">
+      <li>상대도수는 0 이상 1 이하의 수이다. 도수는 0보다 작을 수 없고 총합보다 클 수 없기 때문이다.</li>
+      <li><b>상대도수의 총합은 항상 1이다.</b> 각 계급의 도수를 모두 더하면 도수의 총합이 되므로, 그것을 도수의 총합으로 나누면 1이다.</li>
+      <li>(어떤 계급의 도수) = (그 계급의 상대도수) \(\times\) (도수의 총합). 상대도수에 100을 곱하면 백분율(%)이 된다.</li>
+    </ul>
+    <aside class="sn"><span class="tag">자주 하는 실수</span>상대도수를 더할 때 계산한 값이 1이 되지 않으면 어딘가 틀린 것이다. 다만 반올림한 상대도수를 더하면 0.99나 1.01처럼 조금 어긋날 수 있다.</aside>
+    <p>이제 처음 질문으로 돌아가자. 100회 이상인 학생의 상대도수를 더하면 1반은 \(0.32 + 0.20 + 0.08 = 0.6\), 1학년 전체는 \(0.25 + 0.15 + 0.10 = 0.5\) 이다. 비율로는 <b>1반이 더 높다</b>. 사람 수로 비교했을 때와 결론이 정반대다.</p>
+
+    <h3>상대도수의 분포를 나타낸 그래프</h3>
+    <p>히스토그램이나 도수분포다각형의 세로축에 도수 대신 상대도수를 잡으면 <b>상대도수의 분포를 나타낸 그래프</b>가 된다. 아래 그림의 왼쪽은 도수로, 오른쪽은 상대도수로 두 집단의 분포를 그린 것이다. 위에서 1학년 학생 수를 바꾸면 왼쪽 그림만 변한다. 또 기준을 <span class="scrub" data-var="t" data-min="40" data-max="140" data-step="20"></span>회 이상으로 바꾸어 보면, 그 기준 이상인 학생은 1반이 <span class="num" id="ca6"></span>명, 1학년 전체가 <span class="num" id="cb6"></span>명이고, 상대도수로는 1반이 <span class="num" id="ra6"></span>, 1학년 전체가 <span class="num" id="rb6"></span>이다. <span id="cmp6"></span></p>
+    <figure>
+      <svg id="fig6"></svg>
+      <figcaption><b>그림 8.6</b><span id="cap6"></span></figcaption>
+    </figure>
+    <aside class="sn"><span class="tag">뒤에 이어지는 장</span>동전을 여러 번 던질 때 앞면이 나온 횟수의 상대도수는 던지는 횟수가 많아질수록 일정한 값에 가까워진다. 그 값이 제2권 Ⅸ장 「확률」에서 배우는 확률이다.</aside>
+    <p>왼쪽 그림에서는 1반의 꺾은선이 바닥에 깔려 모양조차 알아보기 어렵다. 오른쪽 그림에서는 두 꺾은선을 나란히 비교할 수 있고, 1반의 꺾은선이 1학년 전체보다 오른쪽(횟수가 많은 쪽)으로 조금 치우쳐 있다는 것이 보인다. 즉 1반 학생들이 전체적으로 줄넘기를 조금 더 많이 했다. 다만 기준을 140회 이상으로 바꾸면 상대도수가 1학년 전체 쪽이 더 크다. '전체적으로 많이 했다'와 '아주 많이 한 학생의 비율이 높다'는 서로 다른 질문이라는 것을 기억하자.</p>
+    <p>상대도수의 분포를 나타낸 그래프에서 직사각형 넓이의 합은 (계급의 크기) \(\times 1\) 이다. 도수의 총합이 몇이든 언제나 같다. 계급의 크기를 1로 생각하면 넓이의 합이 정확히 1이 되고, 각 부분의 넓이가 곧 그 범위에 자료가 들어갈 비율이 된다.</p>
+    <aside class="sn"><span class="tag">로봇공학으로 가는 길</span>센서 측정값을 아주 많이 모아 상대도수 그래프를 그리면 대개 종 모양의 매끄러운 곡선에 가까워진다. 이 곡선이 제6권 Ⅲ장 「통계」의 정규분포이고, 제10권 Ⅹ장 「상태 추정」의 칼만 필터는 센서 잡음이 이 모양을 따른다고 보고 로봇의 위치를 추정한다.</aside>
+    <p>이 생각은 고등학교에서 크게 자란다. 자료가 아주 많아지고 계급의 크기가 아주 작아지면, 상대도수의 분포를 나타낸 그래프는 들쭉날쭉한 계단이 아니라 매끄러운 곡선처럼 보이게 된다. 그때부터는 넓이가 곧 비율이라는 이 성질 하나로 '어떤 값이 어느 범위에 들어갈 가능성'을 계산하게 된다.</p>
+
+    <!-- ===================== 정리 ===================== -->
+    <h2 data-sec="정리" id="summary"><span class="no">✦</span>정리</h2>
+    <table class="sum">
+      <thead><tr><th></th><th>뜻</th><th>특징</th></tr></thead>
+      <tbody>
+        <tr><td>평균</td><td>(변량의 총합) ÷ (변량의 개수)</td><td>모든 변량을 반영한다. 극단적인 값에 크게 흔들린다. 편차의 합은 0이다.</td></tr>
+        <tr><td>중앙값</td><td>크기순으로 늘어놓았을 때 한가운데 값 (짝수 개면 가운데 두 값의 평균)</td><td>순서만 본다. 극단적인 값에 잘 흔들리지 않는다.</td></tr>
+        <tr><td>최빈값</td><td>가장 많이 나타나는 값</td><td>여러 개이거나 없을 수 있다. 수가 아닌 자료에도 쓸 수 있다.</td></tr>
+        <tr><td>줄기와 잎 그림</td><td>줄기는 세로로, 잎은 가로로 크기순으로</td><td>원래 값이 모두 남는다.</td></tr>
+        <tr><td>도수분포표</td><td>계급마다 도수를 센 표</td><td>원래 값은 잃지만 많은 자료를 짧게 정리한다. 경계값은 '이상 ~ 미만'.</td></tr>
+        <tr><td>히스토그램</td><td>가로 = 계급의 크기, 세로 = 도수인 직사각형들</td><td>넓이가 도수에 정비례한다. 넓이의 합 = (계급의 크기) × (도수의 총합).</td></tr>
+        <tr><td>도수분포다각형</td><td>윗변의 중앙과 양 끝 도수 0인 계급의 중앙을 이은 꺾은선</td><td>가로축과 둘러싼 넓이가 히스토그램의 넓이와 같다. 두 집단을 겹쳐 비교하기 좋다.</td></tr>
+        <tr><td>상대도수</td><td>(그 계급의 도수) ÷ (도수의 총합)</td><td>총합은 항상 1이다. 크기가 다른 집단을 비교할 때 쓴다.</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ===================== 확인 ===================== -->
+    <h2 data-sec="확인" id="check"><span class="no">✎</span>스스로 확인</h2>
+    <details class="ex">
+      <summary><span class="k">1.</span><span>자료 \(5,\ 8,\ 3,\ 9,\ 5,\ 6\) 의 평균, 중앙값, 최빈값을 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">총합은 \(5 + 8 + 3 + 9 + 5 + 6 = 36\) 이고 변량이 6개이므로 평균은 \(36 \div 6 = 6\). 크기순으로 늘어놓으면 \(3,\ 5,\ 5,\ 6,\ 8,\ 9\) 이고 변량이 짝수 개이므로 3번째와 4번째 값의 평균 \((5 + 6) \div 2 = 5.5\) 가 중앙값. 5가 두 번으로 가장 많으므로 최빈값은 5.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">2.</span><span>어느 작은 회사 직원 9명의 한 달 월급(만 원)이 \(250,\ 260,\ 260,\ 270,\ 280,\ 290,\ 300,\ 310,\ 1830\) 이다. 평균과 중앙값을 구하고, 이 회사 직원의 월급을 대표하는 값으로 어느 것이 알맞은지 이유와 함께 답하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">총합은 \(2220 + 1830 = 4050\) 이므로 평균은 \(4050 \div 9 = 450\)(만 원). 9개 중 5번째 값인 280(만 원)이 중앙값. 평균 450은 9명 중 8명의 월급보다 크다. 1830이라는 극단적인 값 하나가 평균을 끌어올렸기 때문이다. 따라서 중앙값 280이 대부분 직원의 월급을 더 잘 대표한다.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">3.</span><span>다음 줄기와 잎 그림(\(1 \mid 3\) 은 13)에서 변량의 개수, 최빈값, 중앙값을 구하시오.<span style="display:block;margin:8px 0 2px 24px">\(\begin{array}{c|l} 1 & 3\ \ 7 \\ 2 & 0\ \ 4\ \ 4\ \ 8 \\ 3 & 1\ \ 5\ \ 6 \\ 4 & 2 \end{array}\)</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">잎의 개수를 세면 \(2 + 4 + 3 + 1 = 10\)개. 24가 두 번 나오므로 최빈값은 24. 크기순으로 \(13,\ 17,\ 20,\ 24,\ 24,\ 28,\ 31,\ 35,\ 36,\ 42\) 이고 5번째와 6번째 값의 평균 \((24 + 28) \div 2 = 26\) 이 중앙값.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">4.</span><span>학생 24명의 하루 운동 시간을 조사한 도수분포표에서 계급과 도수가 '0 이상 10 미만' 2명, '10 ~ 20' 5명, '20 ~ 30' \(A\)명, '30 ~ 40' 6명, '40 ~ 50' 3명(단위: 분)이다. \(A\)의 값, 계급의 크기, 도수가 가장 큰 계급, 운동 시간이 30분 이상인 학생의 백분율을 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">\(2 + 5 + A + 6 + 3 = 24\) 이므로 \(A = 8\). 계급의 크기는 10분. 도수가 가장 큰 계급은 20분 이상 30분 미만(8명). 30분 이상인 학생은 \(6 + 3 = 9\)명이므로 \(9 \div 24 = 0.375\), 곧 37.5 %.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">5.</span><span>계급의 크기가 5이고 도수의 총합이 40인 히스토그램이 있다. 직사각형 넓이의 합과, 같은 자료로 그린 도수분포다각형과 가로축으로 둘러싸인 부분의 넓이를 각각 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">직사각형마다 넓이가 \(5 \times\) (도수) 이므로 합은 \(5 \times 40 = 200\). 도수분포다각형은 경계마다 합동인 삼각형을 하나 더하고 하나 빼므로(그림 8.5) 넓이가 같은 200이다.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">6.</span><span>어떤 도수분포표에서 도수가 9인 계급의 상대도수가 0.18이다. 도수의 총합을 구하고, 상대도수가 0.3인 계급의 도수를 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">(도수의 총합) = (도수) ÷ (상대도수) = \(9 \div 0.18 = 50\). 상대도수가 0.3인 계급의 도수는 \(0.3 \times 50 = 15\).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">7.</span><span>과학 동아리 20명 가운데 7명, 1학년 전체 160명 가운데 48명이 로봇 대회에 나간 적이 있다. 대회에 나간 적이 있는 학생의 비율은 어느 쪽이 더 높은가? <span class="lv">활용</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">상대도수로 비교한다. 동아리는 \(7 \div 20 = 0.35\), 1학년 전체는 \(48 \div 160 = 0.3\). 사람 수는 1학년 전체가 많지만, 비율은 동아리가 더 높다.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">8.</span><span>로봇의 거리 센서가 차례로 \(50,\ 51,\ 130,\ 50,\ 49,\ 0,\ 51\) 이라는 값(단위 cm)을 내놓았다. 130과 0은 잘못 측정된 값이다. 연달아 나온 세 값씩 묶어 (1~3번째, 2~4번째, …, 5~7번째) 각 묶음의 중앙값을 차례로 구하시오. 또 첫 번째 묶음의 평균과 비교하시오. <span class="lv">활용</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">각 묶음을 크기순으로 늘어놓고 가운데 값을 고른다.<br>\(\{50, 51, 130\} \to 51\), &nbsp;\(\{51, 130, 50\} \to 51\), &nbsp;\(\{130, 50, 49\} \to 50\), &nbsp;\(\{50, 49, 0\} \to 49\), &nbsp;\(\{49, 0, 51\} \to 49\).<br>결과 \(51,\ 51,\ 50,\ 49,\ 49\) 에는 130과 0이 흔적도 없이 사라졌다. 반면 첫 번째 묶음의 평균은 \((50 + 51 + 130) \div 3 = 77\) 로, 튄 값 하나 때문에 실제 거리(약 50 cm)와 크게 다르다. 이것이 로봇이 중앙값 필터를 쓰는 이유다.</div>
+    </details>
+  </article>
+</div>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/curriculum.js"></script>
+<script src="../assets/book.js"></script>
+<script>
+/* ============ 이 장의 그림 ============ */
+const B = Book;
+const M = s => katex.renderToString(s, { throwOnError: false });   // 문장 속 수식
+const S = { x: 50, h: 5, n: 200, t: 100 };
+const $ = id => document.getElementById(id);
+
+/* 그림 8.1  튀는 값 하나와 평균·중앙값 */
+const SENSOR = [48, 52, 44, 50, 56, 46, 54, 59, 41];      // 아홉 번의 측정값 (합 450)
+function fig1() {
+  const x = S.x;
+  const vals = SENSOR.map(v => ({ v, me: false })).concat([{ v: x, me: true }]);
+  vals.sort((p, q) => p.v - q.v || (p.me ? 1 : -1));
+  const sum = 450 + x, mean = sum / 10, med = (vals[4].v + vals[5].v) / 2;
+  const cnt = {};
+  vals.forEach(o => { cnt[o.v] = (cnt[o.v] || 0) + 1; });
+  const top = Math.max(...Object.values(cnt));
+  const modes = top > 1 ? Object.keys(cnt).filter(k => cnt[k] === top).map(Number).sort((a, b) => a - b) : [];
+
+  const C = B.fig('fig1', { w: 640, h: 290 });
+  // 위: 크기순으로 늘어놓은 열 개의 값
+  const T = C.panel({ x: [0, 10], y: [0, 1], box: [70, 6, 500, 38] });
+  vals.forEach((o, i) => {
+    T.rect(i, 0, i + 1, 1, i === 4 || i === 5 ? 'sq' : 'c-thin');
+    T.text(i + 0.5, 0.5, String(o.v), { anchor: 'middle', dy: 6, cls: o.me ? 't-lg t-acc' : 't-lg' });
+  });
+  T.text(0, 0.5, '작은 값', { anchor: 'end', dx: -10, dy: 5, cls: 't-mut' });
+  T.text(10, 0.5, '큰 값', { dx: 10, dy: 5, cls: 't-mut' });
+  T.text(5, 0, `가운데 두 값의 평균 = 중앙값 ${B.num(med)}`, { anchor: 'middle', dy: 20 });
+
+  // 아래: 수직선 위의 점 그림
+  const D = C.panel({ x: [26, 114], y: [0, 5], box: [40, 82, 560, 150] });
+  const y0 = D.Y(0);
+  C.raw(`<line class="axis" x1="${D.X(26)}" y1="${y0}" x2="${D.X(114)}" y2="${y0}"/>`);
+  for (let t = 30; t <= 110; t += 2) {
+    const big = t % 10 === 0;
+    C.raw(`<line class="tick" x1="${D.X(t)}" y1="${y0 - (big ? 4 : 2)}" x2="${D.X(t)}" y2="${y0 + (big ? 4 : 2)}"/>`);
+    if (big) C.raw(`<text x="${D.X(t)}" y="${y0 + 34}" text-anchor="middle">${t}</text>`);
+  }
+  C.raw(`<text x="${D.X(26) - 6}" y="${y0 + 34}" text-anchor="end" class="t-mut">(cm)</text>`);
+  // 평균·중앙값 표시선: 라벨이 겹치지 않도록 큰 쪽은 오른쪽, 작은 쪽은 왼쪽에 붙인다
+  const meanRight = mean >= med;
+  D.line(mean, 0, mean, 4.2, 'guide');
+  D.text(mean, 4.2, `평균 ${B.num(mean)}`, { anchor: meanRight ? 'start' : 'end', dx: meanRight ? 6 : -6, dy: 5, cls: 't-acc' });
+  D.line(med, 0, med, 3.2, 'c-thin');
+  D.text(med, 3.2, `중앙값 ${B.num(med)}`, { anchor: meanRight ? 'end' : 'start', dx: meanRight ? -6 : 6, dy: 5 });
+  // 점: 같은 값은 위로 쌓는다
+  const seen = {};
+  vals.forEach(o => { const k = seen[o.v] = (seen[o.v] || 0) + 1; D.point(o.v, 0.5 * k, o.me ? 'p-acc' : 'p-ink', 4.5); });
+  // 받침점(평균)
+  const mx = D.X(mean);
+  C.raw(`<path class="p-acc" d="M${mx} ${y0 + 1} L${mx - 8} ${y0 + 15} L${mx + 8} ${y0 + 15} Z"/>`);
+  C.done();
+
+  $('mean1').textContent = B.num(mean);
+  $('med1').textContent = B.num(med);
+  const modeTxt = modes.length ? modes.join(', ') + ' cm' : '없음';
+  $('mode1').innerHTML = modes.length ? `<span class="num">${modes.join(', ')}</span> cm이다` : '없다(모든 값이 한 번씩 나온다)';
+  $('cap1').innerHTML = `열 번째 값 ${M('x = ' + x)} (붉은 점). 평균 ${M(`(450 + ${x}) \\div 10 = ${B.texNum(mean)}`)}, 중앙값 ${M(B.texNum(med))}, 최빈값 ${modeTxt}. 위는 크기순으로 늘어놓은 열 개의 값, 아래는 수직선 위의 점이다. 삼각형(평균)은 점들이 균형을 이루는 받침점이다.`;
+}
+
+/* 그림 8.2  원자료 */
+const LAP = [28, 35, 19, 31, 24, 42, 27, 33, 12, 29, 36, 25, 31, 22, 47, 30, 26, 38, 15, 34, 28, 21, 40, 32, 25, 37, 18, 34, 23, 44];
+function fig2() {
+  const C = B.fig('fig2', { w: 640, h: 112 });
+  const F = C.panel({ x: [0, 10], y: [0, 3], box: [20, 4, 600, 102] });
+  LAP.forEach((v, i) => {
+    const c = i % 10, r = 2 - Math.floor(i / 10);
+    F.rect(c, r, c + 1, r + 1, 'c-thin');
+    F.text(c + 0.5, r + 0.5, String(v), { anchor: 'middle', dy: 6, cls: 't-lg' });
+  });
+  C.done();
+}
+
+/* 그림 8.3  줄기와 잎 그림 */
+function fig3() {
+  const sorted = [...LAP].sort((a, b) => a - b);
+  const C = B.fig('fig3', { w: 640, h: 214 });
+  const F = C.panel({ x: [0, 20], y: [0, 6], box: [20, 0, 600, 214] });
+  F.text(2, 5.35, '줄기', { anchor: 'middle', cls: 't-ko' });
+  F.text(3.6, 5.35, '잎', { cls: 't-ko' });
+  F.line(0.8, 5.0, 16.4, 5.0, 'c-thin');
+  F.line(3, 5.0, 3, 0.75, 'c-thin');
+  [1, 2, 3, 4].forEach((stem, k) => {
+    const y = 4.45 - k * 1.0;
+    const leaves = sorted.filter(v => Math.floor(v / 10) === stem).map(v => v % 10);
+    F.text(2, y, String(stem), { anchor: 'middle', dy: 6, cls: 't-lg' });
+    leaves.forEach((l, i) => F.text(3.9 + i * 1.0, y, String(l), { anchor: 'middle', dy: 6, cls: 't-lg' }));
+    F.text(16.4, y, `(${leaves.length})`, { anchor: 'end', dy: 5, cls: 't-mut' });
+  });
+  F.text(19.6, 0.3, '1 | 2 는 12초', { anchor: 'end', cls: 't-mut' });
+  C.done();
+}
+
+/* 그림 8.4  계급의 크기와 히스토그램 */
+function freq(h) {
+  const out = [];
+  for (let a = 10; a <= 47; a += h) out.push({ a, b: a + h, f: LAP.filter(v => v >= a && v < a + h).length });
+  return out;
+}
+function fig4() {
+  const h = S.h, cl = freq(h), last = cl[cl.length - 1];
+  const C = B.fig('fig4', { w: 640, h: 340 });
+  const F = C.panel({ x: [0, 66], y: [0, 14], box: [40, 14, 580, 284] });
+  const xt = h >= 4 ? cl.map(c => c.a).concat([last.b]) : [10, 20, 30, 40, 50];
+  F.axes({ xticks: xt, yticks: [2, 4, 6, 8, 10, 12], grid: false, xlabel: '시간(초)', ylabel: '도수(대)' });
+  cl.forEach(c => F.rect(c.a, 0, c.b, c.f, 'shape'));
+  const pts = [[cl[0].a - h / 2, 0], ...cl.map(c => [(c.a + c.b) / 2, c.f]), [last.b + h / 2, 0]];
+  C.raw(`<path class="c-main" d="${pts.map((p, i) => (i ? 'L' : 'M') + F.X(p[0]).toFixed(1) + ' ' + F.Y(p[1]).toFixed(1)).join(' ')}"/>`);
+  pts.forEach(p => F.point(p[0], p[1], 'p-acc', 3.2));
+  if (h >= 2) cl.forEach(c => { if (c.f) F.text((c.a + c.b) / 2, c.f, String(c.f), { anchor: 'middle', dy: -9, cls: 't-mut' }); });
+  C.done();
+
+  const fmax = Math.max(...cl.map(c => c.f));
+  const tops = cl.filter(c => c.f === fmax).map(c => `${c.a}초 이상 ${c.b}초 미만`);
+  $('nc4').textContent = cl.length;
+  $('top4').textContent = tops.length > 1 ? `${tops.join('과 ')} (각각 ${fmax}대)` : `${tops[0]} (${fmax}대)`;
+  $('cap4').innerHTML = `계급의 크기 ${h}초, 계급 ${cl.length}개 (10초부터 ${h}초 간격). 직사각형 넓이의 합 ${M(`${h} \\times 30 = ${h * 30}`)} 은 붉은 도수분포다각형과 가로축으로 둘러싸인 부분의 넓이와 같다.`;
+}
+
+/* 그림 8.5  넓이가 같은 이유 */
+function fig5() {
+  const C = B.fig('fig5', { w: 640, h: 250 });
+  const F = C.panel({ x: [0, 6], y: [0, 8.4], box: [170, 12, 300, 210] });
+  const P = pts => pts.map((p, i) => (i ? 'L' : 'M') + F.X(p[0]).toFixed(1) + ' ' + F.Y(p[1]).toFixed(1)).join(' ') + ' Z';
+  F.line(0, 0, 6, 0, 'axis');
+  F.rect(1, 0, 3, 3, 'shape');
+  F.rect(3, 0, 5, 7, 'shape');
+  C.raw(`<path d="${P([[2, 3], [3, 3], [3, 5]])}" style="fill:var(--accent);fill-opacity:.55;stroke:var(--accent);stroke-width:1.2"/>`);
+  C.raw(`<path d="${P([[3, 5], [3, 7], [4, 7]])}" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3"/>`);
+  F.line(1.3, 1.6, 2, 3, 'c-ref'); F.line(4, 7, 4.5, 8, 'c-ref');
+  F.line(2, 3, 4, 7, 'c-main');
+  F.point(2, 3, 'p-acc', 4); F.point(4, 7, 'p-acc', 4); F.point(3, 5, 'p-ring', 4.5);
+  F.text(2.45, 4.4, '더해지는 삼각형', { anchor: 'end', dx: -6 });
+  F.text(5, 6.2, '빠지는 삼각형', { dx: 10 });
+  C.raw(`<line class="c-thin" x1="${F.X(5) + 8}" y1="${F.Y(6.2) - 4}" x2="${F.X(3.75)}" y2="${F.Y(6.55)}"/>`);
+  F.text(2, 0, '계급의 크기', { anchor: 'middle', dy: 18, cls: 't-mut' });
+  F.line(1, 0, 3, 0, 'c-thin');
+  C.done();
+}
+
+/* 그림 8.6  상대도수로 비교하기 */
+const JL = [40, 60, 80, 100, 120, 140];                    // 계급의 시작 (크기 20)
+const JA = [1, 3, 6, 8, 5, 2];                             // 1반 25명
+const JR = [0.05, 0.15, 0.30, 0.25, 0.15, 0.10];           // 1학년 전체의 상대도수
+function poly(F, ys, cls) {
+  const pts = [[30, 0], ...JL.map((a, i) => [a + 10, ys[i]]), [170, 0]];
+  return `<path class="${cls}" d="${pts.map((p, i) => (i ? 'L' : 'M') + F.X(p[0]).toFixed(1) + ' ' + F.Y(p[1]).toFixed(1)).join(' ')}"/>`;
+}
+function fig6() {
+  const { n, t } = S;
+  const JB = JR.map(r => Math.round(r * n));
+  const RA = JA.map(f => f / 25), RB = JB.map(f => f / n);
+  JB.forEach((f, i) => { $('bc' + i).textContent = f; });
+  $('bct').textContent = n;
+
+  const C = B.fig('fig6', { w: 640, h: 320 });
+  const xt = [40, 80, 120, 160];
+  // 왼쪽: 도수
+  const L = C.panel({ x: [20, 186], y: [0, 130], box: [44, 34, 250, 238] });
+  L.axes({ xticks: xt, yticks: [20, 40, 60, 80, 100, 120], grid: false, xlabel: '회', ylabel: ' ' });
+  L.text(20, 130, '도수', { anchor: 'middle', dy: -12, cls: 't-lg' });
+  C.raw(poly(L, JB, 'c-main'));
+  C.raw(poly(L, JA, 'c-ink'));
+  JL.forEach((a, i) => { L.point(a + 10, JB[i], 'p-acc', 3); L.point(a + 10, JA[i], 'p-ink', 3); });
+  // 범례: 꺾은선과 겹치지 않는 오른쪽 위
+  L.line(126, 120, 138, 120, 'c-main'); L.text(138, 120, `1학년 ${n}명`, { dx: 5, dy: 4, cls: 't-acc' });
+  L.line(126, 106, 138, 106, 'c-ink'); L.text(138, 106, '1반 25명', { dx: 5, dy: 4 });
+  // 오른쪽: 상대도수
+  const R = C.panel({ x: [20, 186], y: [0, 0.4], box: [376, 34, 250, 238] });
+  R.axes({ xticks: xt, yticks: [0.1, 0.2, 0.3], grid: false, xlabel: '회', ylabel: ' ' });
+  R.text(20, 0.4, '상대도수', { anchor: 'middle', dy: -12, cls: 't-lg' });
+  R.vline(t, 'guide');
+  C.raw(poly(R, RB, 'c-main'));
+  C.raw(poly(R, RA, 'c-ink'));
+  JL.forEach((a, i) => {
+    const on = a >= t;
+    R.point(a + 10, RB[i], on ? 'p-ring' : 'p-acc', on ? 4.5 : 3);
+    R.point(a + 10, RA[i], 'p-ink', on ? 4.5 : 3);
+  });
+  R.text(110, 0.32, '1반', { dx: 6, dy: -8 });
+  R.text(90, 0.30, '1학년', { anchor: 'end', dx: -6, dy: -8, cls: 't-acc' });
+  R.text(t, 0.4, `${t}회 이상 →`, { dx: 5, dy: 10, cls: 't-acc' });
+  C.done();
+
+  const ca = JA.filter((f, i) => JL[i] >= t).reduce((s, f) => s + f, 0);
+  const cb = JB.filter((f, i) => JL[i] >= t).reduce((s, f) => s + f, 0);
+  const ra = ca / 25, rb = cb / n;
+  $('ca6').textContent = ca; $('cb6').textContent = cb;
+  $('ra6').textContent = B.num(ra); $('rb6').textContent = B.num(rb);
+  $('cmp6').textContent = Math.abs(ra - rb) < 1e-9 ? '비율이 같다.'
+    : ra > rb ? '비율은 1반이 더 높다.' : '비율은 1학년 전체가 더 높다.';
+  $('cap6').innerHTML = `왼쪽은 도수, 오른쪽은 상대도수로 그린 도수분포다각형. 먹색은 1반(25명), 붉은색은 1학년 전체(${n}명). 오른쪽 그림에서 굵은 점은 ${t}회 이상인 계급이다. 1학년 학생 수를 바꾸어도 오른쪽 그림은 변하지 않는다.`;
+}
+
+fig2(); fig3(); fig5();
+B.live(S, () => { fig1(); fig4(); fig6(); });
+</script>
+</body>
+</html>

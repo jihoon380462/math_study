@@ -10,7 +10,18 @@
   const ROMAN = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ', 'Ⅷ', 'Ⅸ', 'Ⅹ', 'Ⅺ', 'Ⅻ'];
   const KEY = 'mathbook.last';
   const SEEN_KEY = 'mathbook.seen';   // 한 번이라도 연 장의 file 목록
-  const seen = (() => { try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]')); } catch (e) { return new Set(); } })();
+  const seen = (() => {
+    let list = [];
+    try {
+      list = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]');
+      // 이 기능 전부터 남아 있던 '마지막으로 읽던 장' 기록도 본 장으로 친다
+      const last = JSON.parse(localStorage.getItem('mathbook.last') || 'null');
+      if (last && last.file) list.push(last.file.split('#')[0]);
+    } catch (e) { }
+    return new Set(list);
+  })();
+  // '뒤로 가기'로 돌아오면 브라우저가 예전 화면을 그대로 보여 주므로, 그때는 새로 그린다
+  addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
   const seenCls = file => seen.has(file) ? ' seen' : '';
   function markSeen(file) {
     if (seen.has(file)) return;

@@ -340,6 +340,8 @@
     if (list) list.innerHTML = volumesHTML(null);
     const stat = document.getElementById('stat');
     if (stat) stat.textContent = `완성 ${readyCh} / ${totalCh}장`;
+    const vc = document.getElementById('volcount');
+    if (vc) vc.textContent = `전 ${C.length}권`;
     const r = document.getElementById('resume');
     if (!r) return;
     let last = null;
@@ -356,6 +358,30 @@
     }
   }
 
+  /* ================= 전체 커리큘럼 ================= */
+  function curriculumPage() {
+    const root = document.getElementById('curr');
+    if (!root) return;
+    const robotN = flat.filter(x => x.ch.robot).length;
+    const stat = document.getElementById('cvstat');
+    if (stat) stat.textContent = `전 ${C.length}권 ${totalCh}장 · 완성 ${readyCh}장 · 로봇공학과 바로 이어지는 장 ${robotN}개`;
+    root.innerHTML = C.map(v => `
+      <section class="cv-vol">
+        <div class="cv-vh"><span class="vn">VOL. ${v.vol}</span><h3>제${v.vol}권 ${esc(v.title)}</h3><small>${v.chapters.length}장</small></div>
+        ${v.chapters.map((c, i) => `
+          <div class="cv-ch${c.file ? ' ready' : ''}${c.robot ? ' has-robot' : ''}">
+            <div class="r">${ROMAN[i]}</div>
+            <div>
+              <div class="t">${c.file ? `<a href="${href(c.file)}">${esc(c.title)}</a><span class="rd">읽기</span>` : esc(c.title)}</div>
+              ${c.secs ? `<div class="s">${c.secs.map(x => `<span>${esc(x)}</span>`).join(' ')}</div>` : ''}
+              ${c.robot ? `<div class="rb">${esc(c.robot)}</div>` : ''}
+            </div>
+          </div>`).join('')}
+      </section>`).join('');
+    const f = document.getElementById('robotOnly');
+    if (f) f.onchange = () => body.classList.toggle('robot-only', f.checked);
+  }
+
   /* ================= 수식 · 시작 ================= */
   function renderMath() {
     if (window.renderMathInElement) {
@@ -369,6 +395,7 @@
 
   renderMath();
   if (body.dataset.page === 'home') homePage();
+  else if (body.dataset.page === 'curriculum') curriculumPage();
   else chapterPage();
 
   window.Book = { num, texNum, texCoef, texTerm, texStd, texGen, tex, svgMath, live, fig, ROMAN };

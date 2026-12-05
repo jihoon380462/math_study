@@ -238,3 +238,31 @@ details.ex .ans{margin:10px 0 0 52px; padding:10px 16px; background:var(--paper-
 .resume b{display:block; font-size:20px; margin:4px 0 2px}
 .resume span{font-size:14px; color:var(--muted)}
 .resume:hover span{color:var(--rule)}
+
+/* ---------- 전체 커리큘럼 ---------- */
+.cv-top{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid var(--ink); padding-bottom:18px}
+.cv-top h1{font-size:56px; font-weight:900; margin:0; letter-spacing:-.02em; line-height:1.1}
+.cv-top .home{font-size:14px; text-decoration:none; color:var(--ink-soft)}
+.cv-top .home:hover{color:var(--accent)}
+.cv-intro{display:grid; grid-template-columns:1fr auto; gap:40px; align-items:end; margin:22px 0 10px}
+.cv-intro p{margin:0; color:var(--ink-soft); font-size:16px}
+.cv-filter{font-size:14px; color:var(--ink-soft); display:flex; gap:8px; align-items:center; cursor:pointer; white-space:nowrap; user-select:none}
+.cv-filter input{accent-color:var(--accent); width:16px; height:16px}
+.cv-vol{margin-top:60px}
+.cv-vh{display:flex; align-items:baseline; gap:18px; border-bottom:1px solid var(--ink); padding-bottom:10px}
+.cv-vh .vn{font-family:var(--math); color:var(--muted); font-size:15px; letter-spacing:.08em; width:80px}
+.cv-vh h3{margin:0; font-size:26px; font-weight:900}
+.cv-vh small{font-size:14px; color:var(--muted); margin-left:auto}
+.cv-ch{display:grid; grid-template-columns:80px 1fr; gap:0 0; padding:14px 0 12px; border-bottom:1px solid var(--rule)}
+.cv-ch .r{font-family:var(--serif); color:var(--muted); font-size:17px; line-height:1.6}
+.cv-ch .t{font-weight:700; font-size:18px; line-height:1.5}
+.cv-ch .t a{text-decoration:none; border-bottom:1px solid var(--accent)}
+.cv-ch .t a:hover{color:var(--accent)}
+.cv-ch .t .rd{font-size:11px; letter-spacing:.2em; color:var(--accent); font-weight:700; margin-left:10px}
+.cv-ch .s{font-size:14.5px; color:var(--ink-soft); line-height:1.75; margin-top:2px}
+.cv-ch .s span{white-space:nowrap}
+.cv-ch .s span:not(:last-child)::after{content:" ·"; color:var(--rule)}
+.cv-ch .rb{font-size:13.5px; color:var(--accent); margin-top:4px}
+.cv-ch .rb::before{content:"로봇 ▸ "; font-weight:700; letter-spacing:.05em}
+.cv-ch.ready .r{color:var(--accent)}
+body.robot-only .cv-ch:not(.has-robot){display:none}

@@ -13,12 +13,13 @@
 ## 구성
 
 ```
-index.html                  첫 화면: 표지, 이어 읽기, 전 9권 목차
+index.html                  첫 화면: 표지, 이어 읽기, 전 10권 목차
+curriculum.html             전체 커리큘럼: 장마다 다루는 절과 로봇공학과의 연결
 chapters/
   3-4-quadratic.html        제3권 Ⅳ 이차함수 (완성)
   _template.html            새 장을 만들 때 복사할 틀
 assets/
-  curriculum.js             전 9권 목차 데이터 (장을 쓰면 여기에 file 을 적는다)
+  curriculum.js             전 10권 87장 커리큘럼 데이터 (장을 쓰면 여기에 file 을 적는다)
   book.css                  책 디자인 (색, 서체, 여백 주석, 그림, 목차 …)
   book.js                   책머리 · 목차 · 쪽 넘김 · 읽던 곳 저장 · 수식 렌더링 · 그림/숫자 끌기 도구
   vendor/katex/             KaTeX 0.19.1 (MIT)

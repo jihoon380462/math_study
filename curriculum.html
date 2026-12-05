@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>전체 커리큘럼 · 수학의 길</title>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body data-page="curriculum">
+<div class="wrap" style="padding-top:80px">
+  <div class="cv-top">
+    <h1>전체 커리큘럼</h1>
+    <a class="home" href="index.html">← 첫 화면</a>
+  </div>
+  <div class="cv-intro">
+    <p><span id="cvstat"></span><br>중·고등 부분은 2022 개정 교육과정 순서를 따르고, 대학 부분은 로봇공학(기구학 · 동역학 · 제어 · 추정)에 필요한 것만 골랐다.</p>
+    <label class="cv-filter"><input type="checkbox" id="robotOnly">로봇공학과 이어지는 장만 보기</label>
+  </div>
+  <div id="curr"></div>
+</div>
+<script src="assets/curriculum.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

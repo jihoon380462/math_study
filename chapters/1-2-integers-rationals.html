@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>정수와 유리수 · 제1권 Ⅱ · 수학의 길</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+<div class="wrap">
+
+  <section class="opener">
+    <div class="numeral"></div>
+    <div>
+      <div class="label"></div>
+      <h1>부호가 있는 수,<br>정수와 유리수</h1>
+      <p class="epigraph">영하 5도, 지하 2층, 해수면 아래 30 m.<br>기준보다 모자란 쪽까지 수로 나타내려면 수에 방향이 있어야 한다. 이 장은 수직선을 0의 왼쪽으로 넓히는 이야기다.</p>
+      <div class="objectives">
+        <div class="t">이 장의 목표</div>
+        <ol>
+          <li>양수와 음수, 정수와 유리수의 뜻을 알고 수를 분류할 수 있다.</li>
+          <li>수를 수직선 위에 나타내고, 절댓값을 원점으로부터의 거리로 설명할 수 있다.</li>
+          <li>수직선과 절댓값으로 수의 대소를 판단하고 부등호로 나타낼 수 있다.</li>
+          <li>유리수의 사칙계산을 하고, 부호의 규칙이 왜 그렇게 되는지 설명할 수 있다.</li>
+        </ol>
+        <div class="t" style="margin-top:16px">먼저 알고 오면 좋은 것</div>
+        초등학교의 분수·소수의 사칙계산 (약분, 통분, 분수의 나눗셈) &nbsp;·&nbsp; 제1권 Ⅰ 소인수분해 (최소공배수로 통분하기)
+      </div>
+    </div>
+  </section>
+
+  <article class="text">
+
+    <!-- ===================== 2.1 ===================== -->
+    <h2 data-sec="2.1"><span class="no">2.1</span>양수와 음수</h2>
+    <p>온도계의 0℃는 물이 어는 온도다. 이보다 5도 높으면 영상 5도, 5도 낮으면 영하 5도라고 한다. 둘 다 '5도'지만 뜻은 정반대다. 해발 300 m와 해저 300 m, 지상 2층과 지하 2층, 1000원의 이익과 1000원의 손해도 마찬가지다. 이런 양은 크기만으로는 나타낼 수 없고, 기준에서 <b>어느 쪽으로</b> 떨어져 있는지를 함께 말해야 한다.</p>
+    <p>수학에서는 기준을 0으로 잡고, 한쪽 방향에는 <b>양의 부호</b> \(+\)를, 반대 방향에는 <b>음의 부호</b> \(-\)를 붙여 이 차이를 나타낸다. 영상 5도는 \(+5\)℃, 영하 5도는 \(-5\)℃이다. 지상 2층을 \(+2\)층이라 하면 지하 2층은 \(-2\)층이다.</p>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>0보다 큰 수를 <b>양수</b>, 0보다 작은 수를 <b>음수</b>라 한다. 양수에는 양의 부호 \(+\)를, 음수에는 음의 부호 \(-\)를 붙여 \(+3,\ +\tfrac{1}{2},\ -4,\ -0.7\) 처럼 쓴다. <b>0은 양수도 음수도 아니다.</b></p>
+    </div>
+    <aside class="sn"><b>\(+\)는 생략해도 된다</b><br>\(+3\)은 그냥 \(3\)으로 써도 같은 수다. 그동안 써 온 자연수와 분수는 사실 모두 양수였던 셈이다. 그러나 음수의 \(-\)는 생략할 수 없다.</aside>
+    <p>부호 \(+, -\)는 덧셈·뺄셈 기호와 모양이 같다. 우연이 아니다. 2.4절에서 '\(-5\)라는 수'와 '5를 빼는 일'이 사실 같은 이야기라는 것을 보게 된다. 그때까지는 부호가 붙은 수를 덧셈·뺄셈 기호와 구별하기 위해 \((+3),\ (-5)\) 처럼 괄호로 묶어 쓰기도 한다.</p>
+
+    <h3>정수</h3>
+    <p>자연수 \(1, 2, 3, \dots\) 은 양수이므로 \(+1, +2, +3, \dots\) 으로도 쓸 수 있다. 이것을 <b>양의 정수</b>라 한다. 자연수에 음의 부호를 붙인 \(-1, -2, -3, \dots\) 은 <b>음의 정수</b>이다. 양의 정수, 0, 음의 정수를 통틀어 <b>정수</b>라 한다.</p>
+    \[ \dots,\ -3,\ -2,\ -1,\quad 0,\quad +1,\ +2,\ +3,\ \dots \]
+    <aside class="sn"><span class="tag">역사</span>약 2000년 전에 정리된 중국의 『구장산술』은 이미 음수를 계산에 썼고, 3세기 유휘(劉徽)는 그 주석에서 붉은 산가지로 양수를, 검은 산가지로 음수를 나타낸다고 적었다. 유럽에서는 17세기의 데카르트조차 방정식의 음수 근을 '거짓 근'이라 불렀다.</aside>
+    <p>정수가 있으면 지하 3층, 3점 감점, 3칸 뒤로 같은 것을 셀 수 있다. 하지만 '영하 2.5도'나 '해저 \(\tfrac{3}{4}\) km'는 정수로 나타낼 수 없다. 분수까지 부호를 붙여 넓혀야 한다.</p>
+
+    <h3>유리수</h3>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>분자와 분모가 모두 정수이고 분모가 0이 아닌 분수로 나타낼 수 있는 수를 <b>유리수</b>라 한다.</p>
+      \[ \frac{a}{b} \]
+      <p style="text-align:center">(단, \(a,\ b\)는 정수이고 \(b \neq 0\))</p>
+      <p>0보다 큰 유리수를 <b>양의 유리수</b>, 0보다 작은 유리수를 <b>음의 유리수</b>라 한다.</p>
+    </div>
+    <p>\(+\tfrac{2}{3}\) 은 유리수이다. \(-0.5\) 도 \(-\tfrac{1}{2}\) 로 쓸 수 있으니 유리수이다. 정수도 \(3 = \tfrac{3}{1}\), \(-4 = \tfrac{-4}{1}\), \(0 = \tfrac{0}{1}\) 처럼 분수로 쓸 수 있으므로 <b>모든 정수는 유리수</b>이다. 이 관계를 그림으로 나타내면 다음과 같다.</p>
+    <figure>
+      <svg id="fig1"></svg>
+      <figcaption><b>그림 2.1</b>유리수의 분류. 정수는 유리수 안에 들어 있는 작은 집단이다. \(\tfrac{12}{4}\) 처럼 분수 모양이어도 계산하면 \(3\)이 되는 수는 정수이다.</figcaption>
+    </figure>
+    <aside class="sn"><span class="tag">로봇공학으로 가는 길</span>로봇의 바퀴나 관절 모터에는 회전량을 세는 <b>엔코더</b>가 달려 있다. 정해 둔 방향으로 돌면 눈금 수가 늘고, 반대로 돌면 줄어든다. 그래서 기준 위치보다 뒤로 가면 엔코더 값은 \(-1200\) 같은 음의 정수가 된다. 제10권 Ⅺ장 「이동 로봇의 기구학」의 오도메트리는 이 값으로 로봇의 위치를 계산한다.</aside>
+    <p>분류할 때 주의할 점은 <b>겉모양이 아니라 값</b>을 보는 것이다. \(\tfrac{12}{4}\) 는 분수 모양이지만 \(3\)과 같으므로 양의 정수이고, \(-\tfrac{6}{2}\) 는 \(-3\)이므로 음의 정수이다. 반대로 \(2.5\), \(-\tfrac{7}{4}\) 는 어떻게 고쳐 써도 정수가 되지 않으므로 <b>정수가 아닌 유리수</b>이다.</p>
+
+    <!-- ===================== 2.2 ===================== -->
+    <h2 data-sec="2.2"><span class="no">2.2</span>수직선과 절댓값</h2>
+    <p>초등학교에서는 직선 위에 0, 1, 2, … 를 같은 간격으로 찍어 자연수를 나타냈다. 이 직선을 0의 왼쪽으로도 늘리면 음수를 위한 자리가 생긴다.</p>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>직선 위에 기준이 되는 점을 잡아 0을 대응시키고, 같은 간격으로 오른쪽에는 양수를, 왼쪽에는 음수를 대응시킨 직선을 <b>수직선</b>이라 한다. 0에 대응하는 점을 <b>원점</b>이라 하고 \(\mathrm{O}\)로 나타낸다.</p>
+    </div>
+    <p>정수뿐 아니라 모든 유리수를 수직선 위의 점으로 나타낼 수 있다. \(-2.5\) 는 \(-3\)과 \(-2\)의 한가운데, \(+\tfrac{4}{3}\) 은 \(1\)과 \(2\) 사이를 셋으로 나눈 첫 번째 눈금에 있다. 이렇게 보면 수 하나는 두 가지 정보를 담고 있다. <b>부호</b>는 원점의 어느 쪽인지를, 부호를 뗀 나머지는 원점에서 <b>얼마나 멀리</b> 있는지를 말한다. 뒤의 것에 이름을 붙이자.</p>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>수직선 위에서 원점과 어떤 수를 나타내는 점 사이의 거리를 그 수의 <b>절댓값</b>이라 한다. 수 \(a\)의 절댓값을 기호로 \(|a|\) 와 같이 나타낸다.</p>
+    </div>
+    <aside class="sn hint">← 붉은 숫자를 좌우로 끌어 보세요 →<br><span style="color:var(--ink-soft)">본문 속 붉은 점선 숫자는 모두 이렇게 바꿀 수 있다. 클릭한 뒤 ← → 키로도 바뀐다.</span></aside>
+    <p>아래 그림에서 수를 <span class="scrub" data-var="x2" data-min="-7" data-max="7" data-step="0.5"></span> 로 바꾸어 보라. 붉은 점이 그 수이고, 위쪽 붉은 선분의 길이가 절댓값이다. 빈 점은 부호만 반대인 수인데, 아래쪽 회색 선분과 길이가 늘 같다.</p>
+    <figure>
+      <svg id="fig2"></svg>
+      <figcaption><b>그림 2.2</b><span id="cap2"></span></figcaption>
+    </figure>
+    <aside class="sn"><span class="tag">자주 하는 실수</span>\(\lvert -5 \rvert = -5\) 라고 쓰는 실수가 많다. 절댓값은 <b>거리</b>이고, 거리는 음수일 수 없다. \(\lvert -5 \rvert = 5\) 이다.</aside>
+    <p>그림을 움직여 보았다면 다음을 확인했을 것이다.</p>
+    <ul class="plain">
+      <li>양수와 음수의 절댓값은 부호를 떼어 낸 수이다. \(\lvert +3 \rvert = 3,\ \ \lvert -3 \rvert = 3,\ \ \lvert -\tfrac{2}{5} \rvert = \tfrac{2}{5}\).</li>
+      <li>\(|0| = 0\) 이다. 0은 원점 그 자체이기 때문이다. 0이 아닌 수의 절댓값은 언제나 양수이다.</li>
+      <li>절댓값이 \(3\)인 수는 \(+3\)과 \(-3\) 두 개다. 원점에서 거리가 3인 점은 오른쪽과 왼쪽에 하나씩 있다.</li>
+      <li>원점에서 멀리 떨어질수록 절댓값이 크다.</li>
+    </ul>
+    <aside class="sn"><b>이름과 기호</b><br>'절댓값'은 영어 absolute value를 옮긴 말이다. 부호, 곧 방향을 떼어 낸 '크기 그 자체'라는 뜻으로 읽으면 된다. 세로 막대 기호 \(|a|\) 는 19세기 독일의 바이어슈트라스가 쓰기 시작했다.</aside>
+    <p>절댓값 덕분에 수를 '방향 + 크기'로 나누어 생각할 수 있다. \(-3\) 은 '왼쪽으로 3', \(+3\) 은 '오른쪽으로 3'이다. 이 관점은 다음 두 절에서 대소를 비교하고 덧셈을 할 때 그대로 쓰인다.</p>
+
+    <!-- ===================== 2.3 ===================== -->
+    <h2 data-sec="2.3"><span class="no">2.3</span>수의 대소 관계</h2>
+    <p>자연수에서는 수직선의 오른쪽에 있는 수가 더 컸다. 음수까지 넓힌 수직선에서도 이 약속을 그대로 지킨다. <b>수직선 위에서 오른쪽에 있는 수가 왼쪽에 있는 수보다 크다.</b> 기온으로 말하면 \(-2\)℃가 \(-5\)℃보다 따뜻하다는 뜻이다.</p>
+    <p>두 수 \(a =\) <span class="scrub" data-var="ca" data-min="-6" data-max="6" data-step="0.5"></span>, \(b =\) <span class="scrub" data-var="cb" data-min="-6" data-max="6" data-step="0.5"></span> 를 바꾸어 가며 비교해 보라.</p>
+    <figure>
+      <svg id="fig3"></svg>
+      <figcaption><b>그림 2.3</b><span id="cap3"></span></figcaption>
+    </figure>
+    <aside class="sn"><span class="tag">자주 하는 실수</span>\(-5\)와 \(-2\) 중 '5가 더 크니까 \(-5\)가 크다'고 생각하기 쉽다. 음수에서는 절댓값이 클수록 원점에서 <b>왼쪽으로</b> 멀어지므로 오히려 작다. \(-5 &lt; -2\).</aside>
+    <p>'오른쪽이 크다'는 약속 하나에서 다음 규칙이 모두 나온다.</p>
+    <div class="def">
+      <div class="label">수의 대소 관계</div>
+      <ul class="plain">
+        <li>음수 \(&lt;\) 0 \(&lt;\) 양수. 음수는 원점의 왼쪽, 양수는 오른쪽에 있다.</li>
+        <li>양수끼리는 절댓값이 큰 수가 크다. 원점에서 오른쪽으로 멀수록 크다.</li>
+        <li>음수끼리는 절댓값이 큰 수가 <b>작다</b>. 원점에서 왼쪽으로 멀수록 작다.</li>
+      </ul>
+    </div>
+    <p>분수끼리는 통분해서 절댓값을 비교한다. \(-\tfrac{2}{3}\) 과 \(-\tfrac{3}{4}\) 을 비교하면 \(\tfrac{2}{3} = \tfrac{8}{12}\), \(\tfrac{3}{4} = \tfrac{9}{12}\) 이므로 \(\left|-\tfrac{3}{4}\right|\) 가 더 크다. 음수끼리는 절댓값이 큰 쪽이 작으므로 \(-\tfrac{3}{4} &lt; -\tfrac{2}{3}\) 이다.</p>
+
+    <h3>부등호로 나타내기</h3>
+    <p>두 수의 대소는 부등호 \(&lt;,\ &gt;,\ \le,\ \ge\) 로 나타낸다. 수가 하나로 정해지지 않고 어떤 범위에 있다는 것을 말할 때 특히 쓸모가 있다. \(x\)가 어떤 수일 때, 같은 뜻을 여러 가지 말로 표현할 수 있다.</p>
+    <table class="sum">
+      <thead><tr><th>부등호</th><th>읽는 법</th><th>같은 뜻의 다른 말</th></tr></thead>
+      <tbody>
+        <tr><td>\(x &gt; 2\)</td><td>\(x\)는 2보다 크다</td><td>\(x\)는 2 초과이다</td></tr>
+        <tr><td>\(x &lt; 2\)</td><td>\(x\)는 2보다 작다</td><td>\(x\)는 2 미만이다</td></tr>
+        <tr><td>\(x \ge 2\)</td><td>\(x\)는 2보다 크거나 같다</td><td>\(x\)는 2 이상이다 · 2보다 작지 않다</td></tr>
+        <tr><td>\(x \le 2\)</td><td>\(x\)는 2보다 작거나 같다</td><td>\(x\)는 2 이하이다 · 2보다 크지 않다</td></tr>
+      </tbody>
+    </table>
+    <aside class="sn"><b>'이상'과 '초과'</b><br>'2 이상'에는 2가 들어가고 '2 초과'에는 들어가지 않는다. 수직선에서는 들어가는 끝을 채운 점(●)으로, 들어가지 않는 끝을 빈 점(○)으로 그린다.</aside>
+    <p>예를 들어 '\(x\)는 \(-1\)보다 크고 3보다 크지 않다'는 \(-1 &lt; x \le 3\) 이다. 수직선에 나타내면 그림 2.4와 같다. 이 범위에 있는 <b>정수</b>는 \(0, 1, 2, 3\) 의 네 개다. \(-1\)은 들어가지 않고 3은 들어간다는 점에 주의하자.</p>
+    <figure>
+      <svg id="fig4"></svg>
+      <figcaption><b>그림 2.4</b>\(-1 &lt; x \le 3\). 왼쪽 끝 \(-1\)은 빈 점, 오른쪽 끝 3은 채운 점이다. 검은 점은 이 범위의 정수.</figcaption>
+    </figure>
+
+    <aside class="sn" style="margin-top:20px"><span class="tag">건너뛰어도 좋다</span>이 상자는 유리수가 수직선 위에 어떻게 퍼져 있는지를 미리 본다. 제2권 Ⅰ장 「유리수와 순환소수」와 제3권 Ⅰ장 「제곱근과 실수」에서 이어진다.</aside>
+    <div class="further">
+      <div class="label">한 걸음 더</div>
+      <h3>두 유리수 사이에는 무엇이 있을까</h3>
+      <p>\(-1\)과 \(3\) 사이의 정수는 \(0, 1, 2\) 의 세 개뿐이다. 정수는 수직선 위에 띄엄띄엄 놓여 있다. 유리수는 다르다. \(\tfrac{1}{3}\) 과 \(\tfrac{1}{2}\) 사이에는 두 수의 한가운데인 \(\tfrac{5}{12}\) 가 있다 \(\left(\tfrac{4}{12} &lt; \tfrac{5}{12} &lt; \tfrac{6}{12}\right)\). 다시 \(\tfrac{1}{3}\) 과 \(\tfrac{5}{12}\) 사이에도 한가운데가 있고, 이 일은 끝없이 계속된다. 그러므로 <b>서로 다른 두 유리수 사이에는 유리수가 무수히 많다</b>.</p>
+      <p>그렇다면 수직선은 유리수로 빈틈없이 채워져 있을까? 놀랍게도 그렇지 않다. 한 변의 길이가 1인 정사각형의 대각선 길이만큼 원점에서 오른쪽으로 간 점은, 어떤 분수로도 나타낼 수 없다. 수직선에는 유리수가 아닌 점이 있다. 이 점들의 이야기는 제3권 Ⅰ장에서 한다.</p>
+    </div>
+
+    <!-- ===================== 2.4 ===================== -->
+    <h2 data-sec="2.4"><span class="no">2.4</span>덧셈과 뺄셈</h2>
+    <p>수를 '방향과 크기'로 보면 덧셈은 수직선 위의 <b>이동</b>이 된다. 원점에서 출발해 첫 번째 수만큼 움직이고, 그 자리에서 두 번째 수만큼 또 움직인다. 양수를 더하면 오른쪽으로, 음수를 더하면 왼쪽으로, 그 수의 절댓값만큼 간다. 도착한 곳이 합이다.</p>
+    <p>두 수 \(a =\) <span class="scrub" data-var="pa" data-min="-6" data-max="6" data-step="1"></span>, \(b =\) <span class="scrub" data-var="pb" data-min="-6" data-max="6" data-step="1"></span> 를 바꾸어 가며 \(a + b\) 의 화살표를 따라가 보라.</p>
+    <figure>
+      <svg id="fig5"></svg>
+      <figcaption><b>그림 2.5</b>검은 화살표가 첫 번째 수, 붉은 화살표가 두 번째 수만큼의 이동이다. <span id="cap5"></span></figcaption>
+    </figure>
+    <aside class="sn"><span class="tag">뒤에서 다시</span>화살표를 꼬리에 머리를 이어 붙이는 이 덧셈은 제6권 Ⅷ장 「벡터」에서 평면과 공간의 화살표로 그대로 넓어진다. 로봇이 다루는 힘과 속도가 바로 그 화살표다.</aside>
+    <p>화살표 두 개가 <b>같은 방향</b>이면 이동이 이어지므로 거리가 더해진다. <b>반대 방향</b>이면 두 번째 이동이 첫 번째 이동을 되돌리므로 거리가 서로 깎인다. 남은 거리는 두 절댓값의 차이고, 방향은 더 길게 간 쪽을 따른다. 이것을 규칙으로 쓰면 다음과 같다.</p>
+    <div class="def">
+      <div class="label">두 수의 덧셈</div>
+      <ul class="plain">
+        <li><b>부호가 같은 두 수의 합</b>: 두 수의 절댓값의 합에 공통인 부호를 붙인다.<br>\((+3) + (+5) = +8,\quad (-3) + (-5) = -8\)</li>
+        <li><b>부호가 다른 두 수의 합</b>: 두 수의 절댓값의 차에 절댓값이 큰 수의 부호를 붙인다. 절댓값이 같으면 합은 0이다.<br>\((+3) + (-5) = -2,\quad (-3) + (+5) = +2,\quad (+4) + (-4) = 0\)</li>
+        <li>어떤 수에 0을 더하거나 0에 어떤 수를 더하면 그 수 자신이다.</li>
+      </ul>
+    </div>
+    <p>분수도 같다. 통분한 뒤 같은 규칙을 쓴다.</p>
+    \[ \left(-\frac{1}{2}\right) + \left(+\frac{1}{3}\right) = \left(-\frac{3}{6}\right) + \left(+\frac{2}{6}\right) = -\frac{1}{6} \]
+
+    <h3>덧셈의 계산 법칙</h3>
+    <p>이동의 순서를 바꾸어도, 어느 두 번을 먼저 묶어도 도착점은 같다. 그래서 자연수에서처럼 다음 법칙이 성립한다.</p>
+    \[ a + b = b + a, \qquad (a + b) + c = a + (b + c) \]
+    <p>앞의 것을 덧셈의 <b>교환법칙</b>, 뒤의 것을 <b>결합법칙</b>이라 한다. 여러 수를 더할 때는 양수끼리, 음수끼리 모으면 편하다.</p>
+    <div class="derive">
+      <span></span><span></span><span>\((+5) + (-8) + (+3) + (-2)\)</span><span class="n"></span>
+      <span></span><span>\(=\)</span><span>\(\{(+5) + (+3)\} + \{(-8) + (-2)\}\)</span><span class="n">교환법칙, 결합법칙</span>
+      <span></span><span>\(=\)</span><span>\((+8) + (-10)\)</span><span class="n">양수끼리, 음수끼리</span>
+      <span></span><span>\(=\)</span><span>\(-2\)</span><span class="n"></span>
+    </div>
+
+    <h3>뺄셈은 반대 방향의 덧셈</h3>
+    <p>\(5 - 3\) 은 무엇을 묻는가? '3에 얼마를 더하면 5가 되는가'이다. 뺄셈은 덧셈을 거꾸로 묻는 셈이다. 그러면 \(5 - (-2)\) 는 '\(-2\)에 얼마를 더하면 5가 되는가'가 되고, 수직선에서 \(-2\)에서 5까지 가려면 오른쪽으로 7만큼 가야 하므로 답은 \(+7\)이다.</p>
+    <p>같은 결론을 규칙의 흐름으로도 볼 수 있다. 빼는 수를 1씩 줄여 보자.</p>
+    <div class="derive">
+      <span>\(5 - 3\)</span><span>\(=\)</span><span>\(2\)</span><span class="n"></span>
+      <span>\(5 - 2\)</span><span>\(=\)</span><span>\(3\)</span><span class="n">빼는 수가 1 줄면</span>
+      <span>\(5 - 1\)</span><span>\(=\)</span><span>\(4\)</span><span class="n">답은 1 커진다</span>
+      <span>\(5 - 0\)</span><span>\(=\)</span><span>\(5\)</span><span class="n"></span>
+      <span>\(5 - (-1)\)</span><span>\(=\)</span><span>\(\color{#b5361b}{6}\)</span><span class="n">같은 흐름을 이어 가면</span>
+      <span>\(5 - (-2)\)</span><span>\(=\)</span><span>\(\color{#b5361b}{7}\)</span><span class="n">\(= 5 + (+2)\)</span>
+    </div>
+    <p>\(-2\)를 빼는 것과 \(+2\)를 더하는 것의 결과가 같다. 일반적으로 다음이 성립한다.</p>
+    <div class="def">
+      <div class="label">두 수의 뺄셈</div>
+      <p>빼는 수의 부호를 바꾸어 더한다.</p>
+      \[ a - b = a + (-b) \tag{2.1} \]
+    </div>
+    <p>왜 언제나 그런지 확인하자. \(a - b\) 는 '\(b\)에 더해서 \(a\)가 되는 수'이다. 그런데 \(b\)에 \(a + (-b)\) 를 더하면 교환법칙과 결합법칙에 의해</p>
+    \[ b + \{a + (-b)\} = a + \{b + (-b)\} = a + 0 = a \]
+    <p>가 된다. 곧 \(a + (-b)\) 가 바로 그 수이다. 아래 그림의 위쪽은 '\(b\)에서 \(a\)까지 가는 화살표'로 본 뺄셈이고, 아래쪽은 '\(a\)에 \(-b\)를 더한' 덧셈이다. \(a =\) <span class="scrub" data-var="sa" data-min="-6" data-max="6" data-step="1"></span>, \(b =\) <span class="scrub" data-var="sb" data-min="-6" data-max="6" data-step="1"></span> 를 바꾸어도 두 붉은 화살표의 길이와 방향은 언제나 같다.</p>
+    <figure>
+      <svg id="fig6"></svg>
+      <figcaption><b>그림 2.6</b><span id="cap6"></span></figcaption>
+    </figure>
+    <aside class="sn"><span class="tag">로봇공학으로 가는 길</span>엔코더 값이 \(-350\)에서 \(+120\)으로 바뀌었다면 그동안 바퀴가 돈 양은 '나중 값 \(-\) 처음 값' \(= (+120) - (-350) = +470\) 눈금, 곧 앞쪽으로 470눈금이다. 부호 덕분에 원점을 지나갔는지 따로 따질 필요가 없다.</aside>
+    <p>그래서 '변화량'은 언제나 <b>나중 값 \(-\) 처음 값</b>으로 구한다. 기온이 \(-3\)℃에서 \(5\)℃로 올랐다면 \(5 - (-3) = +8\), 곧 8도 올랐다. 반대로 \(5\)℃에서 \(-3\)℃로 내려갔다면 \((-3) - 5 = -8\) 이다. 부호가 오르내림의 방향을 저절로 알려 준다. 또 \(a - b\) 의 절댓값은 수직선 위의 두 점 \(a,\ b\) 사이의 거리이다.</p>
+
+    <h3>덧셈과 뺄셈이 섞인 계산</h3>
+    <p>뺄셈을 모두 덧셈으로 고치면 교환법칙과 결합법칙을 마음껏 쓸 수 있다.</p>
+    <div class="derive">
+      <span></span><span></span><span>\((-4) - (-7) + (-5) - (+2)\)</span><span class="n"></span>
+      <span></span><span>\(=\)</span><span>\((-4) + (+7) + (-5) + (-2)\)</span><span class="n">뺄셈을 덧셈으로</span>
+      <span></span><span>\(=\)</span><span>\((+7) + \{(-4) + (-5) + (-2)\}\)</span><span class="n">양수끼리, 음수끼리</span>
+      <span></span><span>\(=\)</span><span>\((+7) + (-11) = -4\)</span><span class="n"></span>
+    </div>
+    <p>괄호와 양의 부호를 생략한 식도 같은 방법으로 읽는다. \(3 - 7 + 2\) 는 \((+3) + (-7) + (+2)\) 로 보면 되고, 값은 \(-2\)이다. 식에 쓰인 \(-\)를 '뺄셈'으로 읽든 '음의 부호'로 읽든 같은 답이 나온다는 것이 (2.1)의 진짜 의미다.</p>
+
+    <!-- ===================== 2.5 ===================== -->
+    <h2 data-sec="2.5"><span class="no">2.5</span>곱셈과 나눗셈</h2>
+    <p>자연수의 곱셈은 같은 수를 여러 번 더한 것이었다. 이 뜻은 음수에도 그대로 쓸 수 있다.</p>
+    \[ (-3) \times (+2) = (-3) + (-3) = -6 \]
+    <p>교환법칙이 성립해야 하므로 \((+2) \times (-3)\) 도 \(-6\)이다. 문제는 \((-3) \times (-2)\) 이다. '\(-3\)을 \(-2\)번 더한다'는 말은 뜻이 없다. 외워서 넘어가지 말고, 이미 아는 곱셈들 사이의 <b>흐름</b>을 보자.</p>
+    <p>\(a =\) <span class="scrub" data-var="ma" data-min="-4" data-max="4" data-step="1" data-nonzero></span> 를 고정하고 \(b\)를 \(4, 3, 2, 1, 0\) 으로 줄이면서 \(a \times b\) 를 구해 표와 그림에 나타냈다. \(b \ge 0\) 인 곱(검은 점)은 모두 '여러 번 더하기'로 구한 것이다.</p>
+    <div id="tab7"></div>
+    <figure>
+      <svg id="fig7"></svg>
+      <figcaption><b>그림 2.7</b><span id="cap7"></span></figcaption>
+    </figure>
+    <p>\(b\)가 1 줄어들 때마다 곱은 언제나 \(a\)만큼 줄어든다. 검은 점들은 한 직선 위에 계단처럼 놓여 있다. 이 흐름이 \(b = 0\)에서 갑자기 끊길 이유는 없다. 그대로 이어 간 것이 붉은 점이고, \(b =\) <span class="scrub" data-var="mb" data-min="-4" data-max="4" data-step="1"></span> 일 때 \(a \times b =\) <span class="num" id="p7"></span> 이다. \(a\)를 음수로 두고 \(b\)도 음수로 옮겨 보라. 곱은 양수가 된다.</p>
+    <details class="proof">
+      <summary>흐름이 아니라 계산 법칙으로 확인하기 — 왜 \((-3) \times (-2) = +6\) 이어야만 하는가</summary>
+      <p>곱셈이 덧셈에 대하여 분배법칙 \(a \times (b + c) = a \times b + a \times c\) 를 만족한다고 하자. 자연수에서 늘 성립하던 법칙이다. 그러면</p>
+      \[ \begin{aligned}
+        0 &= (-3) \times 0 \\
+          &= (-3) \times \{(+2) + (-2)\} \\
+          &= (-3) \times (+2) + (-3) \times (-2) \\
+          &= (-6) + (-3) \times (-2)
+      \end{aligned} \]
+      <p>이다. \(-6\)에 더해서 0이 되는 수는 \(+6\)뿐이므로 \((-3) \times (-2) = +6\) 이다. 즉 '\((-)\times(-) = (+)\)'는 누가 정한 약속이 아니라, 분배법칙을 지키려면 <b>그렇게 될 수밖에 없는</b> 결과이다.</p>
+    </details>
+    <aside class="sn"><span class="tag">로봇공학으로 가는 길</span>위치의 변화 \(=\) 속도 \(\times\) 시간. 레일 위의 로봇이 매초 \(-0.2\) m씩(뒤쪽으로) 움직인다면 3초 뒤에는 \((-0.2) \times (+3) = -0.6\) m, 3초 <b>전</b>에는 \((-0.2) \times (-3) = +0.6\) m, 곧 지금보다 0.6 m 앞에 있었다. 부호 규칙 덕분에 방향을 따로 따지지 않고 식 하나로 계산한다. 제5권 Ⅶ장 「미분」의 속도가 이런 부호 있는 양이다.</aside>
+    <p>이 결과는 일상의 감각과도 맞는다. 왼쪽으로 매분 3 m씩 걷는 사람(속도 \(-3\))이 있다고 하자. 지금 원점에 있다면 2분 <b>뒤</b>(시간 \(+2\))에는 \((-3) \times (+2) = -6\), 원점 왼쪽 6 m에 있다. 2분 <b>전</b>(시간 \(-2\))에는 어디에 있었을까? 왼쪽으로 걸어 지금 원점에 왔으니 2분 전에는 오른쪽 6 m, 곧 \((-3) \times (-2) = +6\) 에 있었다.</p>
+    <div class="def">
+      <div class="label">두 수의 곱셈</div>
+      <ul class="plain">
+        <li><b>부호가 같은 두 수의 곱</b>: 두 수의 절댓값의 곱에 \(+\)를 붙인다.</li>
+        <li><b>부호가 다른 두 수의 곱</b>: 두 수의 절댓값의 곱에 \(-\)를 붙인다.</li>
+        <li>어떤 수와 0의 곱은 0이다.</li>
+      </ul>
+    </div>
+    <p>세 개 이상의 수를 곱할 때는 음수가 두 개씩 짝을 지을 때마다 \(+\)가 되므로, <b>음수가 짝수 개이면 \(+\), 홀수 개이면 \(-\)</b>이다. 부호를 먼저 정하고 절댓값끼리 곱하면 된다.</p>
+    \[ (-2) \times (+3) \times \left(-\frac{1}{4}\right) \times (-5) = -\left(2 \times 3 \times \frac{1}{4} \times 5\right) = -\frac{15}{2} \]
+    <aside class="sn"><span class="tag">자주 하는 실수</span>\((-2)^2\) 과 \(-2^2\) 은 다르다. \((-2)^2 = (-2) \times (-2) = 4\) 이지만 \(-2^2\) 은 \(2^2\)에 음의 부호를 붙인 것이므로 \(-(2 \times 2) = -4\) 이다. 거듭제곱은 바로 앞의 수에만 걸린다.</aside>
+    <p>같은 이유로 음수의 거듭제곱은 지수가 짝수이면 양수, 홀수이면 음수이다. \((-2)^2 = 4\), \((-2)^3 = -8\), \((-2)^4 = 16\), \((-1)^{100} = 1\), \((-1)^{101} = -1\).</p>
+    <p>곱셈에서도 교환법칙 \(a \times b = b \times a\), 결합법칙 \((a \times b) \times c = a \times (b \times c)\), 그리고 분배법칙 \(a \times (b + c) = a \times b + a \times c\) 가 성립한다. 잘 쓰면 계산이 가벼워진다.</p>
+    \[ 25 \times (-7) \times 4 = (25 \times 4) \times (-7) = -700 \]
+    \[ \begin{aligned} (-12) \times \left(\frac{1}{3} - \frac{1}{4}\right) &= (-12) \times \frac{1}{3} - (-12) \times \frac{1}{4} \\ &= (-4) - (-3) = (-4) + (+3) = -1 \end{aligned} \]
+
+    <h3>나눗셈</h3>
+    <p>뺄셈이 덧셈을 거꾸로 묻는 것이었듯, 나눗셈은 곱셈을 거꾸로 묻는다. \((-12) \div (+3)\) 은 '\(+3\)에 무엇을 곱하면 \(-12\)가 되는가'이고, \((-4) \times (+3) = -12\) 이므로 답은 \(-4\)이다. 그래서 나눗셈의 부호 규칙은 곱셈과 똑같다.</p>
+    \[ \begin{aligned} (+12) \div (+3) &= +4, &\qquad (-12) \div (-3) &= +4 \\ (-12) \div (+3) &= -4, &\qquad (+12) \div (-3) &= -4 \end{aligned} \]
+    <aside class="sn"><b>왜 0으로는 나눌 수 없는가</b><br>\(6 \div 0 = \square\) 라면 \(\square \times 0 = 6\) 이어야 하는데, 어떤 수에 0을 곱해도 0이므로 그런 수는 없다. \(0 \div 0\) 은 반대로 모든 수가 답이 되어 하나로 정할 수 없다. 그래서 0으로 나누는 것은 생각하지 않는다. 반면 \(0 \div 5 = 0\) 은 문제없다.</aside>
+    <p>분수의 나눗셈은 <b>역수</b>를 쓰면 곱셈으로 바뀐다. 두 수의 곱이 1일 때 한 수를 다른 수의 역수라 한다. \(\tfrac{2}{3}\) 의 역수는 \(\tfrac{3}{2}\), \(-4\) 의 역수는 \(-\tfrac{1}{4}\) 이다. 곱이 양수 1이어야 하므로 역수는 원래 수와 부호가 같다. 0에는 무엇을 곱해도 1이 되지 않으므로 0의 역수는 없다.</p>
+    <div class="def">
+      <div class="label">나눗셈과 역수</div>
+      \[ a \div b = a \times \frac{1}{b} \qquad (b \neq 0) \tag{2.2} \]
+    </div>
+    <p>이유는 (2.1)과 같다. \(a \div b\) 는 '\(b\)에 곱해서 \(a\)가 되는 수'인데, \(\left(a \times \tfrac{1}{b}\right) \times b = a \times \left(\tfrac{1}{b} \times b\right) = a \times 1 = a\) 이므로 \(a \times \tfrac{1}{b}\) 가 바로 그 수이다. 예를 들어</p>
+    \[ \left(-\frac{3}{4}\right) \div \left(+\frac{9}{8}\right) = \left(-\frac{3}{4}\right) \times \left(+\frac{8}{9}\right) = -\frac{24}{36} = -\frac{2}{3} \]
+    <p>곱셈과 나눗셈이 섞여 있으면 나눗셈을 모두 역수의 곱셈으로 바꾸고, 음수의 개수로 부호를 먼저 정한다.</p>
+    \[ \begin{aligned} (-6) \div \frac{3}{4} \times \left(-\frac{1}{2}\right) &= (-6) \times \frac{4}{3} \times \left(-\frac{1}{2}\right) \\ &= +\left(6 \times \frac{4}{3} \times \frac{1}{2}\right) = 4 \end{aligned} \]
+
+    <h3>혼합 계산의 순서</h3>
+    <aside class="sn"><span class="tag">자주 하는 실수</span>\(12 \div 2 \times 3\) 을 \(12 \div 6 = 2\) 로 계산하면 틀린다. 곱셈과 나눗셈은 앞에서부터 차례로 하거나, 나눗셈을 역수의 곱셈 \(12 \times \tfrac{1}{2} \times 3\) 으로 바꾸어 계산한다. 답은 18이다.</aside>
+    <p>여러 연산이 섞인 식은 다음 순서로 계산한다. ① 거듭제곱을 먼저 계산한다. ② 괄호가 있으면 괄호 안을 먼저 계산한다. 소괄호 ( ), 중괄호 { }, 대괄호 [ ] 의 순서이다. ③ 곱셈과 나눗셈을 한다. ④ 덧셈과 뺄셈을 한다.</p>
+    <div class="derive">
+      <span></span><span></span><span>\(-3^2 + \{4 - (-2)^2 \times 3\} \div (-2)\)</span><span class="n"></span>
+      <span></span><span>\(=\)</span><span>\(-9 + \{4 - 4 \times 3\} \div (-2)\)</span><span class="n">① 거듭제곱. \(-3^2 = -9\)에 주의</span>
+      <span></span><span>\(=\)</span><span>\(-9 + (-8) \div (-2)\)</span><span class="n">② 괄호 안</span>
+      <span></span><span>\(=\)</span><span>\(-9 + (+4)\)</span><span class="n">③ 나눗셈</span>
+      <span></span><span>\(=\)</span><span>\(-5\)</span><span class="n">④ 덧셈</span>
+    </div>
+    <p>이로써 유리수끼리는 더하고, 빼고, 곱하고, 0이 아닌 수로 나누는 일을 언제나 할 수 있게 되었다. 결과도 다시 유리수이다. 자연수만 있을 때는 \(3 - 5\) 나 \(3 \div 5\) 의 답이 없었다는 것을 떠올리면, 이 장에서 수를 넓힌 이유를 알 수 있다.</p>
+
+    <!-- ===================== 정리 ===================== -->
+    <h2 data-sec="정리" id="summary"><span class="no">✦</span>정리</h2>
+    <table class="sum">
+      <thead><tr><th></th><th>내용</th><th style="width:190px">예</th></tr></thead>
+      <tbody>
+        <tr><td>수의 분류</td><td>유리수 = 양의 유리수 · 0 · 음의 유리수. 정수 = 양의 정수 · 0 · 음의 정수. 정수는 모두 유리수</td><td>\(\tfrac{12}{4} = 3\) 은 정수<br>\(-\tfrac{7}{4}\) 은 정수가 아닌 유리수</td></tr>
+        <tr><td>절댓값</td><td>수직선에서 원점까지의 거리. 언제나 0 이상</td><td>\(\lvert -5 \rvert = \lvert +5 \rvert = 5\)<br>\(\lvert 0 \rvert = 0\)</td></tr>
+        <tr><td>대소</td><td>수직선에서 오른쪽이 크다. 음수끼리는 절댓값이 큰 쪽이 작다</td><td>\(-5 &lt; -2 &lt; 0 &lt; 3\)</td></tr>
+        <tr><td>덧셈</td><td>같은 부호: 절댓값의 합 + 공통 부호.<br>다른 부호: 절댓값의 차 + 절댓값이 큰 쪽 부호</td><td>\((-3) + (-5) = -8\)<br>\((+3) + (-5) = -2\)</td></tr>
+        <tr><td>뺄셈</td><td>빼는 수의 부호를 바꾸어 더한다</td><td>\(a - b = a + (-b)\)<br>\(5 - (-3) = 8\)</td></tr>
+        <tr><td>곱셈 · 나눗셈</td><td>같은 부호 \(+\), 다른 부호 \(-\). 음수가 짝수 개면 \(+\), 홀수 개면 \(-\). \(a \div b = a \times \tfrac{1}{b}\)</td><td>\((-3) \times (-2) = 6\)<br>\((-12) \div 3 = -4\)</td></tr>
+        <tr><td>계산 순서</td><td colspan="2">거듭제곱 → 괄호 안 → 곱셈·나눗셈 → 덧셈·뺄셈. \((-2)^2 = 4\) 와 \(-2^2 = -4\) 를 구별한다</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ===================== 확인 ===================== -->
+    <h2 data-sec="확인" id="check"><span class="no">✎</span>스스로 확인</h2>
+    <details class="ex">
+      <summary><span class="k">1.</span><span>다음 수 중에서 정수를 모두 고르고, 정수가 아닌 유리수도 모두 고르시오.<br>\(-3,\quad +2.5,\quad 0,\quad \tfrac{12}{4},\quad -\tfrac{7}{2},\quad +1\)</span><span class="open">답 보기</span></summary>
+      <div class="ans">\(\tfrac{12}{4} = 3\) 이므로 정수는 \(-3,\ 0,\ \tfrac{12}{4},\ +1\) 의 네 개이다. 정수가 아닌 유리수는 \(+2.5 = \tfrac{5}{2}\) 와 \(-\tfrac{7}{2}\) 의 두 개이다. (여섯 수는 모두 유리수이다.)</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">2.</span><span>(1) 절댓값이 3 이하인 정수는 모두 몇 개인가? (2) 절댓값이 같고 부호가 반대인 두 수를 수직선에 나타냈더니 두 점 사이의 거리가 10이었다. 두 수를 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">(1) 원점에서 거리가 3 이하인 정수는 \(-3, -2, -1, 0, 1, 2, 3\) 으로 7개이다. 0을 빠뜨리지 않도록 한다.<br>(2) 두 점은 원점에서 같은 거리에 양쪽으로 놓이므로 각각 원점에서 \(10 \div 2 = 5\) 만큼 떨어져 있다. 두 수는 \(+5\)와 \(-5\)이다.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">3.</span><span>다음 수를 작은 것부터 차례로 쓰시오. \(\quad -2.5,\quad \tfrac{3}{2},\quad -\tfrac{8}{3},\quad 0,\quad -1\)</span><span class="open">답 보기</span></summary>
+      <div class="ans">음수끼리 절댓값을 비교한다. \(\tfrac{8}{3} = 2.66\cdots\) 이 \(2.5\)보다 크므로 \(-\tfrac{8}{3} &lt; -2.5\). 정리하면 \(-\tfrac{8}{3} &lt; -2.5 &lt; -1 &lt; 0 &lt; \tfrac{3}{2}\).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">4.</span><span>다음을 계산하시오. <br>(1) \((-7) + (+12) - (-5) + (-9)\) &nbsp;&nbsp; (2) \(\left(-\tfrac{1}{2}\right) - \left(+\tfrac{2}{3}\right) + \tfrac{5}{6}\)</span><span class="open">답 보기</span></summary>
+      <div class="ans">(1) 뺄셈을 덧셈으로 고치면 \((-7) + (+12) + (+5) + (-9) = (+17) + (-16) = 1\).<br>(2) 분모를 6으로 통분하면 \(-\tfrac{3}{6} - \tfrac{4}{6} + \tfrac{5}{6} = \tfrac{-3 - 4 + 5}{6} = -\tfrac{2}{6} = -\tfrac{1}{3}\).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">5.</span><span>다음을 계산하시오. \(\quad (-2)^3 \times \left(-\tfrac{3}{4}\right) \div \left(-\tfrac{1}{2}\right)^2\)</span><span class="open">답 보기</span></summary>
+      <div class="ans">거듭제곱을 먼저 하면 \((-2)^3 = -8\), \(\left(-\tfrac{1}{2}\right)^2 = \tfrac{1}{4}\). 나눗셈을 역수의 곱셈으로 바꾸면 \((-8) \times \left(-\tfrac{3}{4}\right) \times 4\). 음수가 2개이므로 부호는 \(+\), 절댓값은 \(8 \times \tfrac{3}{4} \times 4 = 24\). 답은 \(24\).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">6.</span><span>다음을 계산하시오. \(\quad 3 - \{(-2)^2 + 6 \div (-3)\} \times 5\)</span><span class="open">답 보기</span></summary>
+      <div class="ans">거듭제곱: \((-2)^2 = 4\). 괄호 안: \(4 + 6 \div (-3) = 4 + (-2) = 2\). 곱셈: \(2 \times 5 = 10\). 뺄셈: \(3 - 10 = -7\).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">7.</span><span>어떤 로봇 바퀴의 엔코더는 바퀴가 앞으로 한 바퀴 돌면 \(+400\), 뒤로 한 바퀴 돌면 \(-400\)만큼 값이 바뀐다. 엔코더 값이 \(+120\)에서 \(-680\)으로 바뀌었다면, 바퀴는 어느 방향으로 몇 바퀴 돌았는가? <span class="lv">활용</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">변화량은 나중 값 \(-\) 처음 값 \(= (-680) - (+120) = (-680) + (-120) = -800\). 한 바퀴에 \(400\)이므로 \((-800) \div 400 = -2\). 부호가 음수이므로 <b>뒤로 2바퀴</b> 돌았다.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">8.</span><span>\(a &lt; 0 &lt; b\) 이고 \(|a| &gt; |b|\) 일 때, \(a + b,\ \ a - b,\ \ b - a,\ \ a \times b\) 의 부호를 각각 구하시오. <span class="lv">심화</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">\(a + b\): 부호가 다른 두 수의 합이므로 절댓값이 큰 \(a\)의 부호를 따라 <b>음수</b>.<br>\(a - b = a + (-b)\): \(a\)도 \(-b\)도 음수이므로 <b>음수</b>.<br>\(b - a = b + (-a)\): \(b\)도 \(-a\)도 양수이므로 <b>양수</b>.<br>\(a \times b\): 부호가 다른 두 수의 곱이므로 <b>음수</b>.<br>(확인: \(a = -5,\ b = 2\) 이면 차례로 \(-3,\ -7,\ 7,\ -10\).)</div>
+    </details>
+  </article>
+</div>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/curriculum.js"></script>
+<script src="../assets/book.js"></script>
+<script>
+/* ============ 이 장의 그림 ============ */
+const B = Book;
+const M = s => katex.renderToString(s, { throwOnError: false });   // 문장 속 수식
+const S = { x2: -3.5, ca: -4, cb: -1.5, pa: 3, pb: -5, sa: 2, sb: -3, ma: -3, mb: -2 };
+
+const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + B.num(Math.abs(v));       // SVG 글자: +3, −3, 0
+const tsg = v => (v > 0 ? '+' : v < 0 ? '-' : '') + B.texNum(Math.abs(v));    // KaTeX: +3, -3, 0
+const par = v => v === 0 ? '0' : `(${tsg(v)})`;                                 // KaTeX: (+3), (-3), 0
+const psg = v => v === 0 ? '0' : `(${sgn(v)})`;                                 // SVG 글자: (+3), (−3), 0
+/* 화살표 x1→x2 위 라벨의 x 위치: 가운데가 좋지만, 세로 점선(avoid)과 겹치면 옆으로 비킨다 */
+function labelX(x1, x2, avoid) {
+  const c = [0.5, 0.25, 0.75].map(t => x1 + (x2 - x1) * t);
+  const gap = x => Math.min(...avoid.map(v => Math.abs(v - x)));
+  return gap(c[0]) >= 1.3 ? c[0] : c.reduce((m, x) => gap(x) > gap(m) ? x : m, c[0]);
+}
+const $ = id => document.getElementById(id);
+
+/* 수직선: y 높이에 lo~hi, 눈금은 정수마다, 숫자는 every 칸마다 */
+function numberLine(C, F, y, lo, hi, every = 1) {
+  const Y = F.Y(y);
+  C.raw(`<line class="axis" x1="${F.X(lo - 0.6)}" y1="${Y}" x2="${F.X(hi + 0.6)}" y2="${Y}"/>`);
+  for (let k = lo; k <= hi; k++) {
+    C.raw(`<line class="tick" x1="${F.X(k)}" y1="${Y - (k === 0 ? 6 : 4)}" x2="${F.X(k)}" y2="${Y + (k === 0 ? 6 : 4)}"/>`);
+    if (k % every === 0) F.text(k, y, B.num(k), { anchor: 'middle', dy: 20, cls: k === 0 ? 't-lg' : '' });
+  }
+}
+/* 화살표 (머리를 직접 그린다). kind: 'acc' 주홍, 'ink' 먹 */
+function arrow(C, F, x1, y1, x2, y2, kind = 'acc') {
+  const X1 = F.X(x1), Y1 = F.Y(y1), X2 = F.X(x2), Y2 = F.Y(y2);
+  const L = Math.hypot(X2 - X1, Y2 - Y1);
+  if (L < 1) return;
+  const ux = (X2 - X1) / L, uy = (Y2 - Y1) / L, h = Math.min(12, L * 0.7), w = 5.5;
+  const bx = X2 - ux * h, by = Y2 - uy * h;
+  C.raw(`<line class="${kind === 'acc' ? 'c-main' : 'c-ink'}" x1="${X1}" y1="${Y1}" x2="${bx}" y2="${by}"/>`);
+  C.raw(`<path class="${kind === 'acc' ? 'p-acc' : 'p-ink'}" d="M${X2},${Y2} L${bx - uy * w},${by + ux * w} L${bx + uy * w},${by - ux * w} Z"/>`);
+}
+/* 세로 점선 */
+const drop = (F, x, y1, y2, cls = 'guide-ink') => F.line(x, y1, x, y2, cls);
+
+/* 그림 2.1  유리수의 분류 (픽셀 좌표: y 축을 뒤집어 F.Y(y) = y) */
+function fig1() {
+  const C = B.fig('fig1', { w: 640, h: 250 });
+  const F = C.panel({ x: [0, 640], y: [250, 0] });
+  F.rect(4, 6, 636, 244, 'c-thin');
+  F.text(20, 34, '유리수', { cls: 't-lg' });
+  F.rect(20, 50, 420, 228, 'shape');
+  F.text(36, 76, '정수', { cls: 't-lg' });
+  // 정수 안의 세 칸
+  F.line(166, 92, 166, 214, 'guide-ink');
+  F.line(262, 92, 262, 214, 'guide-ink');
+  F.text(93, 120, '양의 정수', { anchor: 'middle', cls: 't-lg' });
+  F.text(93, 142, '(자연수)', { anchor: 'middle', cls: 't-mut' });
+  F.text(93, 180, '+1, +2, +3, …', { anchor: 'middle', cls: 't-acc' });
+  F.text(214, 120, '0', { anchor: 'middle', cls: 't-lg' });
+  F.text(341, 120, '음의 정수', { anchor: 'middle', cls: 't-lg' });
+  F.text(341, 180, '−1, −2, −3, …', { anchor: 'middle', cls: 't-acc' });
+  // 정수가 아닌 유리수
+  F.text(530, 76, '정수가 아닌 유리수', { anchor: 'middle', cls: 't-lg' });
+  F.text(530, 124, '+2/3,   −0.5', { anchor: 'middle', cls: 't-acc' });
+  F.text(530, 152, '−7/4,   +3.14', { anchor: 'middle', cls: 't-acc' });
+  F.text(530, 196, '분수로 나타내도', { anchor: 'middle', cls: 't-mut' });
+  F.text(530, 214, '정수가 되지 않는 수', { anchor: 'middle', cls: 't-mut' });
+  C.done();
+}
+
+/* 그림 2.2  절댓값 = 원점까지의 거리 */
+function fig2() {
+  const x = S.x2, d = Math.abs(x);
+  const C = B.fig('fig2', { w: 640, h: 200 });
+  const F = C.panel({ x: [-7.8, 7.8], y: [0, 10] });
+  const yl = 5.2, yt = 8.4, yb = 2.2;
+  numberLine(C, F, yl, -7, 7);
+  if (x !== 0) {
+    // 위: x 까지의 거리 (주홍), 아래: −x 까지의 거리 (회색)
+    drop(F, x, yl, yt, 'guide');
+    drop(F, 0, yt, yb, 'guide-ink');
+    drop(F, -x, yl, yb, 'guide-ink');
+    F.line(0, yt, x, yt, 'res');
+    F.line(0, yb, -x, yb, 'c-thin');
+    F.text(x / 2, yt, `|${B.num(x)}| = ${B.num(d)}`, { anchor: 'middle', dy: -9, cls: 't-lg t-acc' });
+    F.text(-x / 2, yb, `|${B.num(-x)}| = ${B.num(d)}`, { anchor: 'middle', dy: 20, cls: 't-mut' });
+    F.point(-x, yl, 'p-open', 5);
+    F.point(x, yl, 'p-acc', 6);
+  } else {
+    F.point(0, yl, 'p-acc', 6);
+    F.text(0, yl, '|0| = 0', { anchor: 'middle', dy: -16, cls: 't-lg t-acc' });
+  }
+  C.done();
+  $('cap2').innerHTML = x === 0
+    ? `${M('0')}은 원점 그 자체이므로 거리가 0이다. ${M('\\lvert 0 \\rvert = 0')}.`
+    : `붉은 점 ${M(B.texNum(x))}: 원점에서 ${x > 0 ? '오른쪽' : '왼쪽'}으로 ${M(B.texNum(d))}만큼 떨어져 있으므로 ${M(`\\lvert ${B.texNum(x)} \\rvert = ${B.texNum(d)}`)}. 부호가 반대인 수 ${M(B.texNum(-x))}(빈 점)도 원점에서 같은 거리에 있다.`;
+}
+
+/* 그림 2.3  수의 대소 */
+function fig3() {
+  const a = S.ca, b = S.cb;
+  const C = B.fig('fig3', { w: 640, h: 190 });
+  const F = C.panel({ x: [-6.8, 6.8], y: [0, 10] });
+  const yl = 4.6;
+  // 위쪽: 작다 ← → 크다
+  arrow(C, F, -2.2, 8.8, 2.2, 8.8, 'ink');
+  F.text(-2.5, 8.8, '작다', { anchor: 'end', dy: 5, cls: 't-mut' });
+  F.text(2.5, 8.8, '크다', { dy: 5, cls: 't-mut' });
+  numberLine(C, F, yl, -6, 6);
+  const rel = a < b ? '<' : a > b ? '>' : '=';
+  if (a === b) {
+    F.point(a, yl, 'p-acc', 6);
+    F.text(a, yl, `a = b = ${B.num(a)}`, { anchor: 'middle', dy: -16, cls: 't-acc' });
+  } else {
+    F.point(b, yl, 'p-ink', 5.5);
+    F.point(a, yl, 'p-acc', 6);
+    // 왼쪽 점의 라벨은 왼쪽으로, 오른쪽 점의 라벨은 오른쪽으로 밀어 겹치지 않게
+    const left = a < b ? 'a' : 'b';
+    const lab = (v, name, cls) => F.text(v, yl, `${name} = ${B.num(v)}`, { anchor: name === left ? 'end' : 'start', dx: name === left ? 4 : -4, dy: -16, cls });
+    lab(a, 'a', 't-acc'); lab(b, 'b', '');
+  }
+  F.text(0, 1.2, `${B.num(a)}  ${rel}  ${B.num(b)}`, { anchor: 'middle', cls: 't-lg' });
+  C.done();
+  let why;
+  if (a === b) why = '두 수가 같은 점이다.';
+  else if (a === 0 || b === 0) {
+    const o = a === 0 ? b : a;
+    why = `0은 ${o > 0 ? '모든 양수보다 작다' : '모든 음수보다 크다'}.`;
+  } else if ((a > 0) !== (b > 0)) why = '부호가 다르다. 음수는 언제나 양수보다 작다.';
+  else if (a > 0) why = '둘 다 양수다. 절댓값이 큰 쪽이 원점에서 오른쪽으로 더 멀리 있으므로 크다.';
+  else why = '둘 다 음수다. 절댓값이 큰 쪽이 원점에서 왼쪽으로 더 멀리 있으므로 작다.';
+  $('cap3').innerHTML = `${M(`${B.texNum(a)} ${rel === '=' ? '=' : rel === '<' ? '<' : '>'} ${B.texNum(b)}`)}. ${why} 붉은 점이 ${M('a')}, 검은 점이 ${M('b')}.`;
+}
+
+/* 그림 2.4  −1 < x ≤ 3 (고정 그림) */
+function fig4() {
+  const C = B.fig('fig4', { w: 640, h: 120 });
+  const F = C.panel({ x: [-4.8, 5.8], y: [0, 10] });
+  const yl = 5;
+  numberLine(C, F, yl, -4, 5);
+  F.line(-1, yl, 3, yl, 'res');
+  [0, 1, 2].forEach(k => F.point(k, yl, 'p-ink', 3.8));
+  F.point(-1, yl, 'p-ring', 5.5);
+  F.point(3, yl, 'p-acc', 5.5);
+  F.text(1, yl, '−1 < x ≤ 3', { anchor: 'middle', dy: -18, cls: 't-lg t-acc' });
+  F.text(-1, yl, '들어가지 않음', { anchor: 'middle', dy: -18, cls: 't-mut' });
+  F.text(3, yl, '들어감', { anchor: 'middle', dy: -18, cls: 't-mut' });
+  C.done();
+}
+
+/* 그림 2.5  덧셈 = 이어지는 이동 */
+function fig5() {
+  const a = S.pa, b = S.pb, s = a + b;
+  const C = B.fig('fig5', { w: 640, h: 250 });
+  const F = C.panel({ x: [-13, 13], y: [0, 12.5] });
+  const yl = 3.4, y1 = 6.2, y2 = 8.6;
+  numberLine(C, F, yl, -12, 12, 2);
+  F.text(0, 12.5, `${psg(a)} + ${psg(b)} = ${sgn(s)}`, { anchor: 'middle', dy: 18, cls: 't-lg' });
+  drop(F, 0, yl, y1);
+  if (a !== 0) { drop(F, a, yl, y2); arrow(C, F, 0, y1, a, y1, 'ink'); F.text(labelX(0, a, b !== 0 ? [s] : []), y1, sgn(a), { anchor: 'middle', dy: -8 }); }
+  if (b !== 0) { drop(F, s, yl, y2, 'guide'); arrow(C, F, a, y2, s, y2, 'acc'); F.text(a + b / 2, y2, sgn(b), { anchor: 'middle', dy: -8, cls: 't-acc' }); }
+  F.point(0, yl, 'p-ink', 4);
+  F.point(s, yl, 'p-acc', 6);
+  F.text(s, yl, sgn(s), { anchor: 'middle', dy: 42, cls: 't-lg t-acc' });
+  C.done();
+  let rule;
+  if (a === 0 || b === 0) rule = '0을 더하는 것은 움직이지 않는 것이므로 수가 변하지 않는다.';
+  else if ((a > 0) === (b > 0)) rule = `부호가 같다 → 같은 방향으로 이어서 간다. 절댓값의 합 ${M(`${Math.abs(a)} + ${Math.abs(b)} = ${Math.abs(s)}`)} 에 공통 부호 ${M(a > 0 ? '+' : '-')} 를 붙인다.`;
+  else if (Math.abs(a) === Math.abs(b)) rule = '절댓값이 같고 부호가 반대 → 갔던 만큼 되돌아와 원점으로 돌아온다. 합은 0.';
+  else {
+    const big = Math.abs(a) > Math.abs(b) ? a : b;
+    rule = `부호가 다르다 → 반대 방향이라 거리가 깎인다. 절댓값의 차 ${M(`${Math.max(Math.abs(a), Math.abs(b))} - ${Math.min(Math.abs(a), Math.abs(b))} = ${Math.abs(s)}`)} 에 절댓값이 큰 ${M(tsg(big))}의 부호 ${M(big > 0 ? '+' : '-')} 를 붙인다.`;
+  }
+  $('cap5').innerHTML = `${M(`${par(a)} + ${par(b)} = ${tsg(s)}`)}. ${rule}`;
+}
+
+/* 그림 2.6  뺄셈 = 반대 부호의 덧셈 */
+function fig6() {
+  const a = S.sa, b = S.sb, d = a - b;
+  const C = B.fig('fig6', { w: 640, h: 340 });
+  const F = C.panel({ x: [-13, 13], y: [0, 17] });
+  // ① 위: b 에서 a 까지
+  const l1 = 11.2, r1 = 13.6;
+  F.text(-12.8, 16.3, '①  b에서 a까지 가는 이동 = a − b', { cls: 't-mut' });
+  numberLine(C, F, l1, -12, 12, 2);
+  if (d !== 0) { drop(F, b, l1, r1); drop(F, a, l1, r1, 'guide'); }
+  arrow(C, F, b, r1, a, r1, 'acc');
+  if (d !== 0) F.text((a + b) / 2, r1, `a − b = ${sgn(d)}`, { anchor: 'middle', dy: -8, cls: 't-acc' });
+  F.point(b, l1, 'p-ink', 5);
+  F.point(a, l1, 'p-acc', 5.5);
+  if (a !== b) {
+    F.text(b, l1, 'b', { anchor: 'middle', dx: a > b ? -10 : 10, dy: -8, cls: 't-lg' });
+    F.text(a, l1, 'a', { anchor: 'middle', dx: a > b ? 10 : -10, dy: -8, cls: 't-lg t-acc' });
+  } else F.text(a, l1, 'a = b', { anchor: 'middle', dy: -14, cls: 't-lg t-acc' });
+  // ② 아래: 0 → a, 이어서 −b
+  const l2 = 2.6, s1 = 4.8, s2 = 7;
+  F.text(-12.8, 8.9, '②  a에 −b를 더한다 = a + (−b)', { cls: 't-mut' });
+  numberLine(C, F, l2, -12, 12, 2);
+  drop(F, 0, l2, s1);
+  if (a !== 0) { drop(F, a, l2, s2); arrow(C, F, 0, s1, a, s1, 'ink'); F.text(labelX(0, a, b !== 0 ? [d] : []), s1, sgn(a), { anchor: 'middle', dy: -8 }); }
+  if (b !== 0) { drop(F, d, l2, s2, 'guide'); arrow(C, F, a, s2, d, s2, 'acc'); F.text(a - b / 2, s2, `−b = ${sgn(-b)}`, { anchor: 'middle', dy: -8, cls: 't-acc' }); }
+  F.point(0, l2, 'p-ink', 4);
+  F.point(d, l2, 'p-acc', 6);
+  C.done();
+  $('cap6').innerHTML = `${M(`${par(a)} - ${par(b)} = ${par(a)} + ${par(-b)} = ${tsg(d)}`)}. 위쪽 붉은 화살표(${M('b')}에서 ${M('a')}까지)와 아래쪽 붉은 화살표(${M('-b')}만큼의 이동)는 같은 화살표다.`;
+}
+
+/* 그림 2.7  곱셈의 흐름: b 가 1 줄 때마다 a×b 는 a 만큼 준다 */
+function fig7() {
+  const a = S.ma, bs = S.mb, p = a * bs;
+  $('p7').textContent = B.num(p);
+  const bsList = [4, 3, 2, 1, 0, -1, -2, -3, -4];
+  const cell = (b, v) => b < 0 ? `\\color{#b5361b}{${v}}` : v;
+  B.tex('tab7',
+    `\\begin{array}{c|ccccc|cccc} b & 4 & 3 & 2 & 1 & 0 & ${bsList.slice(5).map(b => cell(b, b)).join(' & ')} \\\\ \\hline ` +
+    `${par(a)} \\times b & ${bsList.map(b => cell(b, B.texNum(a * b))).join(' & ')} \\end{array}`, true);
+  const C = B.fig('fig7', { w: 640, h: 400 });
+  const F = C.panel({ x: [-4.8, 4.8], y: [-18.5, 18.5], box: [20, 8, 600, 384] });
+  F.axes({ step: 1, grid: false, xlabel: 'b', ylabel: 'a×b', xticks: [-4, -3, -2, -1, 1, 2, 3, 4], yticks: [-16, -12, -8, -4, 4, 8, 12, 16] });
+  F.curve(x => a * x, 'c-ref', -4.6, 4.6);
+  // 계단: b 에서 b−1 로 한 칸 갈 때 곱이 a 만큼 준다
+  for (let b = 4; b > -4; b--) {
+    F.line(b, a * b, b - 1, a * b, 'guide-ink');
+    F.line(b - 1, a * b, b - 1, a * (b - 1), b - 1 < 0 ? 'guide' : 'guide-ink');
+  }
+  bsList.forEach(b => F.point(b, a * b, b < 0 ? 'p-acc' : 'p-ink', 4.5));
+  F.point(bs, p, 'p-ring', 8);
+  F.point(bs, p, bs < 0 ? 'p-acc' : 'p-ink', 4.5);
+  // 직선이 지나지 않는 두 모서리: a > 0 이면 왼쪽 위·오른쪽 아래, a < 0 이면 오른쪽 위·왼쪽 아래
+  const lx = a > 0 ? -4.6 : 4.6, an = a > 0 ? 'start' : 'end';
+  F.text(lx, 17.2, '검은 점: 여러 번 더해서 구한 곱', { anchor: an, cls: 't-mut' });
+  F.text(lx, 15.2, '붉은 점: 같은 흐름을 이어 간 곱', { anchor: an, cls: 't-acc' });
+  F.text(-lx, -16.4, `(${sgn(a)}) × (${sgn(bs)}) = ${B.num(p)}`, { anchor: a > 0 ? 'end' : 'start', cls: 't-lg t-acc' });
+  C.done();
+  const step = Math.abs(a);
+  $('cap7').innerHTML = `${M('a = ' + B.texNum(a))}. ${M('b')}가 1 줄어들 때마다 곱은 ${M(B.texNum(step))}씩 ${a > 0 ? '줄어든다' : '커진다'}. ` +
+    (a < 0 ? `그래서 ${M('b')}가 0보다 작아지면 곱은 0보다 커진다. 음수 ${M('\\times')} 음수 ${M('=')} 양수.`
+           : `그래서 ${M('b')}가 0보다 작아지면 곱도 0보다 작아진다. 양수 ${M('\\times')} 음수 ${M('=')} 음수.`);
+}
+
+B.live(S, () => { fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); fig7(); });
+</script>
+</body>
+</html>

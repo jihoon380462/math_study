@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>소인수분해 · 제1권 Ⅰ · 수학의 길</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+<div class="wrap">
+
+  <section class="opener">
+    <div class="numeral"></div>
+    <div>
+      <div class="label"></div>
+      <h1>소수와<br>소인수분해</h1>
+      <p class="epigraph">물질을 쪼개고 또 쪼개면 원자에 이르듯, 자연수를 곱셈으로 쪼개고 또 쪼개면 더는 쪼갤 수 없는 수에 이른다.<br>이 장은 그 수, 소수에 관한 이야기다. 수를 소수의 곱으로 읽을 줄 알면 약수와 배수에 관한 거의 모든 질문이 쉬워진다.</p>
+      <div class="objectives">
+        <div class="t">이 장의 목표</div>
+        <ol>
+          <li>소수와 합성수를 구별하고, 1이 왜 어느 쪽도 아닌지 설명할 수 있다.</li>
+          <li>같은 수를 거듭 곱한 것을 거듭제곱으로 나타낼 수 있다.</li>
+          <li>자연수를 소인수분해하고, 그것으로 약수를 모두 찾고 그 개수를 셀 수 있다.</li>
+          <li>소인수분해를 이용해 최대공약수와 최소공배수를 구하고, 그 원리를 설명할 수 있다.</li>
+        </ol>
+        <div class="t" style="margin-top:16px">먼저 알고 오면 좋은 것</div>
+        초등학교 수학 — 곱셈구구와 나머지가 있는 나눗셈 &nbsp;·&nbsp; 약수와 배수 &nbsp;·&nbsp; 공약수와 최대공약수, 공배수와 최소공배수를 나열해서 찾기 (5학년) &nbsp;·&nbsp; 약분과 통분
+      </div>
+    </div>
+  </section>
+
+  <article class="text">
+
+    <!-- ===================== 1.1 ===================== -->
+    <h2 data-sec="1.1"><span class="no">1.1</span>소수와 합성수</h2>
+    <p>초등학교에서 어떤 자연수를 나누어떨어지게 하는 자연수를 그 수의 <b>약수</b>라고 배웠다. 12를 나누어떨어지게 하는 수는 1, 2, 3, 4, 6, 12 이므로 12의 약수는 이 여섯 개다. 이 장은 약수를 조금 다른 눈으로 보는 데서 시작한다.</p>
+    <p>바둑돌 12개를 가로세로 줄을 맞추어 빈틈없는 직사각형 모양으로 늘어놓아 보자. 1줄에 12개씩, 2줄에 6개씩, 3줄에 4개씩 놓을 수 있다. (4줄에 3개씩 놓은 것은 3줄에 4개씩 놓은 것을 돌려 놓은 것이다.) 이때 나오는 줄의 수와 한 줄의 개수 1, 12, 2, 6, 3, 4가 바로 12의 약수다. 직사각형으로 늘어놓을 수 있다는 것은 \(12 = 3 \times 4\) 처럼 곱셈으로 쓸 수 있다는 것이고, 곱셈으로 쓸 수 있다는 것은 나누어떨어진다는 것이기 때문이다.</p>
+    <aside class="sn hint">← 붉은 숫자를 좌우로 끌어 보세요 →<br><span style="color:var(--ink-soft)">본문 속 붉은 점선 숫자는 모두 이렇게 바꿀 수 있다. 클릭한 뒤 ← → 키로도 바뀐다.</span></aside>
+    <p>돌의 개수를 \(n =\) <span class="scrub" data-var="n1" data-min="1" data-max="40" data-step="1"></span> 으로 바꾸어 보라. 그림은 \(n\)개의 돌로 만들 수 있는 직사각형을 모두 보여 준다.</p>
+    <figure>
+      <svg id="fig1"></svg>
+      <figcaption><b>그림 1.1</b><span id="cap1"></span></figcaption>
+    </figure>
+    <p>여러 수를 넣어 보면 2, 3, 5, 7, 11, 13처럼 <b>한 줄로밖에</b> 늘어놓을 수 없는 수가 눈에 띈다. 이런 수는 약수가 1과 자기 자신, 두 개뿐이다. 이 수들에 이름을 붙이자.</p>
+    <aside class="sn">소수(素數)의 '소(素)'는 <b>바탕, 본디</b>라는 뜻이다. 다른 모든 수를 곱셈으로 만들어 내는 바탕이 되는 수라는 뜻이다. 0.5 같은 소수(小數)와는 한자가 다르다.</aside>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>1보다 큰 자연수 가운데 1과 자기 자신만을 약수로 가지는 수를 <b>소수</b>라 한다. &nbsp; 예) 2, 3, 5, 7, 11, 13, …</p>
+      <p>1보다 큰 자연수 가운데 소수가 아닌 수를 <b>합성수</b>라 한다. 합성수의 약수는 3개 이상이다. &nbsp; 예) 4, 6, 8, 9, 10, 12, …</p>
+      <p>1은 소수도 아니고 합성수도 아니다.</p>
+    </div>
+    <aside class="sn"><b>왜 1은 소수가 아닌가?</b><br>정의대로라면 1은 약수가 1 하나뿐이어서 '약수가 두 개'인 소수의 모양과 다르다. 더 깊은 이유는 1.3절에서 본다. 1을 소수로 치면 소인수분해가 한 가지로 정해진다는 중요한 성질이 깨진다.</aside>
+    <p>합성수는 1과 자기 자신이 아닌 약수를 하나 이상 가지므로, 1보다 큰 두 자연수의 곱으로 쓸 수 있다. \(15 = 3 \times 5\), \(49 = 7 \times 7\) 처럼. 소수는 이렇게 쓸 수 없다. 곧 <b>소수는 곱셈으로 더는 쪼갤 수 없는 수</b>이고, 합성수는 더 작은 수들의 곱으로 쪼갤 수 있는 수다.</p>
+    <p>짝수는 모두 2를 약수로 가지므로 2를 뺀 짝수는 모두 합성수다. 그래서 <b>2는 유일한 짝수 소수</b>이고 나머지 소수는 모두 홀수다. 그렇다고 홀수가 모두 소수인 것은 아니다. 9, 15, 21, 25는 홀수이지만 합성수다.</p>
+
+    <h3>가장 작은 약수는 소수다</h3>
+    <p>1보다 큰 자연수 \(n\)의 약수 가운데 1을 뺀 가장 작은 것을 \(d\)라 하자. 예를 들어 \(n = 91\)이면 91의 약수는 1, 7, 13, 91이므로 \(d = 7\)이다. 이 \(d\)는 언제나 소수다. 왜 그런지 따져 보자. 만약 \(d\)가 합성수라면 \(d\)에는 1도 \(d\)도 아닌 약수 \(c\)가 있고, \(c\)는 \(d\)보다 작다. 그런데 \(c\)는 \(d\)를 나누어떨어지게 하고 \(d\)는 \(n\)을 나누어떨어지게 하므로 \(c\)도 \(n\)의 약수다. 1이 아닌 약수 가운데 \(d\)가 가장 작다고 했으니 이것은 말이 안 된다. 따라서 \(d\)는 합성수일 수 없고, 소수다.</p>
+    <div class="def">
+      <div class="label">성질</div>
+      <p>1보다 큰 자연수는 반드시 소수인 약수를 하나 이상 가진다. 1이 아닌 가장 작은 약수가 바로 그런 수다.</p>
+    </div>
+
+    <h3>에라토스테네스의 체</h3>
+    <aside class="sn">에라토스테네스(기원전 3세기)는 그리스의 학자로, 막대 그림자의 길이를 재어 지구 둘레를 처음으로 꽤 정확하게 계산한 사람으로도 유명하다.</aside>
+    <p>어떤 범위 안의 소수를 모두 찾는 오래된 방법이 있다. 1부터 \(N\)까지의 수를 늘어놓고 다음 순서를 따른다.</p>
+    <ol>
+      <li>1은 소수가 아니므로 지운다.</li>
+      <li>남은 수 가운데 가장 작은 2는 남기고, 2의 배수를 모두 지운다.</li>
+      <li>남은 수 가운데 가장 작은 3은 남기고, 3의 배수를 모두 지운다.</li>
+      <li>이것을 되풀이한다. 끝까지 지워지지 않고 남은 수가 소수다.</li>
+    </ol>
+    <p>체에 거르듯 합성수는 빠져나가고 소수만 남는다고 해서 이 방법을 <b>에라토스테네스의 체</b>라 한다. 1부터 \(N =\) <span class="scrub" data-var="N" data-min="10" data-max="100" data-step="1"></span> 까지의 수에서 <span id="sv-what"></span> 모습이다. 체질한 횟수 <span class="scrub" data-var="r" data-min="0" data-max="4" data-step="1"></span> 을 0부터 4까지 바꾸어 보라.</p>
+    <figure>
+      <svg id="fig2"></svg>
+      <figcaption><b>그림 1.2</b><span id="cap2"></span></figcaption>
+    </figure>
+    <p>남은 수가 왜 소수일까? 각 단계에서 아직 남아 있는 가장 작은 수 \(m\)은 자기보다 작은 어떤 소수의 배수도 아니다. 그런 배수는 앞 단계에서 이미 모두 지웠기 때문이다. 앞에서 본 성질에 따르면 \(m\)의 1이 아닌 가장 작은 약수는 소수인데, 그것이 \(m\)보다 작은 소수일 수는 없으니 \(m\) 자신이다. 곧 \(m\)은 소수다.</p>
+    <aside class="sn">조건 \(a \times a \le N\) 은 제3권 Ⅰ장 「제곱근과 실수」에서 배울 기호로 \(a \le \sqrt{N}\) 이라 쓴다. 그래서 흔히 '\(N\) 이하의 소수를 찾으려면 \(\sqrt{N}\) 이하의 소수로만 체질하면 된다'고 말한다.</aside>
+    <p>그런데 \(N = 100\)일 때는 7의 배수까지만 지워도 남은 25개가 모두 소수다. 11, 13 같은 더 큰 소수의 배수는 지우지 않아도 될까? 100 이하의 합성수 \(n\)을 \(n = a \times b\) \((1 &lt; a \le b)\) 로 쓰면</p>
+    \[ a \times a \le a \times b = n \le 100 \]
+    <p>이므로 \(a\)는 10 이하다. 그러면 \(a\)의 소수인 약수도 10 이하이므로 2, 3, 5, 7 가운데 하나이고, 그 소수는 \(n\)의 약수이기도 하다. 결국 100 이하의 합성수는 모두 2, 3, 5, 7 가운데 어느 하나의 배수이므로 네 번의 체질로 하나도 남김없이 지워진다. 실제로 11의 배수 가운데 100 이하인 합성수 22, 33, …, 99는 모두 더 작은 소수의 배수로 이미 지워져 있다. 처음으로 11만이 지울 수 있는 합성수는 \(11 \times 11 = 121\)이다.</p>
+
+    <aside class="sn"><span class="tag">건너뛰어도 좋다</span>이 상자는 교과서 범위를 조금 넘는다. '그렇지 않다고 가정하면 모순이 생긴다'는 이런 증명 방식(귀류법)은 제4권 Ⅸ장 「집합과 명제」에서 정식으로 배운다.</aside>
+    <div class="further">
+      <div class="label">한 걸음 더 ①</div>
+      <h3>소수는 끝없이 많다</h3>
+      <p>체로 걸러 보면 수가 커질수록 소수가 드물어진다. 1부터 100까지에는 25개, 101부터 200까지에는 21개가 있다. 그렇다면 어딘가에서 소수가 끝나 버리지는 않을까? 약 2300년 전 유클리드는 그렇지 않다는 것을 다음과 같이 보였다.</p>
+      <p>소수가 2, 3, 5, …, \(p\) 로 끝난다고 해 보자. 이 소수를 모두 곱하고 1을 더한 수를 \(Q\)라 하자.</p>
+      \[ Q = 2 \times 3 \times 5 \times \cdots \times p + 1 \]
+      <p>\(Q\)를 목록의 어느 소수로 나누어도 나머지가 1이므로, \(Q\)는 목록의 어느 소수로도 나누어떨어지지 않는다. 그런데 \(Q\)는 1보다 크므로 앞의 성질에 따라 소수인 약수를 가진다. 그 소수는 목록에 없는 소수다. '목록이 소수의 전부'라는 가정과 어긋나므로, 소수는 끝없이 많다.</p>
+      <p>\(Q\) 자신이 소수라는 말은 아니다. \(2 \times 3 \times 5 + 1 = 31\)은 소수지만 \(2 \times 3 \times 5 \times 7 \times 11 \times 13 + 1 = 30031 = 59 \times 509\)는 합성수다. 다만 그 약수 59와 509는 2부터 13까지의 목록에 없는 소수다. 증명에 필요한 것은 그것뿐이다.</p>
+    </div>
+
+    <!-- ===================== 1.2 ===================== -->
+    <h2 data-sec="1.2"><span class="no">1.2</span>거듭제곱</h2>
+    <p>수를 소수로 쪼개다 보면 같은 소수를 여러 번 곱한 식이 자주 나온다. 72를 쪼개면 \(2 \times 2 \times 2 \times 3 \times 3\) 이 된다. 이런 식을 짧게 쓰는 약속부터 정하자.</p>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>같은 수나 문자를 거듭하여 곱한 것을 그 수나 문자의 <b>거듭제곱</b>이라 한다. \(a\)를 \(n\)번 곱한 것을 \(a^n\) 으로 쓰고, \(a\)를 거듭제곱의 <b>밑</b>, \(n\)을 거듭제곱의 <b>지수</b>라 한다.</p>
+      \[ \underbrace{a \times a \times \cdots \times a}_{n} = a^n \tag{1.1} \]
+    </div>
+    <p>\(2^2\)은 '2의 제곱', \(2^3\)은 '2의 세제곱', \(2^4\)은 '2의 네제곱'이라 읽는다. 2를 한 번만 곱한 \(2^1\)은 2 자신으로 약속한다. 몇 가지 예를 보자.</p>
+    <aside class="sn"><span class="tag">자주 하는 실수</span>\(2^3\)은 \(2 \times 3 = 6\)이 아니라 \(2 \times 2 \times 2 = 8\)이다. 또 \(\left(\dfrac{2}{3}\right)^2 = \dfrac{4}{9}\)이지만 괄호가 없는 \(\dfrac{2}{3^2}\)은 \(\dfrac{2}{9}\)이다. 지수는 바로 앞의 것에만 붙는다.</aside>
+    <ul class="plain">
+      <li>\(3 \times 3 \times 3 \times 3 = 3^4 = 81\)</li>
+      <li>\(2 \times 2 \times 2 \times 3 \times 3 = 2^3 \times 3^2 = 72\). 밑이 다르면 따로 묶는다. \(6^5\)처럼 합쳐 쓸 수 없다.</li>
+      <li>\(\dfrac{1}{2} \times \dfrac{1}{2} \times \dfrac{1}{2} = \left(\dfrac{1}{2}\right)^3 = \dfrac{1}{8}\). 분수의 거듭제곱은 분수 전체를 괄호로 감싼다.</li>
+      <li>\(10 \times 10 \times 10 = 10^3 = 1000\). 10의 거듭제곱은 1 뒤에 0이 지수만큼 붙는다. \(1\,\mathrm{km} = 10^3\,\mathrm{m}\) 이다.</li>
+    </ul>
+
+    <h3>거듭제곱은 빨리 커진다</h3>
+    <p>종이 한 장을 반으로 자르고, 자른 조각들을 겹쳐서 다시 반으로 자르는 일을 되풀이해 보자. 자를 때마다 조각 수가 두 배가 되므로 \(n\)번 자르면 조각은 \(2^n\)개다. 자른 횟수 \(n =\) <span class="scrub" data-var="e" data-min="0" data-max="10" data-step="1"></span> 일 때 조각은 <span class="num" id="pw3"></span> 개다.</p>
+    <figure>
+      <svg id="fig3"></svg>
+      <figcaption><b>그림 1.3</b><span id="cap3"></span></figcaption>
+    </figure>
+    <p>\(2 \times 10 = 20\)이지만 \(2^{10} = 1024\)이다. 같은 수를 되풀이해 더한 것이 곱셈이라면 같은 수를 되풀이해 곱한 것이 거듭제곱이고, 그래서 거듭제곱은 곱셈보다 훨씬 빨리 커진다.</p>
+    <aside class="sn"><span class="tag">로봇공학으로 가는 길</span>로봇의 관절과 바퀴에는 돌아간 각도를 재는 <b>엔코더</b>가 달려 있다. \(n\)비트 엔코더는 한 바퀴를 \(2^n\)칸으로 나누어 읽는다. 12비트라면 \(2^{12} = 4096\)칸, 한 칸이 약 0.09°다. 바퀴 엔코더의 칸 수로 로봇이 간 거리를 셈하는 일은 제10권 Ⅺ장 「이동 로봇의 기구학」의 오도메트리로 이어진다.</aside>
+    <p>그림 오른쪽의 원판처럼 한 바퀴를 \(2^n\)칸으로 나누는 일은 컴퓨터와 로봇에서 늘 일어난다. 디지털 장치는 0과 1 두 가지만 쓰는 자리(비트)로 수를 나타내는데, 자리 하나는 2가지, 자리 둘은 00, 01, 10, 11의 4가지, 자리 셋은 8가지처럼 자리가 하나 늘 때마다 경우의 수가 두 배가 된다. 그래서 \(n\)자리로는 \(2^n\)가지 번호를 붙일 수 있다.</p>
+    <aside class="sn">\(2^3 \times 2^2\)은 2를 3번 곱하고 다시 2번 곱한 것이니 \(2^5\)이다. 거듭제곱끼리 곱하고 나누는 이런 규칙(지수법칙)은 제2권 Ⅱ장 「식의 계산」에서 정리한다.</aside>
+    <p>이 장에서 거듭제곱이 하는 일은 무엇보다 <b>소인수분해를 짧게 적는 것</b>이다. \(2 \times 2 \times 2 \times 2 \times 2 \times 3 \times 3 \times 3\) 보다 \(2^5 \times 3^3\) 이 훨씬 읽기 쉽고, 2가 몇 번, 3이 몇 번 들어 있는지가 지수로 한눈에 보인다. 다음 절부터는 이 지수가 주인공이다.</p>
+
+    <!-- ===================== 1.3 ===================== -->
+    <h2 data-sec="1.3"><span class="no">1.3</span>소인수분해</h2>
+    <p>자연수 \(a, b, c\)에 대하여 \(a = b \times c\)일 때 \(b\)와 \(c\)를 \(a\)의 <b>인수</b>라 한다. 인수는 약수의 다른 이름이다. 인수 가운데 소수인 것을 <b>소인수</b>라 한다. 예를 들어 12의 인수는 1, 2, 3, 4, 6, 12이고, 그 가운데 소인수는 2와 3이다.</p>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>1보다 큰 자연수를 소인수만의 곱으로 나타내는 것을 그 수를 <b>소인수분해</b>한다고 한다.</p>
+    </div>
+    <p>합성수는 1.1절에서 본 것처럼 더 작은 두 수의 곱으로 쪼갤 수 있다. 쪼갠 수가 또 합성수이면 다시 쪼갠다. 수는 쪼갤 때마다 작아지므로 이 일은 언젠가 끝나고, 끝났을 때 남는 것은 더 쪼갤 수 없는 수, 곧 소수뿐이다. 60으로 해 보자.</p>
+    <div class="derive">
+      <span>\(60\)</span><span>\(=\)</span><span>\(2 \times 30\)</span><span class="n">60을 나누어떨어지게 하는 가장 작은 소수 2로 나눈다</span>
+      <span></span><span>\(=\)</span><span>\(2 \times 2 \times 15\)</span><span class="n">\(30 = 2 \times 15\)</span>
+      <span></span><span>\(=\)</span><span>\(2 \times 2 \times 3 \times 5\)</span><span class="n">\(15 = 3 \times 5\). 모두 소수가 되었다</span>
+      <span></span><span>\(=\)</span><span>\(2^2 \times 3 \times 5\)</span><span class="n">같은 소인수의 곱은 거듭제곱으로</span>
+    </div>
+    <p>소인수분해한 결과는 보통 마지막 줄처럼 <b>작은 소인수부터 차례로</b> 쓰고, 같은 소인수의 곱은 <b>거듭제곱으로</b> 나타낸다.</p>
+
+    <h3>인수 나무와 나눗셈</h3>
+    <p>쪼개는 과정을 그림으로 그리면 나뭇가지처럼 갈라지는 <b>인수 나무</b>가 된다. 매번 가장 작은 소수로 나누어 나가면 같은 계산을 나눗셈 꼴로 세로로 적을 수도 있다. 몫이 소수가 될 때까지 나누고, 나눈 소수들과 마지막 몫을 모두 곱하면 된다. \(n =\) <span class="scrub" data-var="n3" data-min="2" data-max="300" data-step="1"></span> 을 바꾸어 보라.</p>
+    <figure>
+      <svg id="fig4"></svg>
+      <figcaption><b>그림 1.4</b><span id="cap4"></span></figcaption>
+    </figure>
+    <aside class="sn"><span class="tag">자주 하는 실수</span>나눗셈으로 소인수분해할 때 맨 아래에 남은 몫도 소인수다. 60을 나누어 \(2^2 \times 3\)으로 끝내면 맨 아래의 5를 빠뜨린 것이다. 끝낸 뒤에는 다시 곱해서 원래 수가 나오는지 확인하는 습관을 들이자.</aside>
+    <p>꼭 가장 작은 소수부터 나눌 필요는 없다. 인수 나무는 아무렇게나 쪼개도 된다. 60을 처음에 \(6 \times 10\)으로 쪼개도, \(4 \times 15\)로 쪼개도</p>
+    \[ \begin{aligned} 60 &= 6 \times 10 = (2 \times 3) \times (2 \times 5) \\ 60 &= 4 \times 15 = (2 \times 2) \times (3 \times 5) \end{aligned} \]
+    <p>결과는 똑같이 \(2^2 \times 3 \times 5\)이다. 우연이 아니다.</p>
+
+    <h3>소인수분해는 한 가지뿐이다</h3>
+    <div class="def">
+      <div class="label">정리 · 산술의 기본정리</div>
+      <p>1보다 큰 자연수는 소인수의 곱으로 나타낼 수 있고, 곱하는 순서를 무시하면 그 방법은 <b>단 한 가지</b>뿐이다.</p>
+    </div>
+    <aside class="sn">1을 소수로 치면 \(6 = 2 \times 3 = 1 \times 2 \times 3 = 1 \times 1 \times 2 \times 3 = \cdots\) 처럼 소인수분해가 끝없이 많아진다. 수학자들이 1을 소수에서 빼기로 약속한 진짜 이유가 이 정리를 지키기 위해서다.</aside>
+    <p>'나타낼 수 있다'는 앞에서 쪼개기가 언젠가 끝난다는 것으로 보았다. '한 가지뿐'의 증명은 중학교 범위를 넘으므로 여기서는 증명된 사실로 받아들이고 쓴다. 이 정리 덕분에 소인수분해는 그 수의 <b>지문</b> 같은 것이 된다. \(72 = 2^3 \times 3^2\) 만 보면 72가 어떤 수인지 모두 알 수 있다. 특히 약수를 하나도 빠짐없이 찾을 수 있다.</p>
+
+    <h3>소인수분해로 약수 찾기</h3>
+    <p>\(72 = 2^3 \times 3^2\) 의 약수 \(d\)를 생각하자. \(72 = d \times e\) 일 때 \(d\)와 \(e\)를 각각 소인수분해해서 이어 붙이면 72의 소인수분해가 된다. 소인수분해는 한 가지뿐이므로 \(d\)에는 2와 3 말고 다른 소인수가 있을 수 없고, 2는 많아야 3번, 3은 많아야 2번 들어 있다. 거꾸로 2를 0번부터 3번까지, 3을 0번부터 2번까지 곱한 수는 모두 72의 약수다. 따라서 72의 약수는</p>
+    <p style="text-align:center">2의 거듭제곱 \(1,\ 2,\ 4,\ 8\) 가운데 하나 &nbsp;\(\times\)&nbsp; 3의 거듭제곱 \(1,\ 3,\ 9\) 가운데 하나</p>
+    <p>이고, 그 개수는 \(4 \times 3 = 12\)이다. 이것을 표로 늘어놓아 보자. 2를 <span class="scrub" data-var="da" data-min="0" data-max="4" data-step="1"></span> 번, 3을 <span class="scrub" data-var="db" data-min="0" data-max="3" data-step="1"></span> 번 곱한 수 \(n =\) <span id="n5"></span> 의 약수가 아래 표의 칸을 하나씩 차지한다.</p>
+    <figure>
+      <svg id="fig5"></svg>
+      <figcaption><b>그림 1.5</b><span id="cap5"></span></figcaption>
+    </figure>
+    <aside class="sn"><b>왜 1을 더하는가?</b><br>지수가 3이면 2를 '곱하지 않기, 1번, 2번, 3번' 곱하는 4가지 선택이 있다. '곱하지 않기'가 하나 더 있어서 지수보다 1이 많다.</aside>
+    <p>일반적으로 \(n = p^a \times q^b\) (\(p, q\)는 서로 다른 소수)이면 \(n\)의 약수의 개수는 \((a + 1) \times (b + 1)\)이다. 소인수가 셋이면 \((a + 1) \times (b + 1) \times (c + 1)\)로, 소인수가 늘어나도 같은 방식으로 지수마다 1을 더해 곱한다. 예를 들어 \(360 = 2^3 \times 3^2 \times 5\)의 약수는 \(4 \times 3 \times 2 = 24\)개다. 약수를 하나하나 나열하지 않고도 그 개수를 안다.</p>
+
+    <h3>어떤 자연수의 제곱인 수</h3>
+    <p>\(144 = 2^4 \times 3^2\)처럼 소인수분해했을 때 <b>지수가 모두 짝수</b>이면 소인수를 똑같이 둘로 나누어</p>
+    \[ 144 = (2^2 \times 3) \times (2^2 \times 3) = 12^2 \]
+    <p>처럼 어떤 자연수의 제곱으로 쓸 수 있다. 거꾸로 어떤 자연수를 제곱하면 소인수가 모두 두 배로 들어가므로 지수가 모두 짝수가 된다. 이것을 이용하면 다음과 같은 문제를 풀 수 있다.</p>
+    <p><b>예.</b> 180에 될 수 있는 대로 작은 자연수를 곱하여 어떤 자연수의 제곱이 되게 하려면 무엇을 곱해야 할까? \(180 = 2^2 \times 3^2 \times 5\)에서 지수가 홀수인 소인수는 5뿐이다. 5를 한 번 더 곱하면 \(180 \times 5 = 900 = 2^2 \times 3^2 \times 5^2 = 30^2\)이 된다. 답은 5다.</p>
+    <aside class="sn">두 큰 소수를 곱하기는 쉽지만, 그 곱을 다시 소인수분해하기는 수가 수백 자리쯤 되면 컴퓨터로도 사실상 불가능할 만큼 어렵다. 인터넷 보안에 쓰이는 RSA 암호가 바로 이 어려움을 이용한다.</aside>
+    <p>작은 수의 소인수분해는 손으로도 금방 하지만, 소인수분해가 늘 쉬운 것은 아니다. 큰 수일수록 어떤 소수로 나누어지는지 찾기가 급격히 어려워진다. 다음 절의 '한 걸음 더'에서는 소인수분해를 하지 않고도 최대공약수를 구하는 방법을 본다.</p>
+
+    <!-- ===================== 1.4 ===================== -->
+    <h2 data-sec="1.4"><span class="no">1.4</span>최대공약수와 최소공배수</h2>
+    <p>12와 18의 약수를 나란히 적어 보자.</p>
+    <ul class="plain">
+      <li>12의 약수: 1, 2, 3, 4, 6, 12</li>
+      <li>18의 약수: 1, 2, 3, 6, 9, 18</li>
+    </ul>
+    <p>두 수에 공통인 약수 1, 2, 3, 6을 12와 18의 <b>공약수</b>라 하고, 그 가운데 가장 큰 6을 <b>최대공약수</b>라 한다. 공약수 1, 2, 3, 6이 모두 최대공약수 6의 약수라는 점을 눈여겨보자. 이것은 언제나 성립하며, 이유는 곧 본다. 이번에는 배수를 적어 보자.</p>
+    <ul class="plain">
+      <li>12의 배수: 12, 24, 36, 48, 60, 72, 84, 96, 108, …</li>
+      <li>18의 배수: 18, 36, 54, 72, 90, 108, …</li>
+    </ul>
+    <p>두 수에 공통인 배수 36, 72, 108, …을 <b>공배수</b>, 그 가운데 가장 작은 36을 <b>최소공배수</b>라 한다. 공배수는 모두 최소공배수 36의 배수다. 공배수는 끝없이 커지므로 '최대공배수'는 생각하지 않는다.</p>
+    <div class="def">
+      <div class="label">정의</div>
+      <p>최대공약수가 1인 두 자연수를 <b>서로소</b>라 한다. &nbsp; 예) 8과 15, 9와 10</p>
+    </div>
+    <aside class="sn"><b>서로소 ≠ 소수</b><br>서로소인 두 수가 소수일 필요는 없다. \(8 = 2^3\)과 \(15 = 3 \times 5\)는 둘 다 합성수이지만 공통인 소인수가 없어서 서로소다. 서로 다른 두 소수는 언제나 서로소다.</aside>
+    <p>서로소는 두 수 사이의 관계를 나타내는 말이다. '8은 서로소이다'라는 말은 뜻이 없고, '8과 15는 서로소이다'처럼 써야 한다.</p>
+
+    <h3>소인수분해로 구하기</h3>
+    <p>수가 커지면 약수와 배수를 나열하기가 번거롭다. 소인수분해를 이용하자.</p>
+    \[ 12 = 2^2 \times 3, \qquad 18 = 2 \times 3^2 \]
+    <p>12와 18의 공약수 \(d\)도 1.3절에서처럼 2와 3만으로 이루어진다. 2는 12에 두 번, 18에 한 번 들어 있으므로, 두 수를 모두 나누어떨어지게 하려면 \(d\)에 2는 많아야 한 번, 곧 <b>작은 쪽</b>만큼 들어갈 수 있다. 3도 마찬가지로 많아야 한 번이다. 그러니 가장 큰 공약수는 \(2 \times 3 = 6\)이다. 반대로 공배수는 12의 배수이므로 2를 적어도 두 번, 18의 배수이므로 3을 적어도 두 번 가져야 한다. 곧 <b>큰 쪽</b>만큼 가져야 하고, 가장 작은 공배수는 \(2^2 \times 3^2 = 36\)이다.</p>
+    <div class="def">
+      <div class="label">정리</div>
+      <ul class="plain">
+        <li><b>최대공약수</b>: 공통인 소인수를 모두 곱한다. 지수가 다르면 <b>작은 것</b>을 택한다.</li>
+        <li><b>최소공배수</b>: 공통인 소인수와 공통이 아닌 소인수를 모두 곱한다. 지수가 다르면 <b>큰 것</b>을 택한다.</li>
+      </ul>
+    </div>
+    <p>두 수 \(a =\) <span class="scrub" data-var="ga" data-min="2" data-max="120" data-step="1"></span>, \(b =\) <span class="scrub" data-var="gb" data-min="2" data-max="120" data-step="1"></span> 로 직접 확인해 보라. 그림은 소인수마다 그 소수를 지수만큼 쌓은 기둥이다. 왼쪽 기둥이 \(a\), 오른쪽 기둥이 \(b\)다.</p>
+    <figure>
+      <svg id="fig6"></svg>
+      <figcaption><b>그림 1.6</b><span id="cap6"></span></figcaption>
+    </figure>
+    <table class="sum">
+      <thead><tr><th></th><th>수</th><th>소인수분해</th></tr></thead>
+      <tbody>
+        <tr><td>\(a\)</td><td><span class="num" id="t6a"></span></td><td id="f6a"></td></tr>
+        <tr><td>\(b\)</td><td><span class="num" id="t6b"></span></td><td id="f6b"></td></tr>
+        <tr><td>최대공약수 \(G\)</td><td><span class="num" id="t6g"></span></td><td id="f6g"></td></tr>
+        <tr><td>최소공배수 \(L\)</td><td><span class="num" id="t6l"></span></td><td id="f6l"></td></tr>
+      </tbody>
+    </table>
+    <p>이제 앞에서 미뤄 둔 이유가 보인다. 공약수는 각 소인수를 '작은 쪽 지수' 이하로만 가지므로 최대공약수의 약수다. 마찬가지로 공배수는 각 소인수를 '큰 쪽 지수' 이상 가지므로 최소공배수의 배수다.</p>
+    <aside class="sn">이 관계는 두 수에서만 성립한다. 세 수의 최대공약수와 최소공배수의 곱은 일반적으로 세 수의 곱과 같지 않다. 예를 들어 2, 2, 2이면 \(2 \times 2 \ne 8\)이다.</aside>
+    <p>그림에서 소인수마다 한 기둥은 작은 쪽(최대공약수에 들어감), 다른 기둥은 큰 쪽(최소공배수에 들어감)이 된다. 두 기둥을 합치면 원래 두 수가 가진 그 소인수 전부이므로, 최대공약수를 \(G\), 최소공배수를 \(L\)이라 하면 다음이 성립한다.</p>
+    \[ G \times L = a \times b \tag{1.2} \]
+    <p>지금 그림의 두 수로 확인하면 <span id="gl6"></span> 이다.</p>
+
+    <h3>공약수로 나누어 구하기</h3>
+    <p>소인수분해를 따로 하지 않고 두 수를 공약수로 함께 나누어 나가는 방법도 있다. 몫이 서로소가 될 때까지 나눈다.</p>
+    \[ \begin{array}{r|rr} 2 & 12 & 18 \\ \hline 3 & 6 & 9 \\ \hline & 2 & 3 \end{array} \]
+    <p>왼쪽에 나눈 수를 모두 곱하면 최대공약수 \(2 \times 3 = 6\)이고, 여기에 맨 아래 몫까지 모두 곱하면 최소공배수 \(2 \times 3 \times 2 \times 3 = 36\)이다. 왼쪽의 수들은 두 수가 공통으로 가진 소인수이고, 맨 아래의 몫은 각자에게만 남은 부분이기 때문이다.</p>
+
+    <h3>활용 — 똑같이 나누기와 다시 만나기</h3>
+    <p><b>최대공약수의 활용.</b> 사탕 48개와 초콜릿 60개를 남김없이 학생들에게 똑같이 나누어 주려 한다. 학생 수는 48과 60의 공약수여야 하고, 될 수 있는 대로 많은 학생에게 나누려면 최대공약수를 택한다. \(48 = 2^4 \times 3\), \(60 = 2^2 \times 3 \times 5\)이므로 최대공약수는 \(2^2 \times 3 = 12\)이다. 12명에게 사탕 4개, 초콜릿 5개씩 나누어 줄 수 있다.</p>
+    <p><b>최소공배수의 활용.</b> 맞물려 도는 두 톱니바퀴를 생각하자. 톱니바퀴 A의 톱니는 <span class="scrub" data-var="ta" data-min="8" data-max="24" data-step="1"></span> 개, B의 톱니는 <span class="scrub" data-var="tb" data-min="8" data-max="24" data-step="1"></span> 개다. 처음에 A의 붉은 톱니가 B의 0번 자리(톱니 사이의 홈)에 들어가 있다.</p>
+    <figure>
+      <svg id="fig7"></svg>
+      <figcaption><b>그림 1.7</b><span id="cap7"></span></figcaption>
+    </figure>
+    <p>톱니가 하나 지나갈 때마다 두 바퀴는 똑같이 한 칸씩 돈다. A의 붉은 톱니는 톱니가 \(a\)개 지나갈 때마다, 곧 A가 한 바퀴 돌 때마다 맞물리는 곳으로 돌아온다. 그동안 B도 \(a\)칸 돌았으므로, 붉은 톱니가 들어가는 B의 자리는 \(a,\ 2a,\ 3a,\ \ldots\)를 B의 톱니 수 \(b\)로 나눈 나머지 번호의 자리다. 두 바퀴가 처음 모습으로 함께 돌아오려면 지나간 톱니 수가 \(a\)의 배수이면서 \(b\)의 배수, 곧 공배수여야 하고, 가장 먼저 돌아오는 때는 최소공배수만큼 지나갔을 때다. <span id="gear-say"></span></p>
+    <aside class="sn"><span class="tag">로봇공학으로 가는 길</span>기계 설계에서는 맞물리는 두 기어의 톱니 수를 일부러 서로소로 고르기도 한다(헌팅 톱니, hunting tooth). 그러면 한 톱니가 상대 기어의 모든 톱니와 고루 맞물려, 어느 톱니에 작은 흠이 있어도 늘 같은 짝끼리만 부딪혀 한곳이 빨리 닳는 일이 없다. 모터의 빠른 회전을 줄여 관절의 힘을 키우는 로봇의 감속기도 이런 기어로 이루어져 있다.</aside>
+    <p>그림에서 두 톱니 수가 서로소일 때(예: 12와 19)와 아닐 때(예: 12와 18)를 비교해 보라. 최대공약수를 \(G\)라 하면 A의 한 톱니가 들어가는 B의 자리는 \(b\)곳 가운데 \(b \div G\)곳뿐이다. 서로소이면 \(G = 1\)이므로 B의 모든 자리를 한 번씩 거친다.</p>
+
+    <aside class="sn"><span class="tag">건너뛰어도 좋다</span>호제법(互除法)은 '서로 나눈다'는 뜻이다. 약 2300년 전 유클리드의 『원론』 7권에 실려 있으며, 지금도 컴퓨터가 최대공약수를 구할 때 쓰는 방법이다.</aside>
+    <div class="further">
+      <div class="label">한 걸음 더 ②</div>
+      <h3>유클리드 호제법 — 나눗셈만으로 최대공약수 구하기</h3>
+      <p>1.3절에서 본 것처럼 큰 수는 소인수분해가 어렵다. 그런데 최대공약수는 소인수분해 없이 나눗셈만 되풀이해서 구할 수 있다. 바탕이 되는 사실은 이것이다.</p>
+      <p style="text-align:center">\(a = q \times b + r\) 이면, \(a\)와 \(b\)의 공약수는 \(b\)와 \(r\)의 공약수와 같다.</p>
+      <p>\(d\)가 \(a\)와 \(b\)의 공약수이면 \(a\)와 \(q \times b\)가 모두 \(d\)의 배수이므로 그 차 \(r = a - q \times b\)도 \(d\)의 배수다. 거꾸로 \(d\)가 \(b\)와 \(r\)의 공약수이면 \(a = q \times b + r\)도 \(d\)의 배수다. 공약수가 똑같으니 최대공약수도 같다. 그러므로 큰 수를 작은 수로 나눈 나머지로 바꾸어 가며 나머지가 0이 될 때까지 나누면, 마지막으로 나눈 수가 처음 두 수의 최대공약수다. 위 그림 1.6의 두 수로 해 보면 다음과 같다.</p>
+      <div id="eu"></div>
+      <p id="eu-say"></p>
+    </div>
+
+    <aside class="sn">분수를 통분할 때 가장 작은 공통분모는 두 분모의 최소공배수다. 예를 들어 \(\tfrac{1}{12} + \tfrac{1}{18} = \tfrac{3}{36} + \tfrac{2}{36} = \tfrac{5}{36}\). 제1권 Ⅱ장 「정수와 유리수」의 덧셈과 뺄셈에서 쓰이고, 분모를 소인수분해하는 일은 제2권 Ⅰ장 「유리수와 순환소수」에서 유한소수를 판별할 때 다시 나온다.</aside>
+    <p>이 장에서 한 일을 돌아보면, 자연수를 소인수분해하는 순간 약수의 개수, 제곱수인지 아닌지, 두 수의 최대공약수와 최소공배수가 모두 지수를 비교하는 일로 바뀌었다. 곱셈의 문제를 지수라는 더 단순한 수의 문제로 바꾸는 것, 이것이 소인수분해의 힘이다.</p>
+
+    <!-- ===================== 정리 ===================== -->
+    <h2 data-sec="정리" id="summary"><span class="no">✦</span>정리</h2>
+    <table class="sum">
+      <thead><tr><th></th><th>뜻 · 구하는 법</th><th style="width:210px">예</th></tr></thead>
+      <tbody>
+        <tr><td>소수</td><td>1보다 크고 약수가 1과 자기 자신뿐인 수</td><td>2, 3, 5, 7, 11, 13</td></tr>
+        <tr><td>합성수</td><td>1보다 크고 소수가 아닌 수. 약수가 3개 이상. 1은 어느 쪽도 아니다</td><td>4, 6, 9, 15</td></tr>
+        <tr><td>거듭제곱</td><td>\(a\)를 \(n\)번 곱한 것 \(a^n\). \(a\)는 밑, \(n\)은 지수</td><td>\(2 \times 2 \times 2 = 2^3\)</td></tr>
+        <tr><td>소인수분해</td><td>소인수만의 곱으로 나타내기. 순서를 무시하면 한 가지뿐</td><td>\(60 = 2^2 \times 3 \times 5\)</td></tr>
+        <tr><td>약수의 개수</td><td>\(p^a \times q^b\) 이면 \((a + 1) \times (b + 1)\)</td><td>\(72 = 2^3 \times 3^2\): 12개</td></tr>
+        <tr><td>최대공약수</td><td>공통인 소인수, 지수는 작은 쪽. 공약수는 모두 최대공약수의 약수</td><td>12, 18 → \(2 \times 3 = 6\)</td></tr>
+        <tr><td>최소공배수</td><td>모든 소인수, 지수는 큰 쪽. 공배수는 모두 최소공배수의 배수</td><td>12, 18 → \(2^2 \times 3^2 = 36\)</td></tr>
+        <tr><td>두 수의 관계</td><td>\(G \times L = a \times b\). 최대공약수가 1이면 서로소</td><td>\(6 \times 36 = 12 \times 18\)</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ===================== 확인 ===================== -->
+    <h2 data-sec="확인" id="check"><span class="no">✎</span>스스로 확인</h2>
+    <details class="ex">
+      <summary><span class="k">1.</span><span>다음 수를 소수, 합성수, 어느 쪽도 아닌 수로 나누시오. &nbsp;1, 2, 9, 17, 21, 29, 51, 57</span><span class="open">답 보기</span></summary>
+      <div class="ans">소수: 2, 17, 29. &nbsp;합성수: \(9 = 3^2\), \(21 = 3 \times 7\), \(51 = 3 \times 17\), \(57 = 3 \times 19\). &nbsp;어느 쪽도 아닌 수: 1.<br>51과 57은 소수처럼 보이지만 각 자리 숫자의 합(6, 12)이 3의 배수라서 3으로 나누어떨어진다.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">2.</span><span>거듭제곱을 써서 나타내시오. &nbsp;(1) \(3 \times 5 \times 3 \times 3 \times 5\) &nbsp; (2) \(\tfrac{1}{7} \times \tfrac{1}{7} \times \tfrac{1}{7} \times \tfrac{1}{7}\) &nbsp; 또 (3) \(2^5\)의 값을 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">(1) 3이 3번, 5가 2번이므로 \(3^3 \times 5^2\). &nbsp;(2) \(\left(\dfrac{1}{7}\right)^4\). &nbsp;(3) \(2 \times 2 \times 2 \times 2 \times 2 = 32\).</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">3.</span><span>252를 소인수분해하고, 소인수를 모두 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">\(252 = 2 \times 126 = 2 \times 2 \times 63 = 2 \times 2 \times 3 \times 21 = 2 \times 2 \times 3 \times 3 \times 7\). 따라서 \(252 = 2^2 \times 3^2 \times 7\)이고 소인수는 2, 3, 7이다. (검산: \(4 \times 9 \times 7 = 252\))</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">4.</span><span>200의 약수의 개수를 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">\(200 = 2^3 \times 5^2\)이므로 약수의 개수는 \((3 + 1) \times (2 + 1) = 12\)이다. 실제로 1, 2, 4, 5, 8, 10, 20, 25, 40, 50, 100, 200의 12개다.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">5.</span><span>108에 될 수 있는 대로 작은 자연수를 곱하여 어떤 자연수의 제곱이 되게 하려고 한다. 곱해야 할 수와, 그때 어떤 자연수의 제곱이 되는지 구하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">\(108 = 2^2 \times 3^3\). 지수가 홀수인 3을 한 번 더 곱하면 모든 지수가 짝수가 된다. \(108 \times 3 = 324 = 2^2 \times 3^4 = (2 \times 3^2)^2 = 18^2\). 곱할 수는 3, 결과는 18의 제곱이다.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">6.</span><span>60과 126의 최대공약수와 최소공배수를 소인수분해를 이용하여 구하고, 식 (1.2)가 성립하는지 확인하시오.</span><span class="open">답 보기</span></summary>
+      <div class="ans">\(60 = 2^2 \times 3 \times 5\), \(126 = 2 \times 3^2 \times 7\).<br>최대공약수: 공통 소인수 2, 3을 작은 지수로 \(2 \times 3 = 6\).<br>최소공배수: 모든 소인수를 큰 지수로 \(2^2 \times 3^2 \times 5 \times 7 = 1260\).<br>확인: \(6 \times 1260 = 7560\), \(60 \times 126 = 7560\). 같다.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">7.</span><span>가로 84 cm, 세로 60 cm인 직사각형 바닥에 크기가 같은 정사각형 타일을 빈틈없이 깔려고 한다. 될 수 있는 대로 큰 타일을 쓸 때, 타일 한 변의 길이와 필요한 타일의 수를 구하시오. <span class="lv">활용</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">타일 한 변은 84와 60을 모두 나누어떨어지게 해야 하므로 공약수이고, 가장 큰 것은 최대공약수다. \(84 = 2^2 \times 3 \times 7\), \(60 = 2^2 \times 3 \times 5\)이므로 최대공약수는 \(2^2 \times 3 = 12\). 한 변 12 cm, 가로로 \(84 \div 12 = 7\)장, 세로로 \(60 \div 12 = 5\)장, 모두 \(7 \times 5 = 35\)장.</div>
+    </details>
+    <details class="ex">
+      <summary><span class="k">8.</span><span>톱니 수가 18개인 톱니바퀴 A와 30개인 톱니바퀴 B가 맞물려 돈다. (1) 처음 맞물린 두 톱니가 다시 처음으로 맞물릴 때까지 A와 B는 각각 몇 바퀴 도는가? (2) A의 한 톱니가 들어가는 B의 자리는 몇 곳인가? (3) B의 톱니 수를 31개로 바꾸면 (1), (2)의 답은 어떻게 되는가? <span class="lv">활용 · 심화</span></span><span class="open">답 보기</span></summary>
+      <div class="ans">(1) 지나간 톱니 수가 18과 30의 최소공배수일 때다. \(18 = 2 \times 3^2\), \(30 = 2 \times 3 \times 5\)이므로 최소공배수는 \(2 \times 3^2 \times 5 = 90\). A는 \(90 \div 18 = 5\)바퀴, B는 \(90 \div 30 = 3\)바퀴.<br>(2) 최대공약수는 \(2 \times 3 = 6\)이므로 30곳 가운데 \(30 \div 6 = 5\)곳.<br>(3) 31은 소수이고 18의 약수가 아니므로 18과 31은 서로소다. 최소공배수는 \(18 \times 31 = 558\), A는 \(558 \div 18 = 31\)바퀴, B는 \(558 \div 31 = 18\)바퀴. 최대공약수가 1이므로 B의 31곳 모두에 들어간다. 맞물림이 고르게 퍼지는 대신, 처음 모습으로 돌아오기까지는 훨씬 오래 걸린다.</div>
+    </details>
+  </article>
+</div>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/curriculum.js"></script>
+<script src="../assets/book.js"></script>
+<script>
+/* ============ 이 장의 그림 ============ */
+const B = Book;
+const M = s => katex.renderToString(s, { throwOnError: false });   // 문장 속 수식
+const $ = id => document.getElementById(id);
+const S = { n1: 12, N: 100, r: 1, e: 3, n3: 180, da: 3, db: 2, ga: 24, gb: 90, ta: 12, tb: 18 };
+
+/* ---------- 수 도우미 ---------- */
+const isPrime = n => { if (n < 2) return false; for (let p = 2; p * p <= n; p++) if (n % p === 0) return false; return true; };
+const divisors = n => { const d = []; for (let k = 1; k <= n; k++) if (n % k === 0) d.push(k); return d; };
+const gcd = (a, b) => { while (b) [a, b] = [b, a % b]; return a; };
+function factor(n) {               // [[소수, 지수], …]
+  const f = [];
+  for (let p = 2; p * p <= n; p++) { let e = 0; while (n % p === 0) { n /= p; e++; } if (e) f.push([p, e]); }
+  if (n > 1) f.push([n, 1]);
+  return f;
+}
+const texFac = f => f.length ? f.map(([p, e]) => e > 1 ? `${p}^{${e}}` : `${p}`).join(' \\times ') : '1';
+const svgFac = f => f.length ? f.map(([p, e]) => e > 1 ? `${p}^${e}` : `${p}`).join(' × ') : '1';
+// 픽셀 좌표 그대로 쓰는 판 (y 가 아래로)
+const pix = (C, w, h) => C.panel({ x: [0, w], y: [h, 0] });
+
+/* 그림 1.1  직사각형 배열과 약수 */
+function fig1() {
+  const n = S.n1, ds = divisors(n), bands = ds.filter(d => d * d <= n), prime = isPrime(n);
+  const W = 640, H = 290, C = B.fig('fig1', { w: W, h: H }), F = pix(C, W, H);
+  const s = 13;
+  let y = 22;
+  bands.forEach(d => {
+    const cols = n / d;
+    F.text(62, y + (d - 1) * s / 2 + 5, `${d} × ${cols}`, { anchor: 'end', cls: prime ? 't-acc' : '' });
+    for (let r = 0; r < d; r++) for (let c = 0; c < cols; c++) F.point(92 + c * s, y + r * s, prime ? 'p-acc' : 'p-ink', 4);
+    y += (d - 1) * s + 26;
+  });
+  C.done();
+  let cap;
+  if (n === 1) cap = `돌 1개로는 1 × 1 하나뿐이다. 1의 약수는 1 하나뿐이다.`;
+  else if (prime) cap = `돌 ${n}개는 한 줄로밖에 늘어놓을 수 없다. 약수는 1과 ${n}, 두 개뿐이다. ${n}은 <strong>소수</strong>다.`;
+  else {
+    const sq = bands[bands.length - 1] ** 2 === n;
+    cap = `돌 ${n}개로 만드는 직사각형 ${bands.length}가지. 줄 수와 한 줄의 개수를 모으면 약수 ${ds.join(', ')}, 모두 ${ds.length}개다.` +
+      (sq ? ` ${Math.sqrt(n)} × ${Math.sqrt(n)} 정사각형은 돌려도 같은 모양이라 약수의 개수가 홀수다.` : '');
+  }
+  $('cap1').innerHTML = cap;
+}
+
+/* 그림 1.2  에라토스테네스의 체 */
+function fig2() {
+  const { N, r } = S, P = [2, 3, 5, 7], used = P.slice(0, r);
+  const crossed = new Set([1]);
+  used.forEach(p => { for (let k = 2 * p; k <= 100; k += p) crossed.add(k); });
+  const left = [];   // 아직 남은 합성수
+  for (let k = 2; k <= N; k++) if (!crossed.has(k) && !isPrime(k)) left.push(k);
+  const done = left.length === 0;
+  const W = 640, H = 362, C = B.fig('fig2', { w: W, h: H }), F = pix(C, W, H);
+  const cw = 58, ch = 34, x0 = 30, y0 = 8;
+  for (let i = 0; i <= 10; i++) {
+    F.line(x0 + i * cw, y0, x0 + i * cw, y0 + 10 * ch, 'grid');
+    F.line(x0, y0 + i * ch, x0 + 10 * cw, y0 + i * ch, 'grid');
+  }
+  let cnt = 0;
+  for (let k = 1; k <= N; k++) {
+    const cx = x0 + ((k - 1) % 10 + 0.5) * cw, cy = y0 + (Math.floor((k - 1) / 10) + 0.5) * ch;
+    if (crossed.has(k)) {
+      F.text(cx, cy + 5, String(k), { anchor: 'middle', cls: 't-mut' });
+      F.line(cx - 11, cy + 8, cx + 11, cy - 8, 'c-thin');
+      continue;
+    }
+    const pr = isPrime(k);
+    if (pr) cnt++;
+    if (done) F.rect(cx - cw / 2 + 2, cy - ch / 2 + 2, cx + cw / 2 - 2, cy + ch / 2 - 2, 'sq');
+    if (used.includes(k)) F.point(cx, cy, 'p-ring', 14);
+    F.text(cx, cy + 6, String(k), { anchor: 'middle', cls: 't-lg' + (done || used.includes(k) ? ' t-acc' : '') });
+  }
+  C.done();
+  $('sv-what').textContent = r === 0 ? '1만 지운' : `1을 지우고 ${used.join(', ')}의 배수(자기 자신은 남김)를 지운`;
+  const q = [2, 3, 5, 7, 11].find(p => p * p > N);
+  let cap;
+  if (done) {
+    cap = `${q} × ${q} = ${q * q} &gt; ${N} 이므로 ${q} 이상의 소수로 체질해도 새로 지워지는 수가 없다. 남은 <strong>${cnt}개</strong>가 모두 소수다.`;
+  } else {
+    const show = left.slice(0, 10).join(', ') + (left.length > 10 ? ', …' : '');
+    cap = `아직 남은 수 가운데 합성수 ${left.length}개가 섞여 있다: ${show}. 다음에는 ${P[r]}의 배수를 지운다.`;
+  }
+  $('cap2').innerHTML = `${M('N = ' + N)}. 원은 남겨 둔 소수, 회색은 지운 수. ` + cap;
+}
+
+/* 그림 1.3  반씩 자르기와 엔코더 원판 */
+function fig3() {
+  const e = S.e, n = 2 ** e;
+  $('pw3').textContent = String(n);
+  const W = 640, H = 320, C = B.fig('fig3', { w: W, h: H }), F = pix(C, W, H);
+  // 왼쪽: 종이
+  const sx = 50, sy = 26, L = 240, cols = 2 ** Math.ceil(e / 2), rows = 2 ** Math.floor(e / 2);
+  F.rect(sx, sy, sx + L, sy + L, 'shape');
+  for (let i = 1; i < cols; i++) F.line(sx + L * i / cols, sy, sx + L * i / cols, sy + L, 'c-thin');
+  for (let j = 1; j < rows; j++) F.line(sx, sy + L * j / rows, sx + L, sy + L * j / rows, 'c-thin');
+  F.text(sx + L / 2, sy + L + 34, e === 0 ? '자르지 않음: 1조각' : `${e}번 자름: 2^${e} = ${n}조각`, { anchor: 'middle', cls: 't-lg' });
+  // 오른쪽: 한 바퀴를 2^e 칸으로 나눈 원판
+  const cx = 470, cy = 146, Ro = 120, Ri = 74, P = (R, t) => `${(cx + R * Math.sin(t)).toFixed(2)} ${(cy - R * Math.cos(t)).toFixed(2)}`;
+  C.raw(`<path class="shape" fill-rule="evenodd" d="M${P(Ro, 0)} A${Ro} ${Ro} 0 1 1 ${P(Ro, Math.PI)} A${Ro} ${Ro} 0 1 1 ${P(Ro, 0)} Z M${P(Ri, 0)} A${Ri} ${Ri} 0 1 1 ${P(Ri, Math.PI)} A${Ri} ${Ri} 0 1 1 ${P(Ri, 0)} Z"/>`);
+  if (e >= 1) {
+    let d = '';
+    const a = 2 * Math.PI / n;
+    for (let i = 0; i < n; i += 2) {
+      const t1 = i * a, t2 = (i + 1) * a, big = a > Math.PI ? 1 : 0;
+      d += `M${P(Ri, t1)} L${P(Ro, t1)} A${Ro} ${Ro} 0 ${big} 1 ${P(Ro, t2)} L${P(Ri, t2)} A${Ri} ${Ri} 0 ${big} 0 ${P(Ri, t1)} Z `;
+    }
+    C.raw(`<path class="p-ink" d="${d}"/>`);
+  }
+  const deg = 360 / n, exact = Number.isInteger(+(deg * 100).toFixed(6));
+  F.text(cx, sy + L + 34, `한 칸 = 360° ÷ ${n} ${exact ? '=' : '≈'} ${B.num(deg, 2)}°`, { anchor: 'middle', cls: 't-lg' });
+  C.done();
+  $('cap3').innerHTML = (e === 0 ? '왼쪽은 아직 자르지 않은 종이, 오른쪽은 아직 나누지 않은 원판이다. '
+    : `왼쪽은 ${e}번 반으로 자른 종이, 오른쪽은 한 바퀴를 ${n}칸으로 나눈 원판(검은 칸과 빈 칸이 번갈아 있다). `) +
+    `자르는 횟수가 하나 늘 때마다 조각과 칸이 두 배가 된다.`;
+}
+
+/* 그림 1.4  인수 나무와 나눗셈 */
+function fig4() {
+  const n = S.n3, steps = [];
+  let m = n;
+  while (!isPrime(m)) { const p = factor(m)[0][0]; steps.push([p, m]); m /= p; }
+  const last = m, f = factor(n);
+  const W = 640, H = 300, C = B.fig('fig4', { w: W, h: H }), F = pix(C, W, H);
+  const x0 = 120, y0 = 26, dx = 32, dy = 34;
+  const rad = v => 11 + 2.6 * String(v).length;
+  const node = (x, y, v, ring) => {
+    if (ring) F.point(x, y - 1, 'p-ring', rad(v));
+    F.text(x, y + 5, String(v), { anchor: 'middle', cls: 't-lg' + (ring ? ' t-acc' : '') });
+  };
+  const edge = (x1, y1, x2, y2) => {
+    const L = Math.hypot(x2 - x1, y2 - y1), k1 = 15 / L, k2 = 17 / L;
+    F.line(x1 + (x2 - x1) * k1, y1 + (y2 - y1) * k1, x2 - (x2 - x1) * k2, y2 - (y2 - y1) * k2, 'c-thin');
+  };
+  F.text(56, 14, '인수 나무', { cls: 't-mut' });
+  steps.forEach(([p, v], i) => {
+    const x = x0 + i * dx, y = y0 + 8 + i * dy;
+    node(x, y, v, false);
+    edge(x, y, x - dx, y + dy); edge(x, y, x + dx, y + dy);
+    node(x - dx, y + dy, p, true);
+  });
+  node(x0 + steps.length * dx, y0 + 8 + steps.length * dy, last, true);
+  // 오른쪽: 나눗셈
+  const bx = 480, by = 40, rh = 32;
+  F.text(420, 14, '나눗셈', { cls: 't-mut' });
+  steps.forEach(([p, v], i) => {
+    const y = by + i * rh;
+    F.text(bx - 14, y + 6, String(p), { anchor: 'end', cls: 't-lg t-acc' });
+    F.line(bx - 6, y - 13, bx - 6, y + 13, 'c-ink');
+    F.line(bx - 6, y + 13, bx + 70, y + 13, 'c-thin');
+    F.text(bx + 6, y + 6, String(v), { cls: 't-lg' });
+  });
+  F.text(bx + 6, by + steps.length * rh + 6, String(last), { cls: 't-lg t-acc' });
+  if (!steps.length) F.text(bx - 50, by + 40, '소수라서 더 나눌 수 없다', { cls: 't-mut' });
+  C.done();
+  $('cap4').innerHTML = steps.length
+    ? `${M(`${n} = ${texFac(f)}`)}. 붉은 원 안의 수(왼쪽)와 붉은 수(오른쪽)가 소인수다. 소인수는 ${f.map(x => x[0]).join(', ')}.`
+    : `${M(String(n))}은 소수다. 소인수분해한 결과는 ${M(String(n))} 자신이다.`;
+}
+
+/* 그림 1.5  약수의 표 */
+function fig5() {
+  const { da, db } = S, n = 2 ** da * 3 ** db;
+  $('n5').innerHTML = M(n === 1 ? '1' : `${texFac(factor(n))} = ${n}`);
+  const W = 640, H = 232, C = B.fig('fig5', { w: W, h: H }), F = pix(C, W, H);
+  const hw = 76, cw = 84, chh = 42, x0 = (W - hw - 5 * cw) / 2, y0 = 18;
+  const head = (k, b) => k === 0 ? '1' : k === 1 ? String(b) : `${b}^${k}`;
+  F.text(x0 + hw / 2, y0 + 27, '×', { anchor: 'middle', cls: 't-mut' });
+  for (let i = 0; i <= da; i++) F.text(x0 + hw + (i + 0.5) * cw, y0 + 27, head(i, 2), { anchor: 'middle', cls: 't-lg' });
+  for (let j = 0; j <= db; j++) F.text(x0 + hw / 2, y0 + chh + (j + 0.5) * chh + 6, head(j, 3), { anchor: 'middle', cls: 't-lg' });
+  const xr = x0 + hw + (da + 1) * cw, yb = y0 + chh + (db + 1) * chh;
+  F.line(x0, y0 + chh, xr, y0 + chh, 'c-thin');
+  F.line(x0 + hw, y0, x0 + hw, yb, 'c-thin');
+  for (let i = 1; i <= da + 1; i++) F.line(x0 + hw + i * cw, y0 + chh, x0 + hw + i * cw, yb, 'grid');
+  for (let j = 1; j <= db + 1; j++) F.line(x0 + hw, y0 + chh + j * chh, xr, y0 + chh + j * chh, 'grid');
+  F.rect(x0 + hw + da * cw + 3, y0 + chh + db * chh + 3, xr - 3, yb - 3, 'sq');
+  for (let i = 0; i <= da; i++) for (let j = 0; j <= db; j++)
+    F.text(x0 + hw + (i + 0.5) * cw, y0 + chh + (j + 0.5) * chh + 6, String(2 ** i * 3 ** j), { anchor: 'middle', cls: (i === da && j === db) ? 't-lg t-acc' : 't-lg' });
+  C.done();
+  $('cap5').innerHTML = `맨 윗줄은 2의 거듭제곱 ${da + 1}개, 맨 왼쪽 줄은 3의 거듭제곱 ${db + 1}개. 두 수를 곱한 칸 하나하나가 ${M(String(n))}의 약수이고, ` +
+    `약수의 개수는 ${M(`(${da} + 1) \\times (${db} + 1) = ${(da + 1) * (db + 1)}`)}이다. 오른쪽 아래 칸이 ${M(String(n))} 자신이다.`;
+}
+
+/* 그림 1.6  지수 기둥으로 본 최대공약수 · 최소공배수 */
+function fig6() {
+  const { ga: a, gb: b } = S, fa = new Map(factor(a)), fb = new Map(factor(b));
+  const ps = [...new Set([...fa.keys(), ...fb.keys()])].sort((x, y) => x - y);
+  const W = 640, H = 300, C = B.fig('fig6', { w: W, h: H }), F = pix(C, W, H);
+  const s = 34, gap = 6, pitch = 2 * s + gap + 36, tot = ps.length * pitch - 36, x0 = (W - tot) / 2, base = H - 44;
+  // 범례
+  F.rect(20, 10, 36, 26, 'sq'); F.text(44, 23, '두 수에 공통인 층 → 최대공약수', { cls: 't-ko' });
+  F.rect(260, 10, 276, 26, 'c-thin'); F.text(284, 23, '한쪽에만 있는 층', { cls: 't-ko' });
+  F.line(420, 18, 446, 18, 'guide'); F.text(452, 23, '높은 쪽 → 최소공배수', { cls: 't-ko' });
+  F.line(x0 - 14, base, x0 + tot + 14, base, 'c-ink');
+  ps.forEach((p, k) => {
+    const ea = fa.get(p) || 0, eb = fb.get(p) || 0, lo = Math.min(ea, eb), hi = Math.max(ea, eb);
+    const gx = x0 + k * pitch;
+    [[ea, gx, 'a'], [eb, gx + s + gap, 'b']].forEach(([e, x, lab]) => {
+      for (let i = 0; i < e; i++) {
+        const y = base - (i + 1) * s;
+        F.rect(x + 1, y + 1, x + s - 1, y + s - 1, i < lo ? 'sq' : 'c-thin');
+        F.text(x + s / 2, y + s / 2 + 5, String(p), { anchor: 'middle', cls: i < lo ? 't-acc' : '' });
+      }
+      F.text(x + s / 2, base + 18, lab, { anchor: 'middle', cls: 't-mut' });
+    });
+    if (hi > 0) F.line(gx - 6, base - hi * s, gx + 2 * s + gap + 6, base - hi * s, 'guide');
+    F.text(gx + s + gap / 2, base + 38, `소인수 ${p}`, { anchor: 'middle', cls: 't-ko' });
+  });
+  C.done();
+  const G = gcd(a, b), Lc = a / G * b;
+  const fG = factor(G), fL = factor(Lc);
+  $('t6a').textContent = a; $('t6b').textContent = b; $('t6g').textContent = G; $('t6l').textContent = Lc;
+  $('f6a').innerHTML = M(texFac(factor(a))); $('f6b').innerHTML = M(texFac(factor(b)));
+  $('f6g').innerHTML = M(texFac(fG)); $('f6l').innerHTML = M(texFac(fL));
+  $('cap6').innerHTML = `${M(`a = ${a},\\ b = ${b}`)}. 칠한 칸을 모두 곱하면 최대공약수 ${M(String(G))}` +
+    (G === 1 ? ' — 칠한 칸이 없으므로 두 수는 <strong>서로소</strong>다' : '') +
+    `, 소인수마다 높은 쪽 기둥을 모두 곱하면 최소공배수 ${M(String(Lc))}.`;
+  $('gl6').innerHTML = M(`G \\times L = ${G} \\times ${Lc} = ${G * Lc},\\quad a \\times b = ${a} \\times ${b} = ${a * b}`);
+  // 유클리드 호제법
+  let x = Math.max(a, b), y = Math.min(a, b);
+  const rows = [];
+  while (true) { const q = Math.floor(x / y), r = x % y; rows.push(`${x} &= ${q} \\times ${y} + ${r}`); if (!r) break; x = y; y = r; }
+  B.tex('eu', `\\begin{aligned} ${rows.join(' \\\\ ')} \\end{aligned}`, true);
+  $('eu-say').innerHTML = `나머지가 0이 된 마지막 줄에서 나눈 수 ${M(String(y))}가 ${M(String(Math.max(a, b)))}와 ${M(String(Math.min(a, b)))}의 최대공약수다. ` +
+    `나눗셈 ${rows.length}번으로 끝났다.`;
+}
+
+/* 그림 1.7  맞물린 톱니바퀴 */
+function fig7() {
+  const { ta: a, tb: b } = S, G = gcd(a, b), Lc = a / G * b;
+  const W = 640, H = 370, C = B.fig('fig7', { w: W, h: H }), F = pix(C, W, H);
+  const k = 6, m = 2 * k, cy = 190, cA = W / 2 - k * b, cB = W / 2 + k * a;
+  const pt = (cx, R, t) => [cx + R * Math.cos(t), cy - R * Math.sin(t)];
+  function gear(cx, z, th0) {
+    const R = k * z, pa = 2 * Math.PI / z, Ro = R + m, Rr = R - 1.25 * m;
+    let d = '';
+    for (let i = 0; i < z; i++) {
+      const c = th0 + i * pa;
+      [[Rr, c - 0.30 * pa], [Ro, c - 0.13 * pa], [Ro, c + 0.13 * pa], [Rr, c + 0.30 * pa]].forEach(([r, t], j) => {
+        const [x, y] = pt(cx, r, t);
+        d += (i === 0 && j === 0 ? 'M' : 'L') + x.toFixed(2) + ' ' + y.toFixed(2) + ' ';
+      });
+    }
+    C.raw(`<path class="shape" d="${d}Z"/>`);
+    F.point(cx, cy, 'p-open', 6);
+    F.text(cx === cA ? cx + 16 : cx - 16, cy - Ro - 12, `${cx === cA ? 'A' : 'B'}: 톱니 ${z}개`, { anchor: cx === cA ? 'end' : 'start', cls: 't-lg' });
+  }
+  gear(cA, a, 0);
+  gear(cB, b, Math.PI + Math.PI / b);
+  // A 의 붉은 톱니
+  const [mx, my] = pt(cA, k * a + 0.35 * m, 0);
+  F.point(mx, my, 'p-acc', 5);
+  // B 의 자리: 붉은 톱니가 들어가는 순서
+  const order = new Map();
+  for (let t = 0; t < b / G; t++) order.set((t * a) % b, t + 1);
+  const RrB = k * b - 1.25 * m, paB = 2 * Math.PI / b;
+  for (let j = 0; j < b; j++) {
+    const t = Math.PI + j * paB, [x, y] = pt(cB, RrB - 0.45 * m, t);
+    if (order.has(j)) {
+      F.point(x, y, 'p-acc', 4);
+      const [lx, ly] = pt(cB, RrB - 1.45 * m, t);
+      F.text(lx, ly + 4, String(order.get(j)), { anchor: 'middle', cls: 't-acc' });
+    } else F.point(x, y, 'p-open', 2.6);
+  }
+  C.done();
+  $('cap7').innerHTML = `A의 붉은 톱니가 들어가는 B의 자리를 붉은 점으로, 들어가는 순서를 숫자로 표시했다. ` +
+    `${a}와 ${b}의 최대공약수는 ${G}이므로 B의 ${b}자리 가운데 ${b / G}곳에만 들어간다` +
+    (G === 1 ? ' — 서로소라서 모든 자리를 거친다.' : '. 빈 점은 이 톱니가 결코 들어가지 않는 자리다.');
+  $('gear-say').innerHTML = `지금 그림에서는 ${M(`${a} = ${texFac(factor(a))}`)}, ${M(`${b} = ${texFac(factor(b))}`)}이므로 최소공배수는 ${M(String(Lc))}이다. ` +
+    `톱니가 ${Lc}개 지나가는 동안 A는 ${M(`${Lc} \\div ${a} = ${Lc / a}`)}바퀴, B는 ${M(`${Lc} \\div ${b} = ${Lc / b}`)}바퀴 돈다.`;
+}
+
+B.live(S, () => { fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); fig7(); });
+</script>
+</body>
+</html>

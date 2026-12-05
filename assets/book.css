@@ -132,7 +132,8 @@ details.proof[open]{padding-bottom:6px}
 figure{margin:34px 0 30px}
 figure svg{display:block; width:100%; height:auto; overflow:visible}
 figcaption{font-size:14px; color:var(--ink-soft); margin-top:10px; line-height:1.75; border-top:1px solid var(--rule); padding-top:8px}
-figcaption b{color:var(--ink); letter-spacing:.12em; margin-right:10px}
+figcaption > b:first-child{color:var(--ink); letter-spacing:.12em; margin-right:10px}
+figcaption b{color:var(--ink)}
 .fig text{font-family:var(--math); font-size:13px; fill:var(--ink-soft)}
 .fig .it{font-family:'KaTeX_Math','Times New Roman',serif; font-style:italic}
 .fig .t-lg{font-size:17px; fill:var(--ink)}
